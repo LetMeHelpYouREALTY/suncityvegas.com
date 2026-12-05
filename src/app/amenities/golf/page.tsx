@@ -111,7 +111,7 @@ export default function GolfPage() {
         </section>
 
         {/* Highland Falls */}
-        <section className="py-12 md:py-16 bg-[#F7F6F4]">
+        <section id="highland-falls" className="scroll-mt-24 py-12 md:py-16 bg-[#F7F6F4]">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <ScrollAnimation>
@@ -173,7 +173,7 @@ export default function GolfPage() {
         </section>
 
         {/* Palm Valley */}
-        <section className="py-12 md:py-16 bg-white">
+        <section id="palm-valley" className="scroll-mt-24 py-12 md:py-16 bg-white">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <ScrollAnimation>
@@ -238,7 +238,7 @@ export default function GolfPage() {
         </section>
 
         {/* Eagle Crest */}
-        <section className="py-12 md:py-16 bg-[#F7F6F4]">
+        <section id="eagle-crest" className="scroll-mt-24 py-12 md:py-16 bg-[#F7F6F4]">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <ScrollAnimation>

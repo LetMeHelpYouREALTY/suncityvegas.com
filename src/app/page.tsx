@@ -14,6 +14,9 @@ import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import StickyBrowseBar from "@components/StickyBrowseBar";
 import ExploreCommunitySection from "@components/sections/explore-community";
 import FeaturedListingSection from "@components/sections/featured-listing";
+import CourseBrowseSection from "@components/sections/course-browse";
+import FairwayHomesSection from "@components/sections/fairway-homes";
+import RecCentersLifestyleSection from "@components/sections/rec-centers-lifestyle";
 import MarketStatsSection from "@components/sections/market-stats";
 import ServicesAeoSection from "@components/sections/services-aeo";
 import AeoBuyerAnswersSection from "@components/sections/aeo-buyer-answers";
@@ -94,6 +97,9 @@ export default function Home() {
         <RealScoutListings h2Text="Browse Homes for Sale in Sun City Summerlin | Las Vegas 55+ Community" />
         <CalendlyAfterListings />
 
+        <CourseBrowseSection />
+        <FairwayHomesSection />
+
         {/* Featured Listing Section - Enable in component when listing is available */}
         <FeaturedListingSection />
         {/* Explore Community Section - Prominent internal linking for sitelinks */}
@@ -109,6 +115,7 @@ export default function Home() {
         <SolutionSection />
         <ValuePropsSection />
         <TestimonialSection />
+        <RecCentersLifestyleSection />
         <AmenitiesPreviewSection />
         <NearbyAmenitiesSection />
         <HomeCollectionsSection />
