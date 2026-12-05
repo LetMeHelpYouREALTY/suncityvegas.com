@@ -11,7 +11,11 @@ export default function SchemaMarkup() {
     '@type': 'Organization',
     '@id': `${baseUrl}/#organization`,
     name: siteConfig.siteName,
-    alternateName: ['Sun City Vegas Real Estate', 'Homes by Dr. Jan Duffy'],
+    alternateName: [
+      siteConfig.gbpShortName,
+      'Sun City Vegas Real Estate',
+      'Homes by Dr. Jan Duffy',
+    ],
     url: baseUrl,
     logo: {
       '@type': 'ImageObject',

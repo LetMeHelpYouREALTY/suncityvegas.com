@@ -135,7 +135,11 @@ export default function RootLayout({
     "@type": ["RealEstateAgent", "LocalBusiness"],
     "@id": `${baseUrl}/#agent`,
     name: siteConfig.siteName,
-    alternateName: ["Sun City Vegas Real Estate", "Homes by Dr. Jan Duffy"],
+    alternateName: [
+      siteConfig.gbpShortName,
+      "Sun City Vegas Real Estate",
+      "Homes by Dr. Jan Duffy",
+    ],
     description: siteConfig.siteDescription,
     image: cfAbsoluteImage(siteConfig.google.logoPath, baseUrl),
     logo: cfAbsoluteImage(siteConfig.google.logoPath, baseUrl),
