@@ -22,7 +22,7 @@ export default function Hero() {
           className="object-cover"
           placeholder="blur"
           blurDataURL={blurDataURL}
-          sizes="(max-width: 768px) 100vw, 1280px"
+          sizes="(max-width: 768px) 100vw, 1920px"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/35 to-black/55" />
       </div>

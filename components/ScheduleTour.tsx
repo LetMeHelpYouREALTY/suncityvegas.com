@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useRef } from 'react';
 import { Calendar } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { calendlyUrlFor } from '@/lib/calendly';
@@ -15,8 +15,13 @@ type ScheduleTourProps = {
 
 const CALENDLY_SCRIPT = 'https://assets.calendly.com/assets/external/widget.js';
 
+type CalendlyApi = {
+  initPopupWidget: (o: { url: string }) => void;
+  initInlineWidget?: (o: { url: string; parentElement: HTMLElement }) => void;
+};
+
 type CalendlyWindow = Window & {
-  Calendly?: { initPopupWidget: (o: { url: string }) => void };
+  Calendly?: CalendlyApi;
 };
 
 function loadCalendlyScript(): Promise<void> {
@@ -54,12 +59,36 @@ export default function ScheduleTour({
 }: ScheduleTourProps) {
   const pathname = usePathname() || '/';
   const calendlyUrl = calendlyUrlFor(pathname, inline ? 'inline' : 'button');
+  const inlineRef = useRef<HTMLDivElement>(null);
 
-  // Inline embed needs the script on mount; popup buttons load on click only (TBT).
+  // Inline embed: load script + call initInlineWidget (needed on client navigations
+  // when Calendly is already on window and will not re-scan the DOM).
   useEffect(() => {
     if (!inline) return;
-    void loadCalendlyScript();
-  }, [inline]);
+    let cancelled = false;
+
+    const initInline = () => {
+      if (cancelled || !inlineRef.current) return;
+      if (inlineRef.current.querySelector('iframe')) return;
+      const win = window as CalendlyWindow;
+      if (win.Calendly?.initInlineWidget) {
+        win.Calendly.initInlineWidget({
+          url: calendlyUrl,
+          parentElement: inlineRef.current,
+        });
+      }
+    };
+
+    void loadCalendlyScript().then(() => {
+      if (cancelled) return;
+      // Small delay so Calendly finishes attaching after script load
+      window.setTimeout(initInline, 100);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [inline, calendlyUrl]);
 
   const handleScheduleClick = useCallback(async () => {
     await loadCalendlyScript();
@@ -77,6 +106,7 @@ export default function ScheduleTour({
         {/* Calendly requires inline styles for proper widget rendering */}
         {/* eslint-disable-next-line react/forbid-dom-props */}
         <div
+          ref={inlineRef}
           className="calendly-inline-widget rounded-lg overflow-hidden"
           data-url={calendlyUrl}
           style={{ minWidth: '320px', height: '700px' }}
