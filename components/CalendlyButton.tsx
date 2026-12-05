@@ -12,6 +12,9 @@ type CalendlyButtonProps = {
 
 const CALENDLY_SCRIPT = 'https://assets.calendly.com/assets/external/widget.js';
 
+/** Pages that already have primary Schedule CTAs — skip the floater. */
+const HIDDEN_PATHS = new Set(['/contact', '/schedule', '/signin', '/signup']);
+
 export default function CalendlyButton({
   url: urlProp,
   text = 'Schedule My Tour',
@@ -21,7 +24,10 @@ export default function CalendlyButton({
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
 
+  const hideOnPage = HIDDEN_PATHS.has(pathname);
+
   useEffect(() => {
+    if (hideOnPage) return;
     const dismissed = localStorage.getItem('calendly-button-dismissed');
     if (dismissed === 'true') {
       setIsDismissed(true);
@@ -29,7 +35,7 @@ export default function CalendlyButton({
     }
     const timer = setTimeout(() => setIsVisible(true), 2000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [hideOnPage]);
 
   const handleDismiss = () => {
     setIsDismissed(true);
@@ -39,7 +45,9 @@ export default function CalendlyButton({
 
   const handleClick = useCallback(() => {
     if (typeof window === 'undefined') return;
-    const win = window as unknown as { Calendly?: { initPopupWidget: (o: { url: string }) => void } };
+    const win = window as unknown as {
+      Calendly?: { initPopupWidget: (o: { url: string }) => void };
+    };
     if (win.Calendly) {
       win.Calendly.initPopupWidget({ url });
       return;
@@ -61,64 +69,41 @@ export default function CalendlyButton({
     document.body.appendChild(script);
   }, [url]);
 
-  if (isDismissed) {
+  if (hideOnPage || isDismissed) {
     return null;
   }
 
   return (
-    <>
-      {/* Calendly script loaded on first click only (reduces TBT / 3rd-party impact) */}
-      {/* Floating Button */}
-      <div
-        className={`fixed bottom-4 right-4 z-50 transition-all duration-500 ease-out ${
-          isVisible
-            ? 'opacity-100 translate-y-0'
-            : 'opacity-0 translate-y-4 pointer-events-none'
-        }`}
-      >
-        {/* Desktop: Floating circular button */}
-        <div className="hidden md:block relative">
-          <button
-            onClick={handleClick}
-            className="group flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-semibold px-6 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-            aria-label={text}
-          >
-            <Calendar className="w-5 h-5" />
-            <span>{text}</span>
-          </button>
-          
-          {/* Dismiss button */}
-          <button
-            onClick={handleDismiss}
-            className="absolute -top-2 -right-2 w-6 h-6 bg-gray-800 hover:bg-gray-900 text-white rounded-full flex items-center justify-center shadow-md transition-colors"
-            aria-label="Dismiss"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
+    <div
+      className={`fixed z-50 bottom-4 right-4 pb-[env(safe-area-inset-bottom)] transition-all duration-500 ease-out ${
+        isVisible
+          ? 'opacity-100 translate-y-0'
+          : 'opacity-0 translate-y-4 pointer-events-none'
+      }`}
+    >
+      <div className="relative">
+        <button
+          type="button"
+          onClick={handleClick}
+          className="group flex min-h-[48px] items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-primary/90 hover:shadow-xl sm:px-6 sm:py-4 sm:text-base"
+          aria-label={text}
+        >
+          <Calendar className="h-5 w-5 shrink-0" aria-hidden />
+          <span>{text}</span>
+        </button>
 
-        {/* Mobile: Full-width bar at bottom */}
-        <div className="md:hidden fixed bottom-0 left-0 right-0 bg-primary shadow-lg">
-          <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
-            <button
-              onClick={handleClick}
-              className="flex items-center gap-2 text-white font-semibold flex-1"
-              aria-label={text}
-            >
-              <Calendar className="w-5 h-5 flex-shrink-0" />
-              <span className="text-sm md:text-base">{text}</span>
-            </button>
-            
-            <button
-              onClick={handleDismiss}
-              className="text-white hover:text-gray-200 transition-colors p-1"
-              aria-label="Dismiss"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
+        {/* Hit target sits above the pill so taps don't miss Schedule My Tour */}
+        <button
+          type="button"
+          onClick={handleDismiss}
+          className="absolute bottom-full right-0 mb-1 flex min-h-[44px] min-w-[44px] items-center justify-center text-white"
+          aria-label="Dismiss schedule button"
+        >
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-800 shadow-md transition-colors hover:bg-gray-900">
+            <X className="h-3.5 w-3.5" aria-hidden />
+          </span>
+        </button>
       </div>
-    </>
+    </div>
   );
 }
