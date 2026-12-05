@@ -17,7 +17,7 @@ const exploreCards = [
   {
     title: "Amenities",
     description:
-      "Four championship courses, three rec centers, and 80+ clubs steps from your driveway.",
+      "Golf Summerlin layouts, three rec campuses, and 80+ clubs—confirm access with the association.",
     href: "/amenities",
     icon: Sparkles,
     image: "/images/explore/amenities.jpg",

@@ -38,11 +38,12 @@ export default function Hero() {
             Sun City Summerlin Homes for Sale
           </h1>
           <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light italic mb-4 md:mb-6 text-[#C9A962] leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)]">
-            Las Vegas&apos; Premier 55+ Community
+            Del Webb 55+ in Las Vegas ZIP 89134
           </p>
           <p className="text-base sm:text-lg md:text-xl lg:text-2xl mb-6 md:mb-8 text-gray-100 leading-relaxed px-2 drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)]">
-            Local help for buyers and sellers inside the gates—golf-course homes,
-            Red Rock views, HOA guidance, and 55+ move planning in ZIP 89134.
+            Buyer and seller help from {siteConfig.agent.name}—golf-course homes,
+            Red Rock views, HOA document review, and 55+ move planning in Sun City
+            Summerlin only.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center px-4">
             <div className="w-full sm:w-auto sm:min-w-[200px]">

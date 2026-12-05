@@ -6,7 +6,8 @@ export const siteConfig = {
   /** Shorter Maps / Knowledge Graph display name */
   gbpShortName: "Sun City Summerlin 55+ Real Estate",
   siteTitle: "Sun City Summerlin 55+ Real Estate | Homes by Dr. Jan Duffy",
-  siteDescription: "Find your dream 55+ retirement home in Sun City Summerlin, Las Vegas, with Dr. Jan Duffy, licensed since 2008 · 35 years in Las Vegas. Dr. Duffy has helped countless retirees discover the perfect home to suit their lifestyle and needs. Sun City Summerlin offers a variety of beautiful options. This vibrant community is designed specifically for active adults, featuring world-class amenities such as golf courses, fitness centers, pools, walking trails, and social clubs. Dr. Duffy provides expert guidance and personalized service every step of the way, ensuring your transition into this exciting new chapter is seamless and stress-free. Start your journey toward a fulfilling and active retirement today!",
+  siteDescription:
+    "Sun City Summerlin 55+ homes for sale in Las Vegas ZIP 89134 with Dr. Jan Duffy—buyer, seller, HOA, and relocation help for this Del Webb community. Golf Summerlin courses, three rec campuses, and 80+ clubs nearby. Call (702) 718-0043. Confirm fees and amenities with the association and live MLS.",
   
   // Location
   community: "Sun City Summerlin",
@@ -120,7 +121,46 @@ export const siteConfig = {
     max: "$800K+",
     average: "$450K",
     asOfNote: "Planning estimates only; pull live MLS comps before pricing.",
-  }
+  },
+
+  /**
+   * Domain-native identity for hyperlocal uniqueness (suncityvegas.com).
+   * These proofs should be WRONG on other Duffy domains—do not copy wholesale.
+   */
+  hyperlocal: {
+    primaryEntity: "Sun City Summerlin",
+    primaryZip: "89134",
+    niche: "55+ Del Webb active adult real estate",
+    domainPurpose:
+      "Buyer and seller representation inside Sun City Summerlin (Las Vegas ZIP 89134)—not a generic Las Vegas brokerage site.",
+    uniqueProofs: [
+      {
+        label: "ZIP 89134 Del Webb inventory",
+        detail:
+          "About 7,781 single-family homes built roughly 1989–2002 in the Del Webb Sun City Summerlin footprint—confirm parcel and HOA village details on any offer.",
+      },
+      {
+        label: "Three named rec campuses",
+        detail:
+          "Mountain Shadows, Desert Vista, and Pinnacle recreation campuses anchor clubs, pools, and fitness—access rules come from the association, not the MLS photo.",
+      },
+      {
+        label: "Golf Summerlin adjacency",
+        detail:
+          "Highland Falls, Palm Valley, and Eagle Crest layouts serve residents; tee sheets and memberships are separate from base HOA dues—verify with Golf Summerlin.",
+      },
+      {
+        label: "Red Rock + Downtown Summerlin proximity",
+        detail:
+          "Everyday trips commonly cite ~8 miles to Red Rock Canyon and ~3 miles to Downtown Summerlin—useful for 55+ lifestyle planning, not a school-district pitch.",
+      },
+      {
+        label: "Dr. Jan Duffy on this domain",
+        detail:
+          "Sun City Summerlin Specialist at Homes by Dr. Jan Duffy—call (702) 718-0043 or DrDuffySells@SunCityVegas.com. Brokerage name and license appear in the footer.",
+      },
+    ],
+  },
 }
 
 export type SiteConfig = typeof siteConfig;

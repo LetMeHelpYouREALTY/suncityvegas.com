@@ -12,6 +12,7 @@ import { getCommunityInfo } from "@/lib/communityData";
 import { pageHeroImages } from "@/lib/page-heroes";
 import NearbyAmenitiesSection from "@components/sections/nearby-amenities-section";
 import { siteConfig } from "@/lib/site-config";
+import AeoLeadAnswer from "@components/AeoLeadAnswer";
 
 export const metadata: Metadata = {
   title: "Sun City Summerlin Las Vegas NV 89134 Current Homes for Sale | Del Webb Summerlin",
@@ -105,6 +106,17 @@ export default async function HomesForSalePage() {
             </a>
           </div>
         </PageHero>
+
+        <section className="py-10 bg-white">
+          <div className="container mx-auto px-4 max-w-3xl">
+            <AeoLeadAnswer
+              question="Where can I see current Sun City Summerlin homes for sale?"
+              answer={`Live MLS inventory for Sun City Summerlin (Las Vegas ZIP ${siteConfig.zip}) appears on this page and updates daily. ${siteConfig.agent.name} helps 55+ buyers compare floor plans, HOA villages, and Golf Summerlin access—call ${siteConfig.phoneDisplay} before you write an offer so fees and occupancy rules are current.`}
+              nextStepHref="#listings"
+              nextStepLabel="Jump to current listings"
+            />
+          </div>
+        </section>
 
         <RealScoutListings h2Text="Homes for Sale in Sun City Summerlin | Homes For Sale" />
         <CalendlyAfterListings />
