@@ -64,7 +64,7 @@ export default function PageHero({
               {eyebrow}
             </p>
           ) : null}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 font-playfair leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 font-playfair leading-tight text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
             {title}
           </h1>
           {subtitle ? (
