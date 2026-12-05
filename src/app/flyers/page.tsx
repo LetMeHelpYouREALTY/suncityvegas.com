@@ -52,11 +52,28 @@ export default function FlyersPage() {
         <RealScoutListings h2Text="Homes for Sale in Sun City Summerlin | Flyers" />
         <CalendlyAfterListings />
 
+        <section className="py-10 bg-[#F7F6F4]">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#1C1917] mb-4 font-playfair">
+              Shareable Sun City Summerlin Community Guides
+            </h2>
+            <p className="text-[#141210] text-lg leading-relaxed">
+              Download printable overviews of amenities, lifestyle, and 55+ living in Las Vegas ZIP
+              89134. Pair any flyer with a private tour or a{" "}
+              <Link href="/services" className="text-[#1C1917] font-semibold underline">
+                specialized realtor service consultation
+              </Link>{" "}
+              with Dr. Jan Duffy.
+            </p>
+          </div>
+        </section>
 
-        {/* Flyers Grid */}
         <section className="py-12 md:py-16 lg:py-20 bg-white">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#1C1917] mb-8 text-center font-playfair">
+                Available Flyers & Brochures
+              </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                 {flyers.map((flyer) => (
                   <div

@@ -82,11 +82,25 @@ export default function TestimonialsPage() {
         <RealScoutListings h2Text="Homes for Sale in Sun City Summerlin | Testimonials" />
         <CalendlyAfterListings />
 
+        <section className="py-10 bg-white">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#1C1917] mb-4 font-playfair">
+              What Clients Value in a Sun City Summerlin Specialist
+            </h2>
+            <p className="text-[#141210] text-lg leading-relaxed">
+              Buyers and sellers in ZIP 89134 often need more than a lockbox appointment: HOA packet
+              review, golf-course vs interior lot pricing, and clear 55+ community orientation.
+              These testimonials reflect that specialized process with Dr. Jan Duffy.
+            </p>
+          </div>
+        </section>
 
-        {/* Testimonials Grid */}
         <section className="py-12 md:py-16 lg:py-20 bg-[#F7F6F4]">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#1C1917] mb-8 text-center font-playfair">
+                Client Reviews from Sun City Summerlin Transactions
+              </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
                 {testimonials.map((testimonial, index) => (
                   <ScrollAnimation key={testimonial.name} delay={index * 100}>
@@ -96,9 +110,9 @@ export default function TestimonialsPage() {
                         &quot;{testimonial.text}&quot;
                       </blockquote>
                       <div className="border-t border-[#B8A078]/30 pt-4">
-                        <p className="text-lg md:text-xl text-[#1C1917] font-semibold">
-                          — {testimonial.name}
-                        </p>
+                        <h3 className="text-lg md:text-xl text-[#1C1917] font-semibold">
+                          {testimonial.name}
+                        </h3>
                       </div>
                     </div>
                   </ScrollAnimation>

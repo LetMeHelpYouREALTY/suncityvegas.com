@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "article",
     publishedTime: "2026-01-27T00:00:00Z",
-    modifiedTime: "2026-01-27T00:00:00Z",
+    modifiedTime: "2026-12-05T00:00:00Z",
     authors: ["Dr. Jan Duffy"],
   },
   twitter: {
@@ -42,6 +42,42 @@ export const metadata: Metadata = {
   },
 };
 
+const faqs = [
+  {
+    question: "What is the monthly HOA fee in Sun City Summerlin?",
+    answer:
+      "Approximately $165 per month (subject to change) for the master HOA, covering gates, recreation campuses, and community amenities—not golf play or private yard maintenance.",
+  },
+  {
+    question: "How much are utilities each month?",
+    answer:
+      "Many buyers see $250–$450 per month combined for electric, gas, water, sewer, and trash, with summer AC driving the upper end. Request past bills when sellers can share them.",
+  },
+  {
+    question: "How do Nevada property taxes work here?",
+    answer:
+      "Clark County assesses value and bills annually; many owners pay monthly through escrow. Rates depend on assessed value, caps, and exemptions—verify on each home before you offer.",
+  },
+  {
+    question: "Is golf included in HOA?",
+    answer:
+      "No. Golf Summerlin memberships are optional and priced separately. Recreation centers and clubs remain available through HOA dues without golf.",
+  },
+] as const;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -49,7 +85,7 @@ const articleSchema = {
   description:
     "Real monthly costs for 55+ buyers in Sun City Summerlin: HOA fees, utilities, property taxes, and more.",
   datePublished: "2026-01-27T00:00:00Z",
-  dateModified: "2026-01-27T00:00:00Z",
+  dateModified: "2026-12-05T00:00:00Z",
   author: {
     "@type": "Person",
     name: "Dr. Jan Duffy",
@@ -63,6 +99,10 @@ const articleSchema = {
   mainEntityOfPage: {
     "@type": "WebPage",
     "@id": "https://www.suncityvegas.com/blog/what-55-buyers-spend-sun-city-summerlin",
+  },
+  mainEntity: {
+    "@type": "FAQPage",
+    mainEntity: faqSchema.mainEntity,
   },
 };
 
@@ -89,7 +129,12 @@ export default function What55BuyersSpendPage() {
               <Calendar className="w-5 h-5" />
               <time dateTime="2026-01-27">January 27, 2026</time>
             </div>
-            <span>•</span>
+            <span aria-hidden>•</span>
+            <span>
+              Updated{" "}
+              <time dateTime="2026-12-05">December 5, 2026</time>
+            </span>
+            <span aria-hidden>•</span>
             <span>By Dr. Jan Duffy</span>
           </div>
         </PageHero>
@@ -98,7 +143,7 @@ export default function What55BuyersSpendPage() {
         <CalendlyAfterListings />
 
 
-        <section className="py-8 md:py-12 bg-white">
+        <section className="py-8 md:py-12 bg-white border-b border-gray-100">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               {YOUTUBE_VIDEO_ID && (
@@ -152,6 +197,275 @@ export default function What55BuyersSpendPage() {
           </div>
         </section>
 
+        <div className="py-12 md:py-16 bg-white">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
+              <ScrollAnimation>
+                <div className="prose prose-lg max-w-none text-[#141210] mb-12">
+                  <p className="text-xl md:text-2xl font-semibold text-[#1C1917] leading-relaxed mb-6">
+                    The mortgage payment is only part of the story. Sun City Summerlin buyers—many on fixed retirement income—need a clear picture of HOA dues, desert utilities, insurance, and the upkeep that 1989–2002 homes sometimes need.
+                  </p>
+                  <p className="text-lg leading-relaxed">
+                    Figures below are planning estimates, not quotes. Your totals depend on square footage, pool/spa, golf membership, and how you cool the house in July. Meet me at 9406 Del Webb Blvd or call (702) 718-0043 to model your numbers on a specific listing.
+                  </p>
+                </div>
+              </ScrollAnimation>
+
+              <ScrollAnimation delay={100}>
+                <nav className="bg-[#F7F6F4] rounded-lg p-6 md:p-8 mb-12 border-l-4 border-[#1C1917]">
+                  <h2 className="text-2xl font-bold text-[#1C1917] mb-4 font-playfair">Table of Contents</h2>
+                  <ol className="space-y-2 text-[#141210] list-decimal list-inside">
+                    <li><a href="#hoa" className="text-[#1C1917] hover:text-[#57534E] underline">HOA fees (~$165/month)</a></li>
+                    <li><a href="#utilities" className="text-[#1C1917] hover:text-[#57534E] underline">Utilities ranges</a></li>
+                    <li><a href="#property-tax" className="text-[#1C1917] hover:text-[#57534E] underline">Property taxes in Nevada</a></li>
+                    <li><a href="#golf" className="text-[#1C1917] hover:text-[#57534E] underline">Optional golf memberships</a></li>
+                    <li><a href="#insurance" className="text-[#1C1917] hover:text-[#57534E] underline">Homeowners insurance</a></li>
+                    <li><a href="#internet" className="text-[#1C1917] hover:text-[#57534E] underline">Internet and TV</a></li>
+                    <li><a href="#maintenance" className="text-[#1C1917] hover:text-[#57534E] underline">Maintenance on 1989–2002 homes</a></li>
+                    <li><a href="#sample-budgets" className="text-[#1C1917] hover:text-[#57534E] underline">Sample monthly budgets (estimates)</a></li>
+                    <li><a href="#buyer-agent" className="text-[#1C1917] hover:text-[#57534E] underline">How a buyer agent helps before you offer</a></li>
+                    <li><a href="#faq" className="text-[#1C1917] hover:text-[#57534E] underline">Frequently asked questions</a></li>
+                  </ol>
+                </nav>
+              </ScrollAnimation>
+
+              <ScrollAnimation delay={150}>
+                <section id="hoa" className="mb-16">
+                  <h2 className="text-3xl md:text-4xl font-bold text-[#1C1917] mb-6 font-playfair">
+                    HOA fees in Sun City Summerlin
+                  </h2>
+                  <p className="text-lg leading-relaxed text-[#141210] mb-4">
+                    The master HOA is approximately <strong className="text-[#1C1917]">$165 per month</strong> (subject to change). That payment funds guard-gated entries, three recreation campuses, pools, fitness centers, and maintenance of community common areas—not your private backyard.
+                  </p>
+                  <h3 className="text-2xl font-bold text-[#1C1917] mb-4 font-playfair">What HOA does not cover</h3>
+                  <ul className="list-disc pl-6 space-y-2 text-lg text-[#141210] mb-4">
+                    <li>Front-yard landscaping inside your lot (homeowner responsibility per CC&amp;Rs)</li>
+                    <li>Interior repairs, roof replacement, and HVAC upgrades</li>
+                    <li>Golf cart storage rules may apply—check current HOA guidelines</li>
+                    <li>Golf Summerlin memberships and green fees</li>
+                  </ul>
+                  <p className="text-lg leading-relaxed text-[#141210]">
+                    Read the full breakdown in{" "}
+                    <Link href="/blog/sun-city-summerlin-hoa-fees" className="text-[#1C1917] font-semibold underline hover:text-[#57534E]">
+                      Sun City Summerlin HOA fees
+                    </Link>
+                    .
+                  </p>
+                </section>
+              </ScrollAnimation>
+
+              <ScrollAnimation delay={200}>
+                <section id="utilities" className="mb-16">
+                  <h2 className="text-3xl md:text-4xl font-bold text-[#1C1917] mb-6 font-playfair">
+                    Utilities: typical monthly ranges
+                  </h2>
+                  <p className="text-lg leading-relaxed text-[#141210] mb-4">
+                    NV Energy electric bills spike in summer when single-story homes with older insulation run AC afternoon through evening. Southwest Gas covers heat and some appliances. Las Vegas Valley Water District bills water, sewer, and trash—often bundled on one statement.
+                  </p>
+                  <div className="bg-[#F7F6F4] rounded-lg p-6 md:p-8 mb-6 overflow-x-auto">
+                    <table className="w-full text-left text-[#141210]">
+                      <thead>
+                        <tr className="border-b border-[#1C1917]/20">
+                          <th className="pb-3 font-bold text-[#1C1917]">Utility</th>
+                          <th className="pb-3 font-bold text-[#1C1917]">Estimated range</th>
+                        </tr>
+                      </thead>
+                      <tbody className="text-lg">
+                        <tr className="border-b border-gray-200"><td className="py-3">Electric (NV Energy)</td><td className="py-3">$120–$280+ / month seasonal</td></tr>
+                        <tr className="border-b border-gray-200"><td className="py-3">Gas (Southwest Gas)</td><td className="py-3">$15–$60 / month</td></tr>
+                        <tr className="border-b border-gray-200"><td className="py-3">Water / sewer / trash</td><td className="py-3">$80–$150 / month</td></tr>
+                        <tr><td className="py-3 font-semibold text-[#1C1917]">Combined typical band</td><td className="py-3 font-semibold text-[#1C1917]">$250–$450 / month</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="text-sm text-[#57534E] mb-4">Estimates for planning only—your usage, pool pumps, and thermostat settings will differ.</p>
+                  <h3 className="text-2xl font-bold text-[#1C1917] mb-4 font-playfair">Ways buyers lower utility shocks</h3>
+                  <p className="text-lg leading-relaxed text-[#141210]">
+                    Programmable thermostats, newer HVAC equipment, and window coverings reduce summer peaks. When touring, ask for the seller&apos;s last 12 months of utility bills if available—it is more honest than guessing from square footage alone.
+                  </p>
+                </section>
+              </ScrollAnimation>
+
+              <ScrollAnimation delay={250}>
+                <section id="property-tax" className="mb-16">
+                  <h2 className="text-3xl md:text-4xl font-bold text-[#1C1917] mb-6 font-playfair">
+                    Property taxes in Nevada (Clark County)
+                  </h2>
+                  <p className="text-lg leading-relaxed text-[#141210] mb-4">
+                    Nevada has no state income tax, but property tax still applies. Clark County assesses residential property annually; many owners pay monthly through an escrow account with their mortgage servicer.
+                  </p>
+                  <h3 className="text-2xl font-bold text-[#1C1917] mb-4 font-playfair">How to estimate before you buy</h3>
+                  <ul className="list-disc pl-6 space-y-2 text-lg text-[#141210] mb-4">
+                    <li>Start with the assessor&apos;s taxable value after your expected purchase price (not the 1989 original build value).</li>
+                    <li>Ask about the 3% annual cap on primary residences and senior exemptions that may apply to you.</li>
+                    <li>Divide the annual tax bill by 12 for a monthly budget line—often hundreds of dollars, not tens.</li>
+                  </ul>
+                  <p className="text-lg leading-relaxed text-[#141210]">
+                    A buyer agent should show you the current tax bill on any home you like and explain how a new purchase price resets assessments over time. I do that on every showing in 89134.
+                  </p>
+                </section>
+              </ScrollAnimation>
+
+              <ScrollAnimation delay={300}>
+                <section id="golf" className="mb-16">
+                  <h2 className="text-3xl md:text-4xl font-bold text-[#1C1917] mb-6 font-playfair">
+                    Optional Golf Summerlin memberships
+                  </h2>
+                  <p className="text-lg leading-relaxed text-[#141210] mb-4">
+                    Sun City Summerlin includes four golf courses—Highland Falls, Palm Valley, Eagle Crest, and Stonebridge. Golf Summerlin memberships are optional and separate from HOA. HOA dues do <em>not</em> include unlimited play.
+                  </p>
+                  <h3 className="text-2xl font-bold text-[#1C1917] mb-4 font-playfair">Budgeting golf</h3>
+                  <p className="text-lg leading-relaxed text-[#141210] mb-4">
+                    Membership categories, initiation amounts, and monthly dues change. Serious golfers should request current Golf Summerlin pricing before they fall in love with a fairway lot. Casual players sometimes pay daily guest fees instead of carrying a full membership—compare both paths over a year of play.
+                  </p>
+                  <p className="text-lg leading-relaxed text-[#141210]">
+                    Many active adults use recreation centers, pickleball, and clubs without golf—do not assume you must buy a membership to enjoy Sun City Summerlin.
+                  </p>
+                </section>
+              </ScrollAnimation>
+
+              <ScrollAnimation delay={350}>
+                <section id="insurance" className="mb-16">
+                  <h2 className="text-3xl md:text-4xl font-bold text-[#1C1917] mb-6 font-playfair">
+                    Homeowners insurance
+                  </h2>
+                  <p className="text-lg leading-relaxed text-[#141210] mb-4">
+                    Nevada homeowners policies vary by roof age, claims history, and optional coverage for jewelry or golf carts. Single-story Sun City homes often insure for a moderate monthly premium, but older roofs can push quotes higher until replaced.
+                  </p>
+                  <h3 className="text-2xl font-bold text-[#1C1917] mb-4 font-playfair">Planning estimate</h3>
+                  <p className="text-lg leading-relaxed text-[#141210]">
+                    Many buyers budget roughly <strong className="text-[#1C1917]">$80–$180 per month</strong> for homeowners insurance (estimate only—get quotes with the property address before you remove loan contingencies). Flood insurance is generally not required on standard lots here, but verify with your lender and insurer.
+                  </p>
+                </section>
+              </ScrollAnimation>
+
+              <ScrollAnimation delay={400}>
+                <section id="internet" className="mb-16">
+                  <h2 className="text-3xl md:text-4xl font-bold text-[#1C1917] mb-6 font-playfair">
+                    Internet, phone, and streaming
+                  </h2>
+                  <p className="text-lg leading-relaxed text-[#141210]">
+                    Fiber and cable providers serve most of Sun City Summerlin. Combined internet and TV packages often land around <strong className="text-[#1C1917]">$70–$150 per month</strong> depending on speed and bundles (estimate). Cell service is strong in northwest Summerlin; many retirees drop landlines entirely.
+                  </p>
+                </section>
+              </ScrollAnimation>
+
+              <ScrollAnimation delay={450}>
+                <section id="maintenance" className="mb-16">
+                  <h2 className="text-3xl md:text-4xl font-bold text-[#1C1917] mb-6 font-playfair">
+                    Maintenance for 1989–2002 Del Webb homes
+                  </h2>
+                  <p className="text-lg leading-relaxed text-[#141210] mb-4">
+                    Even move-in ready homes need ongoing reserves. Roofs, water heaters, and AC compressors have finite lifespans in the desert.
+                  </p>
+                  <h3 className="text-2xl font-bold text-[#1C1917] mb-4 font-playfair">Common reserve line items</h3>
+                  <ul className="list-disc pl-6 space-y-2 text-lg text-[#141210] mb-4">
+                    <li>HVAC service twice per year and eventual system replacement</li>
+                    <li>Water heater or tankless maintenance</li>
+                    <li>Pool/spa equipment if the home includes them</li>
+                    <li>Exterior paint cycles approved by HOA color palettes</li>
+                    <li>Desert landscaping refresh (rock, plants, irrigation drips)</li>
+                  </ul>
+                  <p className="text-lg leading-relaxed text-[#141210]">
+                    A simple rule: set aside <strong className="text-[#1C1917]">1% of home value per year</strong> as a maintenance reserve (estimate), adjusted up if inspection reports show an older roof or AC.
+                  </p>
+                </section>
+              </ScrollAnimation>
+
+              <ScrollAnimation delay={500}>
+                <section id="sample-budgets" className="mb-16">
+                  <h2 className="text-3xl md:text-4xl font-bold text-[#1C1917] mb-6 font-playfair">
+                    Sample monthly budgets (estimates only)
+                  </h2>
+                  <p className="text-lg leading-relaxed text-[#141210] mb-6">
+                    These scenarios exclude the mortgage principal and interest—they cover carrying costs after you own the home. Numbers are rounded planning tools, not guarantees.
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div className="bg-[#F7F6F4] rounded-lg p-6 border border-[#1C1917]/20">
+                      <h3 className="text-xl font-bold text-[#1C1917] mb-4 font-playfair">~$400,000 home (estimate)</h3>
+                      <ul className="space-y-2 text-[#141210]">
+                        <li>HOA: ~$165</li>
+                        <li>Utilities: ~$300</li>
+                        <li>Property tax: ~$250–$350 (varies by assessment)</li>
+                        <li>Insurance: ~$100</li>
+                        <li>Internet: ~$90</li>
+                        <li>Maintenance reserve: ~$330 (~1% annually)</li>
+                        <li className="pt-2 font-bold text-[#1C1917]">Subtotal: ~$1,235–$1,335 / month (no golf)</li>
+                      </ul>
+                    </div>
+                    <div className="bg-[#F7F6F4] rounded-lg p-6 border border-[#1C1917]/20">
+                      <h3 className="text-xl font-bold text-[#1C1917] mb-4 font-playfair">~$600,000 home (estimate)</h3>
+                      <ul className="space-y-2 text-[#141210]">
+                        <li>HOA: ~$165</li>
+                        <li>Utilities: ~$350 (larger footprint / pool possible)</li>
+                        <li>Property tax: ~$375–$500 (varies by assessment)</li>
+                        <li>Insurance: ~$140</li>
+                        <li>Internet: ~$100</li>
+                        <li>Maintenance reserve: ~$500 (~1% annually)</li>
+                        <li>Optional golf membership: ask Golf Summerlin for current dues</li>
+                        <li className="pt-2 font-bold text-[#1C1917]">Subtotal: ~$1,630–$1,755 / month (no golf)</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <p className="text-sm text-[#57534E]">
+                    All figures labeled as estimates. Add your loan payment, HOA specials if any, and lifestyle costs (clubs, dining, travel) for a full retirement budget.
+                  </p>
+                </section>
+              </ScrollAnimation>
+
+              <ScrollAnimation delay={550}>
+                <section id="buyer-agent" className="mb-16">
+                  <h2 className="text-3xl md:text-4xl font-bold text-[#1C1917] mb-6 font-playfair">
+                    How a buyer agent helps you budget before you offer
+                  </h2>
+                  <p className="text-lg leading-relaxed text-[#141210] mb-4">
+                    Online mortgage calculators default to generic tax and insurance guesses. A Sun City Summerlin specialist pulls actual tax bills, estimates utilities from bills when available, and flags homes with older mechanicals that will change your first-year spend.
+                  </p>
+                  <h3 className="text-2xl font-bold text-[#1C1917] mb-4 font-playfair">Before you write an offer</h3>
+                  <ul className="list-disc pl-6 space-y-2 text-lg text-[#141210] mb-4">
+                    <li>Compare monthly carry across two or three floor plans you are considering</li>
+                    <li>Match HOA lifestyle to how you will actually use amenities</li>
+                    <li>Read inspection findings through a &quot;monthly cost&quot; lens—HVAC age is a budget line, not just a negotiating point</li>
+                    <li>Coordinate lenders who understand 55+ communities and Nevada tax timing</li>
+                  </ul>
+                  <p className="text-lg leading-relaxed text-[#141210]">
+                    Learn more about{" "}
+                    <Link href="/services/buying-agent-services" className="text-[#1C1917] font-semibold underline hover:text-[#57534E]">
+                      buyer representation
+                    </Link>
+                    {" "}or schedule at{" "}
+                    <Link href="/schedule" className="text-[#1C1917] font-semibold underline hover:text-[#57534E]">
+                      /schedule
+                    </Link>
+                    . Dr. Jan Duffy: (702) 718-0043 · 9406 Del Webb Blvd, Las Vegas, NV 89134.
+                  </p>
+                </section>
+              </ScrollAnimation>
+
+              <ScrollAnimation delay={600}>
+                <section id="faq" className="mb-16">
+                  <h2 className="text-3xl md:text-4xl font-bold text-[#1C1917] mb-8 font-playfair">
+                    Frequently Asked Questions
+                  </h2>
+                  <div className="space-y-8">
+                    {faqs.map((faq) => (
+                      <div
+                        key={faq.question}
+                        className="bg-white border border-gray-200 rounded-lg p-6"
+                      >
+                        <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
+                          {faq.question}
+                        </h3>
+                        <p className="text-[#141210] leading-relaxed">{faq.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </ScrollAnimation>
+            </div>
+          </div>
+        </div>
+
         <section className="py-12 md:py-16 bg-[#1C1917] text-white" aria-label="CTA">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
@@ -178,16 +492,23 @@ export default function What55BuyersSpendPage() {
             </div>
           </div>
         </section>
+        <Script
+          id="faq-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqSchema).replaceAll("<", "\\u003c"),
+          }}
+        />
+        <Script
+          id="article-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(articleSchema).replaceAll("<", "\\u003c"),
+          }}
+        />
       </main>
       <LocalVisitSection heading="Review 89134 costs with Dr. Jan Duffy in person" />
       <Footer />
-      <Script
-        id="article-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(articleSchema).replaceAll("<", "\\u003c"),
-        }}
-      />
     </>
   );
 }

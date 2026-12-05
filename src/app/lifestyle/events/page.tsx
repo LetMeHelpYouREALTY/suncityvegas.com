@@ -39,6 +39,16 @@ export const metadata: Metadata = {
 };
 
 
+const eventsPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.suncityvegas.com/lifestyle/events",
+  name: "Sun City Summerlin Events & Activities | Year-Round Calendar",
+  description:
+    "Year-round events at Sun City Summerlin in Las Vegas: concerts, holiday gatherings, and socials in this 55+ active adult community.",
+  url: "https://www.suncityvegas.com/lifestyle/events",
+};
+
 export default function EventsPage() {
   const eventTypes = [
     {
@@ -99,6 +109,12 @@ export default function EventsPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(eventsPageSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
       <Breadcrumbs
         items={[

@@ -1,5 +1,26 @@
 import type { MetadataRoute } from "next";
 
+const AI_CRAWLERS = [
+  "GPTBot",
+  "ChatGPT-User",
+  "OAI-SearchBot",
+  "ClaudeBot",
+  "Claude-User",
+  "Claude-SearchBot",
+  "anthropic-ai",
+  "PerplexityBot",
+  "Google-Extended",
+  "cohere-ai",
+  "Applebot-Extended",
+  "Amazonbot",
+  "meta-externalagent",
+  "meta-externalfetcher",
+  "YouBot",
+  "Diffbot",
+  "CCBot",
+  "Bytespider",
+] as const;
+
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const baseUrl = "https://www.suncityvegas.com";
 
@@ -16,18 +37,10 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
           "/floor-plans-simple",
         ],
       },
-      { userAgent: "GPTBot", allow: "/" },
-      { userAgent: "ChatGPT-User", allow: "/" },
-      { userAgent: "OAI-SearchBot", allow: "/" },
-      { userAgent: "ClaudeBot", allow: "/" },
-      { userAgent: "Claude-Web", allow: "/" },
-      { userAgent: "PerplexityBot", allow: "/" },
-      { userAgent: "Applebot-Extended", allow: "/" },
-      { userAgent: "Bytespider", allow: "/" },
-      { userAgent: "Google-Extended", allow: "/" },
-      { userAgent: "CCBot", allow: "/" },
-      { userAgent: "cohere-ai", allow: "/" },
-      { userAgent: "Meta-ExternalAgent", allow: "/" },
+      ...AI_CRAWLERS.map((userAgent) => ({
+        userAgent,
+        allow: "/",
+      })),
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
     host: baseUrl,
