@@ -1,14 +1,12 @@
 import type { Metadata } from 'next';
 import CdnImage from '@components/CdnImage';
 import Navbar from '@components/navbar';
-import Footer from '@components/footer';
 import Breadcrumbs from '@components/Breadcrumbs';
 import PageHero from "@components/PageHero";
 import FAQAccordion from '@components/FAQAccordion';
 import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { pageHeroImages } from "@/lib/page-heroes";
-import LocalVisitSection from "@components/LocalVisitSection";
 import { getAllQuestions } from '@/lib/faqData';
 import Link from 'next/link';
 import { siteConfig } from "@/lib/site-config";
@@ -245,8 +243,6 @@ export default function FAQPage() {
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Ask Dr. Jan Duffy at the Sun City Summerlin Google pin" />
-      <Footer />
-    </>
+</>
   );
 }

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, ExternalLink } from "lucide-react";
 import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site-config";
@@ -182,7 +182,7 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Desktop CTA & Phone */}
+          {/* Desktop CTA & Phone + GBP profile */}
           <div className="hidden lg:flex items-center gap-3 xl:gap-4">
             <a
               href={siteConfig.phoneHref}
@@ -191,6 +191,16 @@ export default function Navbar() {
             >
               <Phone className="w-4 h-4" />
               <span className="font-medium">{siteConfig.phoneDisplay}</span>
+            </a>
+            <a
+              href={siteConfig.google.profileShareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1C1917] underline underline-offset-2 min-h-[44px]"
+              aria-label={`Open Google Business Profile for ${siteConfig.gbpShortName}`}
+            >
+              <ExternalLink className="w-4 h-4" aria-hidden />
+              Google Profile
             </a>
             <Button
               asChild
@@ -217,10 +227,12 @@ export default function Navbar() {
         <div
           className={cn(
             "lg:hidden overflow-hidden transition-all duration-300 ease-in-out",
-            isOpen ? "max-h-[800px] opacity-100" : "max-h-0 opacity-0"
+            isOpen
+              ? "max-h-[min(85dvh,900px)] opacity-100"
+              : "max-h-0 opacity-0"
           )}
         >
-          <div className="mt-4 pb-4 border-t border-[#B8A078]/20 pt-4">
+          <div className="mt-4 max-h-[min(75dvh,820px)] overflow-y-auto overscroll-contain pb-4 border-t border-[#B8A078]/20 pt-4">
             <div className="flex flex-col gap-1">
               {allNavLinks.map((link) => (
                 <Link
@@ -245,6 +257,17 @@ export default function Navbar() {
                 >
                   <Phone className="w-4 h-4" />
                   <span className="font-medium">{siteConfig.phoneDisplay}</span>
+                </a>
+                <a
+                  href={siteConfig.google.profileShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-[#1C1917] font-semibold underline underline-offset-2 px-4 py-3 rounded-md min-h-[48px] touch-manipulation"
+                  aria-label={`Open Google Business Profile for ${siteConfig.gbpShortName}`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  <ExternalLink className="w-4 h-4" aria-hidden />
+                  Google Business Profile
                 </a>
                 <Button
                   asChild
