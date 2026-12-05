@@ -89,6 +89,9 @@ const nextConfig = {
         source: '/_next/static/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+          // Build-hashed assets are not landing pages; keep Google from treating
+          // stale deployment chunk URLs as indexable documents after redeploys.
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
         ],
       },
       {
