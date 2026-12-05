@@ -227,10 +227,12 @@ export default function Navbar() {
         <div
           className={cn(
             "lg:hidden overflow-hidden transition-all duration-300 ease-in-out",
-            isOpen ? "max-h-[800px] opacity-100" : "max-h-0 opacity-0"
+            isOpen
+              ? "max-h-[min(85dvh,900px)] opacity-100"
+              : "max-h-0 opacity-0"
           )}
         >
-          <div className="mt-4 pb-4 border-t border-[#B8A078]/20 pt-4">
+          <div className="mt-4 max-h-[min(75dvh,820px)] overflow-y-auto overscroll-contain pb-4 border-t border-[#B8A078]/20 pt-4">
             <div className="flex flex-col gap-1">
               {allNavLinks.map((link) => (
                 <Link
