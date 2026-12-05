@@ -16,6 +16,7 @@ import ExploreCommunitySection from "@components/sections/explore-community";
 import FeaturedListingSection from "@components/sections/featured-listing";
 import MarketStatsSection from "@components/sections/market-stats";
 import ServicesAeoSection from "@components/sections/services-aeo";
+import AeoBuyerAnswersSection from "@components/sections/aeo-buyer-answers";
 import FaqJsonLd from "@components/FaqJsonLd";
 import { homepageFaqs } from "@/lib/faqData";
 
@@ -97,6 +98,7 @@ export default function Home() {
         {/* Explore Community Section - Prominent internal linking for sitelinks */}
         <ExploreCommunitySection />
         <ServicesAeoSection />
+        <AeoBuyerAnswersSection />
         {/* Market Statistics */}
         <MarketStatsSection />
         {/* Market Insights - Latest Real Estate News */}

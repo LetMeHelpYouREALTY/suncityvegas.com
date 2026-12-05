@@ -81,7 +81,7 @@ export default function CommunityPage() {
 
         <PageHero
           title="Discover Sun City Summerlin"
-          subtitle="One of the nation's premiere active adult communities. Organized by Del Webb Corporation in 1989, featuring 7,781 single-family homes, 4 golf courses, 4 fitness centers, an Olympic-sized pool, and extensive recreation facilities."
+          subtitle="One of the nation's premiere active adult communities. Organized by Del Webb Corporation in 1989, featuring about 7,781 single-family homes, Golf Summerlin courses, recreation campuses with fitness facilities, pools, and extensive clubs—confirm current amenity details with the association."
           imageSrc={pageHeroImages.community.src}
           imageAlt={pageHeroImages.community.alt}
         >

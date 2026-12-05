@@ -21,16 +21,16 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Amenities | Sun City Summerlin | 4 Golf Courses & 3 Rec Centers",
+  title: "Amenities | Sun City Summerlin | Golf & 3 Rec Centers",
   description:
-    "Discover world-class amenities at Sun City Summerlin: 4 championship golf courses, 3 recreation centers, 80+ clubs, pools, tennis, pickleball. Las Vegas' premier 55+ community.",
+    "Discover amenities at Sun City Summerlin: multiple Golf Summerlin courses, 3 recreation centers, 80+ clubs, pools, tennis, pickleball. Las Vegas 55+ community with Dr. Jan Duffy.",
   alternates: {
     canonical: "https://www.suncityvegas.com/amenities",
   },
   openGraph: {
-    title: "Amenities | Sun City Summerlin | 4 Golf Courses & 3 Rec Centers",
+    title: "Amenities | Sun City Summerlin | Golf & 3 Rec Centers",
     description:
-      "World-class amenities: 4 golf courses, 3 rec centers, 80+ clubs, pools, tennis, pickleball at Sun City Summerlin.",
+      "Amenities: Golf Summerlin courses, 3 rec centers, 80+ clubs, pools, tennis, pickleball at Sun City Summerlin.",
     url: "https://www.suncityvegas.com/amenities",
     siteName: "Sun City Summerlin Homes for Sale | Dr. Jan Duffy",
     locale: "en_US",
@@ -46,8 +46,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Amenities | Sun City Summerlin | 4 Golf Courses & 3 Rec Centers",
-    description: "World-class amenities at Las Vegas' premier 55+ community.",
+    title: "Amenities | Sun City Summerlin | Golf & 3 Rec Centers",
+    description: "Golf Summerlin courses, recreation campuses, and clubs at Sun City Summerlin.",
     images: ["https://www.suncityvegas.com/images/amenities/amenities-overview-hero.jpg"],
   },
 };
@@ -192,9 +192,9 @@ const amenitiesWebPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "@id": "https://www.suncityvegas.com/amenities",
-  name: "Amenities | Sun City Summerlin | 4 Golf Courses & 3 Rec Centers",
+  name: "Amenities | Sun City Summerlin | Golf & 3 Rec Centers",
   description:
-    "Discover world-class amenities at Sun City Summerlin: 4 championship golf courses, 3 recreation centers, 80+ clubs, pools, tennis, pickleball. Las Vegas' premier 55+ community.",
+    "Discover amenities at Sun City Summerlin: multiple Golf Summerlin courses, 3 recreation centers, 80+ clubs, pools, tennis, pickleball. Las Vegas 55+ community with Dr. Jan Duffy.",
   url: "https://www.suncityvegas.com/amenities",
 };
 
@@ -221,7 +221,7 @@ export default function AmenitiesPage() {
       <main className="pt-16 md:pt-20">
         <PageHero
           title="Sun City Summerlin Amenities | Golf, Rec Centers & Clubs"
-          subtitle="Sun City Summerlin offers unmatched amenities: 4 championship golf courses, 3 recreation centers totaling over 125,000 sq ft, and 80+ clubs. View homes with access to these amenities."
+          subtitle="Sun City Summerlin amenities include Golf Summerlin courses, 3 recreation centers totaling over 125,000 sq ft, and 80+ clubs. Confirm current golf and facility access, then view homes with Dr. Jan Duffy."
           imageSrc={pageHeroImages.amenities.src}
           imageAlt={pageHeroImages.amenities.alt}
         />

@@ -101,7 +101,7 @@ const events = [
   {
     title: "Golf Tournaments",
     description:
-      "Regular tournaments across all 4 championship courses",
+      "Regular tournaments across Golf Summerlin’s 18-hole layouts",
   },
   {
     title: "Educational Seminars",

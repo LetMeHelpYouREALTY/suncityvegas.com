@@ -103,9 +103,10 @@ export const siteConfig = {
     twitter: "https://x.com/drjanduffy"
   },
 
-  // Community Stats
+  // Community Stats — prefer “verify with HOA / Golf Summerlin” in UI copy
   communityStats: {
-    golfCourses: 4,
+    /** Eighteen-hole layouts commonly cited; confirm current Golf Summerlin inventory */
+    golfCourses: 3,
     recCenters: 3,
     clubs: "80+",
     pools: "Multiple",
@@ -113,11 +114,12 @@ export const siteConfig = {
     ageRestriction: "55+"
   },
 
-  // Price Range
+  // Price Range (planning band — not a live MLS quote)
   priceRange: {
     min: "$300K",
     max: "$800K+",
-    average: "$450K"
+    average: "$450K",
+    asOfNote: "Planning estimates only; pull live MLS comps before pricing.",
   }
 }
 

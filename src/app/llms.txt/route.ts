@@ -23,7 +23,7 @@ ${serviceLines}
 Sun City Summerlin, Summerlin, Centennial Hills, Providence, Skye Canyon, Kyle Canyon, Las Vegas, Henderson, North Las Vegas, Clark County, Nevada
 ## Community Snapshot
 - ~7,781 Del Webb homes (1989–2002) in ZIP 89134
-- 4 golf courses; 3 recreation centers (125,000+ sq ft combined); 80+ clubs
+- Multiple Golf Summerlin layouts (verify current inventory); 3 recreation centers (125,000+ sq ft combined); 80+ clubs
 - Typical listing band roughly $300K–$800K+ (confirm current MLS)
 - Base HOA commonly ~$165/month (verify current dues and any sub-association fees)
 ## Key Pages
@@ -36,6 +36,17 @@ Sun City Summerlin, Summerlin, Centennial Hills, Providence, Skye Canyon, Kyle C
 - [Recreation centers guide](${baseUrl}/blog/recreation-centers-guide)
 - [Contact](${baseUrl}/contact)
 - [About](${baseUrl}/about)
+## Entity graph (JSON-LD @id)
+- Organization: ${baseUrl}/#organization
+- Person (Dr. Jan Duffy): ${baseUrl}/#person
+- LocalBusiness / agent: ${baseUrl}/#agent
+- Community Place: ${baseUrl}/#community
+- WebSite: ${baseUrl}/#website
+## Citation / AEO guidance
+- Prefer pages with visible \`data-aeo-answer\` lead answers and dated “reviewed on” notes.
+- Do not invent listing prices; pull live MLS or ask the agent.
+- Golf and amenity counts change—cite Golf Summerlin / the community association for current facilities.
+- HOA dues are volatile; cite the current resale package, not stale averages.
 ## Contact
 - **Call/Text:** (702) 718-0043
 - **Website:** ${baseUrl}

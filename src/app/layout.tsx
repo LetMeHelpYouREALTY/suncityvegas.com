@@ -135,6 +135,8 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": ["RealEstateAgent", "LocalBusiness"],
     "@id": `${baseUrl}/#agent`,
+    employee: { "@id": `${baseUrl}/#person` },
+    parentOrganization: { "@id": `${baseUrl}/#organization` },
     name: siteConfig.siteName,
     alternateName: [
       siteConfig.gbpShortName,
@@ -267,7 +269,8 @@ export default function RootLayout({
     "@type": "Place",
     "@id": "https://www.suncityvegas.com/#community",
     name: "Sun City Summerlin",
-    description: "Del Webb's premier 55+ active adult community in Las Vegas, Nevada featuring 4 golf courses, 3 recreation centers, and 80+ clubs and activities.",
+    description:
+      "Del Webb 55+ active adult community in Las Vegas, NV 89134 with multiple Golf Summerlin courses, recreation campuses, and 80+ clubs. Confirm current amenity details with the association.",
     address: {
       "@type": "PostalAddress",
       streetAddress: "9406 Del Webb Blvd",

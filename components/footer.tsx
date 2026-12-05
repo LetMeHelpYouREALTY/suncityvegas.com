@@ -12,7 +12,7 @@ export default function Footer() {
           <div>
             <GbpBrandLogo variant="footer" className="mb-4" />
             <p className="text-gray-300 mb-4">
-              {siteConfig.siteName}. Las Vegas&apos; premier 55+ active adult community—4 golf courses, 3 recreation centers, 80+ clubs. Helping retirees find the perfect home, licensed since 2008 · 35 years in Las Vegas.
+              {siteConfig.siteName}. Las Vegas 55+ active adult community—Golf Summerlin courses, 3 recreation centers, 80+ clubs. Helping retirees find the right home, licensed since 2008 · 35 years in Las Vegas.
             </p>
             <a
               href={siteConfig.google.profileShareUrl}

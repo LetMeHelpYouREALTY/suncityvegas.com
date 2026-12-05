@@ -213,7 +213,7 @@ function generateSchemaMarkup(flyer: NonNullable<ReturnType<typeof getFlyerBySlu
       "@context": "https://schema.org",
       "@type": "ResidentialComplex",
       name: "Sun City Summerlin",
-      description: "Las Vegas' premier 55+ active adult community featuring 4 golf courses, 3 recreation centers, and 80+ clubs.",
+      description: "Las Vegas 55+ active adult community featuring Golf Summerlin courses, 3 recreation centers, and 80+ clubs.",
       address: {
         "@type": "PostalAddress",
         streetAddress: "9406 Del Webb Blvd",
@@ -278,7 +278,7 @@ function generateSchemaMarkup(flyer: NonNullable<ReturnType<typeof getFlyerBySlu
           name: "What is Sun City Summerlin?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Sun City Summerlin is Las Vegas' premier 55+ active adult community, built by Del Webb starting in 1989. It features 7,781 homes, 4 golf courses, 3 recreation centers, and 80+ social clubs.",
+            text: "Sun City Summerlin is a Las Vegas 55+ active adult community, built by Del Webb starting in 1989. It features about 7,781 homes, Golf Summerlin courses, 3 recreation centers, and 80+ social clubs.",
           },
         },
         {
@@ -294,7 +294,7 @@ function generateSchemaMarkup(flyer: NonNullable<ReturnType<typeof getFlyerBySlu
           name: "What amenities does Sun City Summerlin offer?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Sun City Summerlin offers 4 golf courses (Highland Falls, Palm Valley, Eagle Crest, Starbright Par 3), 3 recreation centers (Mountain Shadows, Desert Vista, Pinnacle), swimming pools, fitness centers, pickleball courts, tennis courts, bocce ball, and 80+ social clubs.",
+            text: "Sun City Summerlin offers Golf Summerlin layouts (including Highland Falls, Palm Valley, Eagle Crest, and short-course options—confirm current inventory), 3 recreation centers (Mountain Shadows, Desert Vista, Pinnacle), swimming pools, fitness centers, pickleball courts, tennis courts, bocce ball, and 80+ social clubs.",
           },
         },
         {
@@ -665,7 +665,7 @@ export default async function FlyerPage({
                 {[
                   {
                     q: "What is Sun City Summerlin?",
-                    a: "Sun City Summerlin is Las Vegas' premier 55+ active adult community, built by Del Webb starting in 1989. It features 7,781 homes, 4 golf courses, 3 recreation centers, and 80+ social clubs. Located in the Summerlin master-planned community, it offers an unparalleled retirement lifestyle.",
+                    a: "Sun City Summerlin is a Las Vegas 55+ active adult community, built by Del Webb starting in 1989. It features about 7,781 homes, Golf Summerlin courses, 3 recreation centers, and 80+ social clubs. Located in the Summerlin master-planned community, it offers a full active-adult lifestyle—confirm current amenity access with the association.",
                   },
                   {
                     q: "What are the HOA fees at Sun City Summerlin?",
@@ -673,7 +673,7 @@ export default async function FlyerPage({
                   },
                   {
                     q: "What amenities does Sun City Summerlin offer?",
-                    a: "Sun City Summerlin offers 4 golf courses (Highland Falls, Palm Valley, Eagle Crest, and Starbright Par 3), 3 recreation centers (Mountain Shadows, Desert Vista, and Pinnacle), swimming pools, fitness centers, pickleball courts, tennis courts, bocce ball, walking trails, and 80+ social clubs.",
+                    a: "Sun City Summerlin offers Golf Summerlin layouts (including Highland Falls, Palm Valley, Eagle Crest, and short-course options—confirm current inventory), 3 recreation centers (Mountain Shadows, Desert Vista, and Pinnacle), swimming pools, fitness centers, pickleball courts, tennis courts, bocce ball, walking trails, and 80+ social clubs.",
                   },
                   {
                     q: "How far is Sun City Summerlin from the Las Vegas Strip?",
@@ -711,7 +711,7 @@ export default async function FlyerPage({
                     Amenities
                   </h3>
                   <p className="text-[#141210] text-sm">
-                    4 golf courses, 3 rec centers, pools & more
+                    Golf Summerlin courses, 3 rec centers, pools & more
                   </p>
                 </Link>
                 <Link

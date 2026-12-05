@@ -47,7 +47,7 @@ export const blogPosts: Record<string, BlogPost> = {
 <p>When you browse <a href="/homes-for-sale">homes for sale in Sun City Summerlin</a>, pay attention to HOA disclosures, roof age, and pool/spa condition. Those items affect both monthly carrying costs and negotiation leverage. <a href="/services/buying-agent-services">Buyer agent services</a> include comparing village-specific HOA sub-associations (where applicable), reviewing resale certificates, and lining up inspectors familiar with 1990s-era construction in Clark County.</p>
 
 <h2>Gated Access and On-Site Amenities</h2>
-<p>Residents enter through controlled gates; visitors typically check in at guard stations according to community rules. Beyond the gates, the lifestyle centerpiece is scale: four championship and executive golf courses (memberships are separate from the base HOA), three large recreation centers totaling well over 125,000 square feet combined, and more than 80 resident clubs.</p>
+<p>Residents enter through controlled community entry; visitors typically check in according to association rules. Beyond the gates, the lifestyle centerpiece is scale: multiple Golf Summerlin layouts (memberships are separate from the base HOA), three large recreation centers totaling well over 125,000 square feet combined, and more than 80 resident clubs.</p>
 <p>Base HOA dues are commonly cited around $165 per month, though assessments can adjust and some villages carry additional sub-HOA fees. For line-item detail, see our guide to <a href="/blog/sun-city-summerlin-hoa-fees">Sun City Summerlin HOA fees</a> or tour amenities in person via the <a href="/amenities">amenities overview</a>.</p>
 
 <h2>Who Sun City Summerlin Fits—and Who Should Look Elsewhere</h2>
