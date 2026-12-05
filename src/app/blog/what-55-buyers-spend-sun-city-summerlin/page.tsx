@@ -42,43 +42,40 @@ export const metadata: Metadata = {
   },
 };
 
+const faqs = [
+  {
+    question: "What is the monthly HOA fee in Sun City Summerlin?",
+    answer:
+      "Approximately $165 per month (subject to change) for the master HOA, covering gates, recreation campuses, and community amenities—not golf play or private yard maintenance.",
+  },
+  {
+    question: "How much are utilities each month?",
+    answer:
+      "Many buyers see $250–$450 per month combined for electric, gas, water, sewer, and trash, with summer AC driving the upper end. Request past bills when sellers can share them.",
+  },
+  {
+    question: "How do Nevada property taxes work here?",
+    answer:
+      "Clark County assesses value and bills annually; many owners pay monthly through escrow. Rates depend on assessed value, caps, and exemptions—verify on each home before you offer.",
+  },
+  {
+    question: "Is golf included in HOA?",
+    answer:
+      "No. Golf Summerlin memberships are optional and priced separately. Recreation centers and clubs remain available through HOA dues without golf.",
+  },
+] as const;
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What is the monthly HOA fee in Sun City Summerlin?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The Sun City Summerlin master HOA is approximately $165 per month (subject to change). That fee covers guard-gated entries, recreation campuses, pools, fitness areas, and community landscaping—not individual yard maintenance inside your lot lines. Golf play requires a separate Golf Summerlin membership.",
-      },
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
     },
-    {
-      "@type": "Question",
-      name: "How much are utilities for a typical Sun City Summerlin home?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Most single-story homes in the 1,400–2,400 sq ft range see combined electric, gas, water, sewer, and trash in a rough band of $250–$450 per month depending on season, pool/spa equipment, and thermostat habits. Summer cooling drives the high end; winter months are usually lower.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How are property taxes calculated for Sun City Summerlin homes?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Nevada property tax is based on assessed value with caps and exemptions that vary by owner occupancy and age. Clark County bills annually but many owners pay through escrow monthly. Your exact rate depends on purchase price, assessed value, and applicable abatements—verify with the county assessor and your lender before you offer.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is golf included in the Sun City Summerlin HOA fee?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. HOA covers community recreation and gates; Golf Summerlin memberships are optional and priced separately for Palm Valley, Highland Falls, and Eagle Crest. Budget golf only if you plan to play regularly—many residents enjoy recreation centers and clubs without a golf contract.",
-      },
-    },
-  ],
+  })),
 };
 
 const articleSchema = {
@@ -130,9 +127,14 @@ export default function What55BuyersSpendPage() {
           <div className="flex flex-wrap items-center gap-4 text-gray-100">
             <div className="flex items-center gap-2">
               <Calendar className="w-5 h-5" />
-              <time dateTime="2026-12-05">December 5, 2026</time>
+              <time dateTime="2026-01-27">January 27, 2026</time>
             </div>
-            <span>•</span>
+            <span aria-hidden>•</span>
+            <span>
+              Updated{" "}
+              <time dateTime="2026-12-05">December 5, 2026</time>
+            </span>
+            <span aria-hidden>•</span>
             <span>By Dr. Jan Duffy</span>
           </div>
         </PageHero>
@@ -310,7 +312,7 @@ export default function What55BuyersSpendPage() {
                     Optional Golf Summerlin memberships
                   </h2>
                   <p className="text-lg leading-relaxed text-[#141210] mb-4">
-                    Sun City Summerlin includes four golf courses operated as Golf Summerlin—Palm Valley, Highland Falls, Eagle Crest, and the Trails. HOA dues do <em>not</em> include unlimited play.
+                    Sun City Summerlin includes four golf courses—Highland Falls, Palm Valley, Eagle Crest, and Stonebridge. Golf Summerlin memberships are optional and separate from HOA. HOA dues do <em>not</em> include unlimited play.
                   </p>
                   <h3 className="text-2xl font-bold text-[#1C1917] mb-4 font-playfair">Budgeting golf</h3>
                   <p className="text-lg leading-relaxed text-[#141210] mb-4">
@@ -446,38 +448,17 @@ export default function What55BuyersSpendPage() {
                     Frequently Asked Questions
                   </h2>
                   <div className="space-y-8">
-                    <div className="bg-white border border-gray-200 rounded-lg p-6">
-                      <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                        What is the monthly HOA fee in Sun City Summerlin?
-                      </h3>
-                      <p className="text-[#141210] leading-relaxed">
-                        Approximately $165 per month (subject to change) for the master HOA, covering gates, recreation campuses, and community amenities—not golf play or private yard maintenance.
-                      </p>
-                    </div>
-                    <div className="bg-white border border-gray-200 rounded-lg p-6">
-                      <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                        How much are utilities each month?
-                      </h3>
-                      <p className="text-[#141210] leading-relaxed">
-                        Many buyers see $250–$450 per month combined for electric, gas, water, sewer, and trash, with summer AC driving the upper end. Request past bills when sellers can share them.
-                      </p>
-                    </div>
-                    <div className="bg-white border border-gray-200 rounded-lg p-6">
-                      <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                        How do Nevada property taxes work here?
-                      </h3>
-                      <p className="text-[#141210] leading-relaxed">
-                        Clark County assesses value and bills annually; many owners pay monthly through escrow. Rates depend on assessed value, caps, and exemptions—verify on each home before you offer.
-                      </p>
-                    </div>
-                    <div className="bg-white border border-gray-200 rounded-lg p-6">
-                      <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                        Is golf included in HOA?
-                      </h3>
-                      <p className="text-[#141210] leading-relaxed">
-                        No. Golf Summerlin memberships are optional and priced separately. Recreation centers and clubs remain available through HOA dues without golf.
-                      </p>
-                    </div>
+                    {faqs.map((faq) => (
+                      <div
+                        key={faq.question}
+                        className="bg-white border border-gray-200 rounded-lg p-6"
+                      >
+                        <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
+                          {faq.question}
+                        </h3>
+                        <p className="text-[#141210] leading-relaxed">{faq.answer}</p>
+                      </div>
+                    ))}
                   </div>
                 </section>
               </ScrollAnimation>

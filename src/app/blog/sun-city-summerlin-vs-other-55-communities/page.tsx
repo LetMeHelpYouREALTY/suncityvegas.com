@@ -43,43 +43,40 @@ export const metadata: Metadata = {
   },
 };
 
+const faqs = [
+  {
+    question: "Is Sun City Summerlin the largest 55+ community in Las Vegas?",
+    answer:
+      "Yes—Sun City Summerlin is the largest 55+ Del Webb community in the valley with 7,781 homes on roughly 2,400 acres in northwest Summerlin. That scale drives resale inventory and on-site programming.",
+  },
+  {
+    question: "Sun City Summerlin or Sun City Anthem—which is better?",
+    answer:
+      "Neither is universally better. Summerlin fits west-side buyers near Red Rock and Downtown Summerlin; Anthem fits southeast valley and Henderson-centered lives. Compare commutes, doctors, and recreation habits before price.",
+  },
+  {
+    question: "How does Siena compare on amenities?",
+    answer:
+      "Sun City Summerlin offers broader golf and recreation scale; Siena offers a tighter 55+ enclave with newer homes and a south-valley address. Pick based on location and social scale, not marketing adjectives.",
+  },
+  {
+    question: "Can you tour multiple 55+ communities in one trip?",
+    answer:
+      "Yes. I schedule Sun City Summerlin tours from Del Webb Boulevard and can coordinate drives to Anthem, Siena, or north-valley options so you compare neighborhoods while details are fresh. Call (702) 718-0043 to plan your day.",
+  },
+] as const;
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Is Sun City Summerlin the largest 55+ community in Las Vegas?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sun City Summerlin is the largest Del Webb 55+ community in the Las Vegas area, with 7,781 single-story homes built from 1989 to 2002 on roughly 2,400 acres in northwest Summerlin. Scale drives inventory choice, club variety, and resale comparables.",
-      },
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
     },
-    {
-      "@type": "Question",
-      name: "How does Sun City Summerlin compare to Sun City Anthem?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sun City Summerlin sits in west Las Vegas near Red Rock Canyon and Downtown Summerlin with four golf courses and three large recreation centers. Sun City Anthem is in Henderson with its own golf and recreation footprint and a different commute pattern toward the southeast valley. Buyers often choose based on which side of town they prefer and where family and doctors are located.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is Siena or Sun City Summerlin better for amenities?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sun City Summerlin offers Del Webb scale—multiple golf courses, three rec campuses, and 80+ clubs. Siena south of the Strip is a newer guard-gated 55+ enclave with its own clubhouse culture and generally newer construction vintages. Neither is objectively better; Sun City wins on breadth and mature landscaping, while Siena appeals to buyers who want newer roofs and a different location near the airport corridor.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which Las Vegas 55+ community fits buyers who want northwest Summerlin location?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sun City Summerlin is the primary 55+ master community in northwest Summerlin (89134). Other Summerlin villages are mostly all-ages. If Red Rock views, Del Webb amenities, and proximity to Downtown Summerlin matter most, Sun City Summerlin is usually the comparison point—not a small boutique 55+ HOA elsewhere in the valley.",
-      },
-    },
-  ],
+  })),
 };
 
 const articleSchema = {
@@ -133,9 +130,14 @@ export default function SunCityVsOther55CommunitiesPage() {
           <div className="flex flex-wrap items-center gap-4 text-gray-100">
             <div className="flex items-center gap-2">
               <Calendar className="w-5 h-5" />
-              <time dateTime="2026-12-05">December 5, 2026</time>
+              <time dateTime="2026-01-27">January 27, 2026</time>
             </div>
-            <span>•</span>
+            <span aria-hidden>•</span>
+            <span>
+              Updated{" "}
+              <time dateTime="2026-12-05">December 5, 2026</time>
+            </span>
+            <span aria-hidden>•</span>
             <span>By Dr. Jan Duffy</span>
           </div>
         </PageHero>
@@ -435,38 +437,17 @@ export default function SunCityVsOther55CommunitiesPage() {
                     Frequently Asked Questions
                   </h2>
                   <div className="space-y-8">
-                    <div className="bg-white border border-gray-200 rounded-lg p-6">
-                      <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                        Is Sun City Summerlin the largest 55+ community in Las Vegas?
-                      </h3>
-                      <p className="text-[#141210] leading-relaxed">
-                        Yes—Sun City Summerlin is the largest 55+ Del Webb community in the valley with 7,781 homes on roughly 2,400 acres in northwest Summerlin. That scale drives resale inventory and on-site programming.
-                      </p>
-                    </div>
-                    <div className="bg-white border border-gray-200 rounded-lg p-6">
-                      <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                        Sun City Summerlin or Sun City Anthem—which is better?
-                      </h3>
-                      <p className="text-[#141210] leading-relaxed">
-                        Neither is universally better. Summerlin fits west-side buyers near Red Rock and Downtown Summerlin; Anthem fits southeast valley and Henderson-centered lives. Compare commutes, doctors, and recreation habits before price.
-                      </p>
-                    </div>
-                    <div className="bg-white border border-gray-200 rounded-lg p-6">
-                      <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                        How does Siena compare on amenities?
-                      </h3>
-                      <p className="text-[#141210] leading-relaxed">
-                        Sun City Summerlin offers broader golf and recreation scale; Siena offers a tighter 55+ enclave with newer homes and a south-valley address. Pick based on location and social scale, not marketing adjectives.
-                      </p>
-                    </div>
-                    <div className="bg-white border border-gray-200 rounded-lg p-6">
-                      <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                        Can you tour multiple 55+ communities in one trip?
-                      </h3>
-                      <p className="text-[#141210] leading-relaxed">
-                        Yes. I schedule Sun City Summerlin tours from Del Webb Boulevard and can coordinate drives to Anthem, Siena, or north-valley options so you compare neighborhoods while details are fresh. Call (702) 718-0043 to plan your day.
-                      </p>
-                    </div>
+                    {faqs.map((faq) => (
+                      <div
+                        key={faq.question}
+                        className="bg-white border border-gray-200 rounded-lg p-6"
+                      >
+                        <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
+                          {faq.question}
+                        </h3>
+                        <p className="text-[#141210] leading-relaxed">{faq.answer}</p>
+                      </div>
+                    ))}
                   </div>
                 </section>
               </ScrollAnimation>

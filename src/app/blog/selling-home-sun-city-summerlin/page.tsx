@@ -42,43 +42,40 @@ export const metadata: Metadata = {
   },
 };
 
+const faqs = [
+  {
+    question: "What is the best time of year to sell a home in Sun City Summerlin (89134)?",
+    answer:
+      "Late winter through late spring and much of fall often draw strong buyer activity when showings are comfortable and relocation buyers are active. Summer listings can still succeed with sharp pricing and excellent photos. I review current days-on-market for your floor plan before we choose a list date.",
+  },
+  {
+    question: "Should I do a full kitchen remodel before selling?",
+    answer:
+      "Usually no—full luxury remodels rarely return dollar-for-dollar here. Fresh paint, flooring, lighting, and a functional kitchen with neutral finishes typically outperform a gut renovation. Price for age and condition; let the next owner customize if they want a chef's kitchen.",
+  },
+  {
+    question: "How long does it take to sell a home in Sun City Summerlin?",
+    answer:
+      "Well-priced, well-presented homes often receive offers within a few weeks, but timing depends on season, floor plan, lot type, and competition. Overpriced homes can sit for months. We track closed sales similar to yours—not hopeful list prices—when setting expectations.",
+  },
+  {
+    question: "What HOA items must sellers disclose?",
+    answer:
+      "Buyers expect current HOA resale documents, fee amounts, pending assessments, and confirmation of 55+ occupancy rules. Unpaid dues, fines, or unapproved exterior changes can delay or kill a deal. Resolve violations and order resale packages early in the process.",
+  },
+] as const;
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What is the best time of year to sell a home in Sun City Summerlin (89134)?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Late winter through late spring and much of fall often draw strong buyer activity in zip code 89134, when weather is comfortable for showings and snowbird buyers are active. Summer can still sell, but list price and presentation matter more in peak heat. Dr. Jan Duffy tracks current days-on-market by floor plan before you pick a list date.",
-      },
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
     },
-    {
-      "@type": "Question",
-      name: "Should I do a full kitchen remodel before selling in Sun City Summerlin?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Usually no. Full luxury remodels rarely return dollar-for-dollar in this 1989–2002 housing stock. Fresh paint, clean flooring, updated lighting, and a functional kitchen with neutral counters and hardware typically perform better. Price the home for its age and condition, then let buyers who want a custom kitchen choose that project after closing.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long does it take to sell a home in Sun City Summerlin?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Well-priced, well-presented homes often go under contract in a few weeks, but timing varies by season, floor plan, golf-course vs interior lot, and how the home compares to recent closed sales. Overpriced listings can sit for months. A local listing agent should show you median days on market for homes similar to yours before you list.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What HOA documents must sellers disclose in Sun City Summerlin?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Buyers and lenders expect current HOA resale documents, including rules, fee amounts, any pending or approved special assessments, and age-restriction confirmations. Outstanding fines, unpaid dues, or unapproved exterior changes can delay closing. Gather HOA statements early and resolve open violations before photos and showings begin.",
-      },
-    },
-  ],
+  })),
 };
 
 const articleSchema = {
@@ -130,9 +127,14 @@ export default function SellingHomeSunCitySummerlinPage() {
           <div className="flex flex-wrap items-center gap-4 text-gray-100">
             <div className="flex items-center gap-2">
               <Calendar className="w-5 h-5" />
-              <time dateTime="2026-12-05">December 5, 2026</time>
+              <time dateTime="2026-01-27">January 27, 2026</time>
             </div>
-            <span>•</span>
+            <span aria-hidden>•</span>
+            <span>
+              Updated{" "}
+              <time dateTime="2026-12-05">December 5, 2026</time>
+            </span>
+            <span aria-hidden>•</span>
             <span>By Dr. Jan Duffy</span>
           </div>
         </PageHero>
@@ -449,38 +451,17 @@ export default function SellingHomeSunCitySummerlinPage() {
                     Frequently Asked Questions
                   </h2>
                   <div className="space-y-8">
-                    <div className="bg-white border border-gray-200 rounded-lg p-6">
-                      <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                        What is the best time of year to sell a home in Sun City Summerlin (89134)?
-                      </h3>
-                      <p className="text-[#141210] leading-relaxed">
-                        Late winter through late spring and much of fall often draw strong buyer activity when showings are comfortable and relocation buyers are active. Summer listings can still succeed with sharp pricing and excellent photos. I review current days-on-market for your floor plan before we choose a list date.
-                      </p>
-                    </div>
-                    <div className="bg-white border border-gray-200 rounded-lg p-6">
-                      <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                        Should I do a full kitchen remodel before selling?
-                      </h3>
-                      <p className="text-[#141210] leading-relaxed">
-                        Usually no—full luxury remodels rarely return dollar-for-dollar here. Fresh paint, flooring, lighting, and a functional kitchen with neutral finishes typically outperform a gut renovation. Price for age and condition; let the next owner customize if they want a chef&apos;s kitchen.
-                      </p>
-                    </div>
-                    <div className="bg-white border border-gray-200 rounded-lg p-6">
-                      <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                        How long does it take to sell a home in Sun City Summerlin?
-                      </h3>
-                      <p className="text-[#141210] leading-relaxed">
-                        Well-priced, well-presented homes often receive offers within a few weeks, but timing depends on season, floor plan, lot type, and competition. Overpriced homes can sit for months. We track closed sales similar to yours—not hopeful list prices—when setting expectations.
-                      </p>
-                    </div>
-                    <div className="bg-white border border-gray-200 rounded-lg p-6">
-                      <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                        What HOA items must sellers disclose?
-                      </h3>
-                      <p className="text-[#141210] leading-relaxed">
-                        Buyers expect current HOA resale documents, fee amounts, pending assessments, and confirmation of 55+ occupancy rules. Unpaid dues, fines, or unapproved exterior changes can delay or kill a deal. Resolve violations and order resale packages early in the process.
-                      </p>
-                    </div>
+                    {faqs.map((faq) => (
+                      <div
+                        key={faq.question}
+                        className="bg-white border border-gray-200 rounded-lg p-6"
+                      >
+                        <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
+                          {faq.question}
+                        </h3>
+                        <p className="text-[#141210] leading-relaxed">{faq.answer}</p>
+                      </div>
+                    ))}
                   </div>
                 </section>
               </ScrollAnimation>
