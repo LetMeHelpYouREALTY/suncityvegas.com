@@ -24,6 +24,10 @@ const AI_CRAWLERS = [
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const baseUrl = "https://www.suncityvegas.com";
 
+  // Do not Disallow /_next/static — Google needs CSS/JS for rendering.
+  // Stale hashed chunks are handled with X-Robots-Tag: noindex (next.config.js)
+  // and are expected GSC “Not found (404)” exclusions. See docs/GSC-404-EXCLUSIONS.md.
+  // mta-sts.suncityvegas.com has its own robots Disallow: / via Worker duffy-mta-sts.
   return {
     rules: [
       {
