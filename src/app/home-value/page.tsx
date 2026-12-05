@@ -4,13 +4,16 @@ import Footer from "@components/footer";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
 import Link from "next/link";
-import { Home, TrendingUp, Calculator } from "lucide-react";
+import { Home, TrendingUp, Calculator, Phone } from "lucide-react";
 import { Button } from "@components/ui/button";
-
 import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
+import RealScoutHomeValue from "@components/RealScoutHomeValue";
+import ScheduleTour from "@components/ScheduleTour";
 import { pageHeroImages } from "@/lib/page-heroes";
 import LocalVisitSection from "@components/LocalVisitSection";
+import { siteConfig } from "@/lib/site-config";
+
 export const metadata: Metadata = {
   title: "Sun City Summerlin Home Value Estimate | Sun City Summerlin | Dr. Jan Duffy",
   description:
@@ -54,9 +57,6 @@ const homeValueWebPageSchema = {
 };
 
 export default function HomeValuePage() {
-  // RealScout Home Value Widget HTML
-  const widgetHtml = `<realscout-home-value agent-encoded-id="QWdlbnQtMjI1MDUw" include-name include-phone></realscout-home-value>`;
-
   return (
     <>
       <script
@@ -73,71 +73,86 @@ export default function HomeValuePage() {
         ]}
       />
       <main className="pt-16 md:pt-20">
-                <PageHero
+        <PageHero
           title="Sun City Summerlin Home Value Estimate"
           subtitle="Get a local estimate for your 89134 home based on recent sales—golf-course lots, single-story plans, and similar Del Webb homes—from Dr. Jan Duffy."
           imageSrc={pageHeroImages["home-value"].src}
           imageAlt={pageHeroImages["home-value"].alt}
-        />
+        >
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+            <Button asChild size="lg" className="min-h-[48px] bg-[#1C1917] text-white hover:bg-[#1C1917]/90">
+              <a href="#home-value-tool">Start free estimate</a>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="min-h-[48px] border-white text-white hover:bg-white/10">
+              <a href={siteConfig.phoneHref}>
+                <Phone className="mr-2 h-5 w-5" aria-hidden />
+                Call {siteConfig.phoneDisplay}
+              </a>
+            </Button>
+          </div>
+        </PageHero>
 
-        <RealScoutListings h2Text="Homes for Sale in Sun City Summerlin | Home Value" />
-        <CalendlyAfterListings />
-
-
-        {/* Home Value Widget Section */}
-        <section className="py-12 md:py-16 lg:py-20 bg-white">
+        {/* Widget first — primary conversion job for this page */}
+        <section id="home-value-tool" className="bg-white py-12 md:py-16 lg:py-20">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <div className="bg-white rounded-lg shadow-three border border-[#B8A078]/20 p-6 md:p-8">
-                {/* RealScout Home Value Widget - Using dangerouslySetInnerHTML per integration rules */}
-                <div 
-                  className="w-full"
-                  dangerouslySetInnerHTML={{ __html: widgetHtml }}
+            <div className="mx-auto max-w-4xl">
+              <div className="mb-6 text-center">
+                <h2 className="font-playfair text-2xl font-bold text-[#1C1917] md:text-3xl">
+                  Instant estimate for ZIP {siteConfig.zip}
+                </h2>
+                <p className="mt-2 text-[#141210]">
+                  Enter your address below. Then book a consult to review comps and a listing plan.
+                </p>
+              </div>
+              <div className="rounded-lg border border-[#B8A078]/20 bg-white p-6 shadow-three md:p-8">
+                <RealScoutHomeValue />
+              </div>
+              <div className="mt-8 flex flex-col items-center justify-center gap-4 rounded-lg border border-[#B8A078]/20 bg-[#F7F6F4] p-6 sm:flex-row">
+                <p className="text-center text-[#141210] sm:text-left">
+                  Want a human read on your number? Schedule a seller consult with Dr. Jan Duffy.
+                </p>
+                <ScheduleTour
+                  size="lg"
+                  label="Schedule a Seller Consult"
+                  className="min-h-[48px] shrink-0 bg-[#1C1917] text-white hover:bg-[#1C1917]/90"
                 />
               </div>
             </div>
           </div>
         </section>
 
-        {/* Benefits Section */}
-        <section className="py-12 md:py-16 bg-[#F7F6F4]">
+        <section className="bg-[#F7F6F4] py-12 md:py-16">
           <div className="container mx-auto px-4">
-            <div className="max-w-6xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-bold text-[#1C1917] mb-8 text-center font-playfair">
+            <div className="mx-auto max-w-6xl">
+              <h2 className="mb-8 text-center font-playfair text-2xl font-bold text-[#1C1917] md:text-3xl">
                 Why Get a Home Value Estimate?
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                <div className="bg-white p-6 rounded-lg shadow-two text-center">
-                  <div className="flex items-center justify-center w-16 h-16 bg-[#1C1917]/10 rounded-full mb-4 mx-auto">
-                    <Home className="w-8 h-8 text-[#1C1917]" />
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+                <div className="rounded-lg bg-white p-6 text-center shadow-two">
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#1C1917]/10">
+                    <Home className="h-8 w-8 text-[#1C1917]" aria-hidden />
                   </div>
-                  <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                    Plan Your Move
-                  </h3>
+                  <h3 className="mb-3 font-playfair text-xl font-bold text-[#1C1917]">Plan Your Move</h3>
                   <p className="text-[#141210]">
-                    Understand your home&apos;s value to make informed decisions about your next purchase at Sun City Summerlin.
+                    Understand your home&apos;s value before you list or buy your next Sun City Summerlin home.
                   </p>
                 </div>
-                <div className="bg-white p-6 rounded-lg shadow-two text-center">
-                  <div className="flex items-center justify-center w-16 h-16 bg-[#1C1917]/10 rounded-full mb-4 mx-auto">
-                    <TrendingUp className="w-8 h-8 text-[#1C1917]" />
+                <div className="rounded-lg bg-white p-6 text-center shadow-two">
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#1C1917]/10">
+                    <TrendingUp className="h-8 w-8 text-[#1C1917]" aria-hidden />
                   </div>
-                  <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                    Market Insights
-                  </h3>
+                  <h3 className="mb-3 font-playfair text-xl font-bold text-[#1C1917]">Market Insights</h3>
                   <p className="text-[#141210]">
-                    Get current market data and trends to understand how your property compares to similar homes in the area.
+                    Compare recent sales and similar Del Webb homes in the 55+ community.
                   </p>
                 </div>
-                <div className="bg-white p-6 rounded-lg shadow-two text-center">
-                  <div className="flex items-center justify-center w-16 h-16 bg-[#1C1917]/10 rounded-full mb-4 mx-auto">
-                    <Calculator className="w-8 h-8 text-[#1C1917]" />
+                <div className="rounded-lg bg-white p-6 text-center shadow-two">
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#1C1917]/10">
+                    <Calculator className="h-8 w-8 text-[#1C1917]" aria-hidden />
                   </div>
-                  <h3 className="text-xl font-bold text-[#1C1917] mb-3 font-playfair">
-                    Accurate Estimates
-                  </h3>
+                  <h3 className="mb-3 font-playfair text-xl font-bold text-[#1C1917]">Accurate Estimates</h3>
                   <p className="text-[#141210]">
-                    Receive data-driven estimates based on recent sales, market trends, and property characteristics.
+                    Data-driven estimates based on recent sales, market trends, and property details.
                   </p>
                 </div>
               </div>
@@ -145,128 +160,60 @@ export default function HomeValuePage() {
           </div>
         </section>
 
-        {/* Next Steps Section */}
-        <section className="py-12 md:py-16 bg-white">
+        <section className="bg-[#1C1917] py-12 text-white md:py-16">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-bold text-[#1C1917] mb-6 text-center font-playfair">
-                What&apos;s Next?
-              </h2>
-              <div className="bg-[#F7F6F4] rounded-lg p-6 md:p-8 space-y-4">
-                <div className="flex items-start gap-4">
-                  <div className="flex items-center justify-center w-8 h-8 bg-[#1C1917] text-white rounded-full flex-shrink-0 font-bold">
-                    1
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-[#1C1917] mb-2 font-playfair">
-                      Get Your Estimate
-                    </h3>
-                    <p className="text-[#141210]">
-                      Use the tool above to get an instant estimate of your home&apos;s value.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="flex items-center justify-center w-8 h-8 bg-[#1C1917] text-white rounded-full flex-shrink-0 font-bold">
-                    2
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-[#1C1917] mb-2 font-playfair">
-                      Review Your Results
-                    </h3>
-                    <p className="text-[#141210]">
-                      Review your estimate and compare it with similar properties in your area.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="flex items-center justify-center w-8 h-8 bg-[#1C1917] text-white rounded-full flex-shrink-0 font-bold">
-                    3
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-[#1C1917] mb-2 font-playfair">
-                      Connect with Dr. Jan Duffy
-                    </h3>
-                    <p className="text-[#141210]">
-                      Schedule a consultation to discuss your home value, explore <Link href="/homes-for-sale" className="text-[#1C1917] hover:text-[#57534E] underline">homes for sale</Link> in Sun City Summerlin, or learn more about the <Link href="/amenities" className="text-[#1C1917] hover:text-[#57534E] underline">amenities</Link> available.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-12 md:py-16 bg-[#1C1917] text-white">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <h2 className="text-2xl md:text-3xl font-bold mb-4 font-playfair">
+            <div className="mx-auto max-w-4xl text-center">
+              <h2 className="mb-4 font-playfair text-2xl font-bold md:text-3xl">
                 Ready to Explore Sun City Summerlin?
               </h2>
-              <p className="text-lg text-gray-100 mb-6">
-                Once you know your home&apos;s value, let&apos;s discuss your options for finding your perfect 55+ home in Sun City Summerlin.
+              <p className="mb-6 text-lg text-gray-100">
+                Once you know your home&apos;s value, let&apos;s discuss listing options or your next 55+ home.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col justify-center gap-4 sm:flex-row">
                 <a
-                  href="tel:7027180043"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-white text-[#1C1917] font-semibold rounded-lg hover:bg-gray-100 transition-colors"
+                  href={siteConfig.phoneHref}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-white px-8 py-3 font-semibold text-[#1C1917] transition-colors hover:bg-gray-100"
                 >
-                  Call (702) 718-0043
+                  Call {siteConfig.phoneDisplay}
                 </a>
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="border-white text-white hover:bg-white/10"
-                >
-                  <Link href="/contact">Schedule a Consultation</Link>
+                <Button asChild variant="outline" size="lg" className="min-h-[48px] border-white text-white hover:bg-white/10">
+                  <Link href="/selling">Seller services</Link>
                 </Button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Related Links */}
-        <section className="py-12 md:py-16 bg-[#F7F6F4]">
+        <RealScoutListings h2Text="Homes for Sale in Sun City Summerlin | Home Value" />
+        <CalendlyAfterListings />
+
+        <section className="bg-[#F7F6F4] py-12 md:py-16">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-bold text-[#1C1917] mb-6 text-center font-playfair">
+            <div className="mx-auto max-w-4xl">
+              <h2 className="mb-6 text-center font-playfair text-2xl font-bold text-[#1C1917] md:text-3xl">
                 Explore More
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                 <Link
                   href="/homes-for-sale"
-                  className="bg-white p-6 rounded-lg shadow-two hover:shadow-three transition-shadow text-center"
+                  className="rounded-lg bg-white p-6 text-center shadow-two transition-shadow hover:shadow-three"
                 >
-                  <h3 className="text-lg font-bold text-[#1C1917] mb-2 font-playfair">
-                    Homes for Sale
-                  </h3>
-                  <p className="text-[#141210] text-sm">
-                    View current listings in Sun City Summerlin
-                  </p>
+                  <h3 className="mb-2 font-playfair text-lg font-bold text-[#1C1917]">Homes for Sale</h3>
+                  <p className="text-sm text-[#141210]">View current listings in Sun City Summerlin</p>
                 </Link>
                 <Link
                   href="/amenities"
-                  className="bg-white p-6 rounded-lg shadow-two hover:shadow-three transition-shadow text-center"
+                  className="rounded-lg bg-white p-6 text-center shadow-two transition-shadow hover:shadow-three"
                 >
-                  <h3 className="text-lg font-bold text-[#1C1917] mb-2 font-playfair">
-                    Amenities
-                  </h3>
-                  <p className="text-[#141210] text-sm">
-                    4 golf courses, 3 rec centers, 80+ clubs
-                  </p>
+                  <h3 className="mb-2 font-playfair text-lg font-bold text-[#1C1917]">Amenities</h3>
+                  <p className="text-sm text-[#141210]">4 golf courses, 3 rec centers, 80+ clubs</p>
                 </Link>
                 <Link
                   href="/lifestyle"
-                  className="bg-white p-6 rounded-lg shadow-two hover:shadow-three transition-shadow text-center"
+                  className="rounded-lg bg-white p-6 text-center shadow-two transition-shadow hover:shadow-three"
                 >
-                  <h3 className="text-lg font-bold text-[#1C1917] mb-2 font-playfair">
-                    Lifestyle
-                  </h3>
-                  <p className="text-[#141210] text-sm">
-                    Active adult community living
-                  </p>
+                  <h3 className="mb-2 font-playfair text-lg font-bold text-[#1C1917]">Lifestyle</h3>
+                  <p className="text-sm text-[#141210]">Active adult community living</p>
                 </Link>
               </div>
             </div>

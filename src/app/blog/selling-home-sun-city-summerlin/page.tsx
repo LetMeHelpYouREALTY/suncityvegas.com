@@ -12,6 +12,7 @@ import ScrollAnimation from "@components/scroll-animation";
 import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import Script from "next/script";
+import { siteConfig } from "@/lib/site-config";
 
 /** Replace with your YouTube video ID (from youtube.com/watch?v=VIDEO_ID) */
 const YOUTUBE_VIDEO_ID = "";
@@ -206,7 +207,7 @@ export default function SellingHomeSunCitySummerlinPage() {
                     Selling in Sun City Summerlin is different from selling a generic Las Vegas resale. Buyers are overwhelmingly 55+ active adults comparing your home to dozens of similar Del Webb floor plans—often on the same street. Pricing, prep, and HOA transparency matter as much as granite counters.
                   </p>
                   <p className="text-lg leading-relaxed">
-                    I list and sell homes throughout zip code 89134 from my office at 9406 Del Webb Blvd. Call or text (702) 718-0043 for a walk-through and a pricing strategy built from recent closed sales—not online guesses.
+                    I list and sell homes throughout zip code 89134 in Sun City Summerlin. Call or text (702) 718-0043 for a walk-through and a pricing strategy built from recent closed sales—not online guesses.
                   </p>
                 </div>
               </ScrollAnimation>
@@ -422,7 +423,7 @@ export default function SellingHomeSunCitySummerlinPage() {
                     <Link href="/services/sellers-agent-services" className="text-[#1C1917] font-semibold underline hover:text-[#57534E]">
                       listing services
                     </Link>
-                    {" "}or call Dr. Jan Duffy at (702) 718-0043—9406 Del Webb Blvd, Las Vegas, NV 89134.
+                    {" "}or call Dr. Jan Duffy at (702) 718-0043—Sun City Summerlin.
                   </p>
                 </section>
               </ScrollAnimation>
@@ -481,7 +482,7 @@ export default function SellingHomeSunCitySummerlinPage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                   <a
-                    href="tel:7027180043"
+                    href={siteConfig.phoneHref}
                     className="flex items-center justify-center gap-2 px-8 py-4 bg-[#C9A962] text-[#141210] rounded-md font-semibold hover:bg-[#C9A962]/90 transition-colors min-h-[48px] touch-manipulation"
                   >
                     <Phone className="w-5 h-5" />

@@ -44,8 +44,9 @@ const MAP_HEIGHT = "h-[400px] md:h-[480px]";
 function buildCommunityMarker(): MapMarker {
   return {
     id: "community-center",
-    title: siteConfig.community,
-    address: siteConfig.address,
+    title: siteConfig.gbpShortName,
+    // Street address / license / brokerage stay in the site footer only.
+    address: `${siteConfig.city}, ${siteConfig.state} ${siteConfig.zip} · ${siteConfig.phoneDisplay}`,
     lat: COMMUNITY_MAP_CENTER.lat,
     lng: COMMUNITY_MAP_CENTER.lng,
     directionsUrl: siteConfig.google.directionsUrl,

@@ -4,6 +4,7 @@ import Footer from "@components/footer";
 import LocalVisitSection from "@components/LocalVisitSection";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
+import { siteConfig } from "@/lib/site-config";
 
 import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
@@ -158,7 +159,7 @@ export default function PrivacyPage() {
                     <br />
                     <strong>Phone:</strong>{" "}
                     <a
-                      href="tel:7027180043"
+                      href={siteConfig.phoneHref}
                       className="text-[#1C1917] hover:underline"
                     >
                       (702) 718-0043

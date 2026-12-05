@@ -9,6 +9,7 @@ import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { DEFAULT_PAGE_HERO } from "@/lib/page-heroes";
 import Link from "next/link";
 import { CheckCircle2, AlertCircle, Mail, Home, FileText } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Accessibility Statement | Sun City Summerlin | WCAG 2.1 AA Compliant",
@@ -251,7 +252,7 @@ export default function AccessibilityPage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <a
-                    href="tel:7027180043"
+                    href={siteConfig.phoneHref}
                     className="inline-flex items-center justify-center px-6 py-3 bg-[#1C1917] text-white font-semibold rounded-lg hover:bg-[#1C1917]/90 transition-colors"
                   >
                     Call (702) 718-0043

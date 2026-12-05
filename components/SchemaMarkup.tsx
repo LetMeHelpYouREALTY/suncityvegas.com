@@ -11,9 +11,19 @@ export default function SchemaMarkup() {
     '@type': 'Organization',
     '@id': `${baseUrl}/#organization`,
     name: siteConfig.siteName,
-    alternateName: ['Sun City Vegas Real Estate', 'Homes by Dr. Jan Duffy'],
+    alternateName: [
+      siteConfig.gbpShortName,
+      'Sun City Vegas Real Estate',
+      'Homes by Dr. Jan Duffy',
+    ],
     url: baseUrl,
-    logo: cfAbsoluteImage('/images/logo/logo.jpg', baseUrl),
+    logo: {
+      '@type': 'ImageObject',
+      url: cfAbsoluteImage(siteConfig.google.logoPath, baseUrl),
+      width: 180,
+      height: 180,
+    },
+    image: cfAbsoluteImage(siteConfig.google.logoPath, baseUrl),
     telephone: siteConfig.phoneE164,
     email: siteConfig.agent.email,
     foundingDate: siteConfig.agent.openingDate,
@@ -26,6 +36,8 @@ export default function SchemaMarkup() {
       addressCountry: 'US',
     },
     sameAs: [
+      siteConfig.google.profileShareUrl,
+      siteConfig.google.mapsUrl,
       siteConfig.social.facebook,
       siteConfig.social.instagram,
       siteConfig.social.linkedin,
@@ -37,6 +49,7 @@ export default function SchemaMarkup() {
     parentOrganization: {
       '@type': 'Organization',
       name: siteConfig.brokerage.name,
+      logo: cfAbsoluteImage(siteConfig.google.brokerageLogoPath, baseUrl),
     },
   };
 
@@ -59,7 +72,9 @@ export default function SchemaMarkup() {
       name: siteConfig.siteName,
       logo: {
         '@type': 'ImageObject',
-        url: cfAbsoluteImage('/images/logo/logo.jpg', baseUrl),
+        url: cfAbsoluteImage(siteConfig.google.logoPath, baseUrl),
+        width: 180,
+        height: 180,
       },
     },
   };

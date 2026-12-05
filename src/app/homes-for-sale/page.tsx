@@ -13,6 +13,7 @@ import { getCommunityInfo } from "@/lib/communityData";
 import { pageHeroImages } from "@/lib/page-heroes";
 import LocalVisitSection from "@components/LocalVisitSection";
 import NearbyAmenitiesSection from "@components/sections/nearby-amenities-section";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Sun City Summerlin Las Vegas NV 89134 Current Homes for Sale | Del Webb Summerlin",
@@ -98,7 +99,7 @@ export default async function HomesForSalePage() {
               <Link href="#listings">View Listings</Link>
             </Button>
             <a
-              href="tel:7027180043"
+              href={siteConfig.phoneHref}
               className="flex items-center gap-2 text-lg font-semibold hover:text-[#C9A962] transition-colors min-h-[44px]"
             >
               <Phone className="w-5 h-5" />
@@ -215,7 +216,7 @@ export default async function HomesForSalePage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                   <a
-                    href="tel:7027180043"
+                    href={siteConfig.phoneHref}
                     className="flex items-center justify-center gap-2 px-6 py-4 bg-[#1C1917] text-white rounded-md font-semibold hover:bg-[#1C1917]/90 transition-colors min-h-[48px] touch-manipulation"
                   >
                     <Phone className="w-5 h-5" />

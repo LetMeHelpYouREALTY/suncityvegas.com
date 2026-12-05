@@ -11,7 +11,8 @@ import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { pageHeroImages } from "@/lib/page-heroes";
 import LocalVisitSection from "@components/LocalVisitSection";
-import { Phone, DollarSign, TrendingUp, Clock, Shield, FileText, CheckCircle2 } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
+import { Phone, DollarSign, TrendingUp, Clock, Shield, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Sell Your Sun City Summerlin Home | Expert Real Estate Services | Dr. Jan Duffy",
@@ -121,20 +122,49 @@ export default function SellingPage() {
           imageAlt={pageHeroImages["selling"].alt}
         >
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="bg-[#C9A962] hover:bg-[#C9A962]/90 text-[#141210] min-h-[44px]">
+            <Button asChild size="lg" className="bg-[#1C1917] hover:bg-[#1C1917]/90 text-white min-h-[48px]">
               <Link href="/home-value">Get Free Valuation</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white/10 min-h-[44px]">
-              <a href="tel:7027180043">
-                <Phone className="w-5 h-5 mr-2" />
-                Call (702) 718-0043
+            <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white/10 min-h-[48px]">
+              <a href={siteConfig.phoneHref}>
+                <Phone className="w-5 h-5 mr-2" aria-hidden />
+                Call {siteConfig.phoneDisplay}
               </a>
             </Button>
           </div>
+          <p className="mt-4 text-sm text-white/90">
+            Licensed since 2008 · Listing consultation with Dr. Jan Duffy ·{' '}
+            <Link href="/schedule" className="underline underline-offset-2 hover:text-white">
+              Book a seller consult
+            </Link>
+          </p>
         </PageHero>
 
-        <RealScoutListings h2Text="Homes for Sale in Sun City Summerlin | Selling" />
-        <CalendlyAfterListings />
+        {/* Seller conversion strip — before inventory distraction */}
+        <section className="border-b border-[#B8A078]/20 bg-[#F7F6F4] py-8">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+              <div>
+                <h2 className="font-playfair text-xl font-bold text-[#1C1917] md:text-2xl">
+                  Start with a Sun City Summerlin pricing consult
+                </h2>
+                <p className="mt-1 text-[#141210]">
+                  Recent comps for golf-course lots, single-story plans, and updated kitchens in ZIP {siteConfig.zip}.
+                </p>
+              </div>
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                <Button asChild className="min-h-[48px] bg-[#1C1917] text-white hover:bg-[#1C1917]/90">
+                  <Link href="/home-value">Free home value</Link>
+                </Button>
+                <ScheduleTour
+                  variant="outline"
+                  size="lg"
+                  className="min-h-[48px] border-2 border-[#1C1917] text-[#1C1917]"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Services Section */}
         <section className="py-12 md:py-16 lg:py-20 bg-white">
@@ -257,30 +287,39 @@ export default function SellingPage() {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <ScrollAnimation>
-                <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-6 font-playfair">
+                <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 font-playfair">
                   Ready to Sell Your Sun City Summerlin Home?
                 </h2>
-                <p className="text-lg md:text-xl mb-8 opacity-90">
-                  Get your free home valuation and learn how we can help you achieve your selling goals.
+                <p className="mb-2 text-lg md:text-xl opacity-90">
+                  Get your free home valuation and a listing plan built for ZIP {siteConfig.zip}.
+                </p>
+                <p className="mb-8 text-sm italic text-white/80">
+                  “Her deep knowledge of the market… made all the difference.” — Mike S.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button asChild size="lg" className="bg-white text-[#1C1917] hover:bg-white/90 min-h-[44px]">
+                  <Button asChild size="lg" className="bg-white text-[#1C1917] hover:bg-white/90 min-h-[48px]">
                     <Link href="/home-value">Get Free Valuation</Link>
                   </Button>
-                  <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white/10 min-h-[44px]">
-                    <a href="tel:7027180043">
-                      <Phone className="w-5 h-5 mr-2" />
-                      Call (702) 718-0043
+                  <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white/10 min-h-[48px]">
+                    <a href={siteConfig.phoneHref}>
+                      <Phone className="w-5 h-5 mr-2" aria-hidden />
+                      Call {siteConfig.phoneDisplay}
                     </a>
                   </Button>
+                </div>
+                <div className="mt-6 flex justify-center">
+                  <ScheduleTour
+                    size="lg"
+                    className="min-h-[48px] border border-white/40 bg-transparent text-white hover:bg-white/10"
+                  />
                 </div>
               </ScrollAnimation>
             </div>
           </div>
         </section>
 
-        {/* Schedule Tour Section */}
-        <ScheduleTour />
+        <RealScoutListings h2Text="Homes for Sale in Sun City Summerlin | Selling" />
+        <CalendlyAfterListings />
         <LocalVisitSection heading="List your Sun City Summerlin home from this Maps pin" />
       </main>
       <Footer />

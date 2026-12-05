@@ -1,7 +1,10 @@
 export const siteConfig = {
-  // Domain & SEO (GBP-aligned business name)
+  // Domain & SEO — matches Google Business Profile (kgmid /g/11krd1p4cz)
+  // Maps title: “Sun City Summerlin 55+ Real Estate”; full GBP/citation name includes Homes by Dr. Jan Duffy
   domain: "suncityvegas.com",
   siteName: "Sun City Summerlin 55+ Real Estate | Homes by Dr. Jan Duffy",
+  /** Shorter Maps / Knowledge Graph display name */
+  gbpShortName: "Sun City Summerlin 55+ Real Estate",
   siteTitle: "Sun City Summerlin 55+ Real Estate | Homes by Dr. Jan Duffy",
   siteDescription: "Find your dream 55+ retirement home in Sun City Summerlin, Las Vegas, with Dr. Jan Duffy, licensed since 2008 · 35 years in Las Vegas. Dr. Duffy has helped countless retirees discover the perfect home to suit their lifestyle and needs. Sun City Summerlin offers a variety of beautiful options. This vibrant community is designed specifically for active adults, featuring world-class amenities such as golf courses, fitness centers, pools, walking trails, and social clubs. Dr. Duffy provides expert guidance and personalized service every step of the way, ensuring your transition into this exciting new chapter is seamless and stress-free. Start your journey toward a fulfilling and active retirement today!",
   
@@ -51,9 +54,10 @@ export const siteConfig = {
     friday: { open: "08:00", close: "20:00" },
     saturday: { open: "08:00", close: "20:00" }
   },
+  // Google Maps pin for kgmid /g/11krd1p4cz (share.google/4rJ2ZUQZBJ9KM45Mh)
   geo: {
-    latitude: "36.2108",
-    longitude: "-115.2950",
+    latitude: "36.2105855",
+    longitude: "-115.2988687",
   },
   
   // Theme Colors (Luxury ink + champagne)
@@ -72,13 +76,20 @@ export const siteConfig = {
     communityId: "sun-city-summerlin"
   },
   
-  // Google Business Profile
+  // Google Business Profile — name/NAP must match listing exactly
+  // Share: https://share.google/4rJ2ZUQZBJ9KM45Mh
   google: {
+    profileShareUrl: "https://share.google/4rJ2ZUQZBJ9KM45Mh",
     reviewUrl: "https://g.page/r/CVIgC-30nTd3EAI/review",
     placeId: "ChIJg9rkzmSVyIARUiAL7fSdN3c",
+    kgmid: "/g/11krd1p4cz",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sun+City+Summerlin+55%2B+Real+Estate+%7C+Homes+by+Dr.+Jan+Duffy&query_place_id=ChIJg9rkzmSVyIARUiAL7fSdN3c",
     directionsUrl:
       "https://www.google.com/maps/dir/?api=1&destination=9406+Del+Webb+Boulevard%2C+Las+Vegas%2C+NV+89134",
+    /** Square mark used as LocalBusiness/Organization logo (GBP profile identity) */
+    logoPath: "/images/agent/dr-jan-duffy-mark.png",
+    /** Brokerage wordmark (parent org only — not the GBP business logo) */
+    brokerageLogoPath: "/images/logo/logo.jpg",
   },
 
   // Social Links (matching GBP)

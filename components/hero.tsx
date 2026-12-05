@@ -1,9 +1,8 @@
-import Link from "next/link";
-import { Button } from "./ui/button";
 import ScheduleTour from "./ScheduleTour";
 import CdnImage from "@components/CdnImage";
 import GbpActions from "@components/GbpActions";
 import AgentMark from "@components/AgentMark";
+import ScrollToIdButton from "@components/ScrollToIdButton";
 import { siteConfig } from "@/lib/site-config";
 
 const blurDataURL =
@@ -45,11 +44,6 @@ export default function Hero() {
             Local help for buyers and sellers inside the gates—golf-course homes,
             Red Rock views, HOA guidance, and 55+ move planning in ZIP 89134.
           </p>
-          <div className="mb-6 md:mb-8">
-            <p className="text-lg sm:text-xl md:text-2xl font-semibold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)]">
-              Homes from $300K–$800K+ · 7,781 Residences · Guard-Gated
-            </p>
-          </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center px-4">
             <div className="w-full sm:w-auto sm:min-w-[200px]">
               <ScheduleTour
@@ -58,21 +52,31 @@ export default function Hero() {
                 className="w-full sm:w-auto text-base md:text-lg px-6 py-4 bg-[#1C1917] hover:bg-[#1C1917]/90 min-h-[48px]"
               />
             </div>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="border-2 border-[#C9A962] text-[#C9A962] hover:bg-[#C9A962] hover:text-[#141210] w-full sm:w-auto sm:min-w-[200px] min-h-[48px] text-base md:text-lg px-6 py-4"
+            <ScrollToIdButton
+              targetId="listings"
+              className="inline-flex w-full sm:w-auto sm:min-w-[200px] min-h-[48px] items-center justify-center rounded-md border-2 border-[#C9A962] px-6 py-4 text-base md:text-lg font-semibold text-[#C9A962] transition-colors hover:bg-[#C9A962] hover:text-[#141210]"
             >
-              <Link href="/homes-for-sale">Browse Available Homes</Link>
-            </Button>
+              Browse Available Homes
+            </ScrollToIdButton>
           </div>
-          <div className="mt-8 text-sm text-gray-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
+          <p className="mt-5 text-sm md:text-base text-gray-100 drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)]">
+            Licensed since 2008 · 35 years in Las Vegas ·{' '}
+            <a
+              href={siteConfig.google.reviewUrl}
+              className="underline decoration-[#C9A962]/80 underline-offset-2 hover:text-[#C9A962]"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Reviews
+            </a>
+          </p>
+          <p className="mt-3 mx-auto max-w-2xl text-sm italic text-gray-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
+            “Her expertise in Sun City Summerlin is unparalleled.” — Kelly P.
+          </p>
+          <div className="mt-6 text-sm text-gray-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
             <a href={siteConfig.phoneHref} className="hover:text-[#C9A962] transition-colors">
               Call {siteConfig.agent.name}: {siteConfig.phoneDisplay}
             </a>
-            <span className="mx-2">·</span>
-            <span>{siteConfig.address}</span>
             <span className="mx-2">·</span>
             <span>{siteConfig.hoursDisplay}</span>
           </div>

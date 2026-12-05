@@ -1,4 +1,4 @@
-import { Phone, Navigation, Star } from "lucide-react";
+import { Phone, Navigation, Star, ExternalLink } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +10,7 @@ type GbpActionsProps = {
 const linkBase =
   "inline-flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-4 py-2 rounded-lg font-semibold text-sm md:text-base transition-colors";
 
+/** Call / Directions / Reviews / Profile — mirrors the Google Business Profile actions. */
 export default function GbpActions({
   variant = "light",
   className,
@@ -43,7 +44,7 @@ export default function GbpActions({
         target="_blank"
         rel="noopener noreferrer"
         className={cn(linkBase, secondaryClass)}
-        aria-label="Get directions to 9406 Del Webb Blvd, Las Vegas, NV 89134"
+        aria-label={`Get directions to ${siteConfig.address}`}
       >
         <Navigation className="w-4 h-4" aria-hidden />
         Get Directions
@@ -53,10 +54,20 @@ export default function GbpActions({
         target="_blank"
         rel="noopener noreferrer"
         className={cn(linkBase, secondaryClass)}
-        aria-label="View Google reviews for Dr. Jan Duffy"
+        aria-label={`View Google reviews for ${siteConfig.gbpShortName}`}
       >
         <Star className="w-4 h-4" aria-hidden />
         View Google Reviews
+      </a>
+      <a
+        href={siteConfig.google.profileShareUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cn(linkBase, secondaryClass)}
+        aria-label={`Open Google Business Profile for ${siteConfig.gbpShortName}`}
+      >
+        <ExternalLink className="w-4 h-4" aria-hidden />
+        Google Profile
       </a>
     </div>
   );

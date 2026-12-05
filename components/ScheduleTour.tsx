@@ -3,7 +3,7 @@
 import { useEffect, useCallback, useRef } from 'react';
 import { Calendar } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import { calendlyUrlFor } from '@/lib/calendly';
+import { calendlyUrlFor, isSellerCalendlyPath } from '@/lib/calendly';
 import { Button } from './ui/button';
 
 type ScheduleTourProps = {
@@ -11,6 +11,8 @@ type ScheduleTourProps = {
   variant?: 'default' | 'accent' | 'outline';
   size?: 'sm' | 'default' | 'lg';
   className?: string;
+  /** Override button label; defaults by page intent (tour vs seller consult). */
+  label?: string;
 };
 
 const CALENDLY_SCRIPT = 'https://assets.calendly.com/assets/external/widget.js';
@@ -56,10 +58,14 @@ export default function ScheduleTour({
   variant = 'accent',
   size = 'lg',
   className = '',
+  label,
 }: ScheduleTourProps) {
   const pathname = usePathname() || '/';
   const calendlyUrl = calendlyUrlFor(pathname, inline ? 'inline' : 'button');
   const inlineRef = useRef<HTMLDivElement>(null);
+  const buttonLabel =
+    label ??
+    (isSellerCalendlyPath(pathname) ? 'Schedule a Consult' : 'Schedule a Tour');
 
   // Inline embed: load script + call initInlineWidget (needed on client navigations
   // when Calendly is already on window and will not re-scan the DOM).
@@ -122,8 +128,8 @@ export default function ScheduleTour({
       size={size}
       className={`${className} flex items-center gap-2 min-h-[48px] px-6`}
     >
-      <Calendar className="w-5 h-5" />
-      Schedule a Tour
+      <Calendar className="w-5 h-5" aria-hidden />
+      {buttonLabel}
     </Button>
   );
 }

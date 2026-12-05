@@ -1,22 +1,27 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, Youtube, Calendar, Instagram, Linkedin, Facebook, ExternalLink, Navigation, Star } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
-import AgentMark from "@components/AgentMark";
+import GbpBrandLogo from "@components/GbpBrandLogo";
 
 export default function Footer() {
   return (
     <footer className="bg-[#141210] text-white py-12 md:py-16">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-8">
-          {/* Site Info */}
+          {/* Site Info — GBP business name */}
           <div>
-            <AgentMark size="footer" className="mb-4" />
-            <h3 className="text-2xl font-bold mb-4 font-playfair text-[#C9A962]">
-              {siteConfig.community} 55+ Real Estate
-            </h3>
+            <GbpBrandLogo variant="footer" className="mb-4" />
             <p className="text-gray-300 mb-4">
-              Homes by {siteConfig.agent.name}. Las Vegas&apos; premier 55+ active adult community—4 golf courses, 3 recreation centers, 80+ clubs. Helping retirees find the perfect home, licensed since 2008 · 35 years in Las Vegas.
+              {siteConfig.siteName}. Las Vegas&apos; premier 55+ active adult community—4 golf courses, 3 recreation centers, 80+ clubs. Helping retirees find the perfect home, licensed since 2008 · 35 years in Las Vegas.
             </p>
+            <a
+              href={siteConfig.google.profileShareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mb-4 inline-flex min-h-[44px] items-center text-sm font-semibold text-[#C9A962] underline-offset-2 hover:underline"
+            >
+              View Google Business Profile
+            </a>
             <div className="mt-4 text-sm text-gray-400 flex items-center gap-2">
               <svg
                 viewBox="0 0 24 24"
@@ -460,7 +465,9 @@ export default function Footer() {
             © 2026 Sun City Summerlin 55+ Real Estate | Homes by Dr. Jan Duffy. All rights reserved.
           </p>
           <p className="mt-2">
-            Berkshire Hathaway HomeServices Nevada Properties since September 2008 · License S.0197614.LLC
+            {siteConfig.brokerage.name} · License {siteConfig.agent.license}
+            <br />
+            {siteConfig.address}
           </p>
           <p className="mt-2">
             <a href={siteConfig.phoneHref} className="text-[#C9A962] hover:underline" aria-label={`Call ${siteConfig.phoneDisplay}`}>{siteConfig.phoneDisplay}</a>

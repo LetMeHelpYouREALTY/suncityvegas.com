@@ -82,7 +82,7 @@ export default function NearbyAmenitiesPage() {
       <main className="pt-16 md:pt-20">
         <PageHero
           title={`Nearby Amenities in ${siteConfig.community}, Las Vegas`}
-          subtitle={`Hyperlocal map and guide to daily errands, medical care, golf, and Summerlin shopping within a short drive of ${siteConfig.address}.`}
+          subtitle={`Hyperlocal map and guide to daily errands, medical care, golf, and Summerlin shopping near ${siteConfig.community} in Las Vegas.`}
           imageSrc={pageHeroImages.amenities.src}
           imageAlt={`Nearby amenities map for ${siteConfig.community} in Las Vegas`}
         />
@@ -93,10 +93,10 @@ export default function NearbyAmenitiesPage() {
               Interactive amenity map
             </h2>
             <p className="text-[#141210] mb-6 max-w-3xl">
-              Centered on {siteConfig.community} at {siteConfig.address}. Use the
-              filters to explore healthcare, golf, parks, grocery, dining, and
-              more. On-site recreation centers and courses are included in your
-              Sun City Summerlin HOA; this map highlights both on-community and
+              Centered on {siteConfig.community} in Las Vegas. Use the filters to
+              explore healthcare, golf, parks, grocery, dining, and more. On-site
+              recreation centers and courses are included in your Sun City
+              Summerlin HOA; this map highlights both on-community and
               off-community destinations.
             </p>
             <AmenityMapClient heightClassName="h-[420px] md:h-[520px]" showStaticList />
@@ -144,8 +144,17 @@ export default function NearbyAmenitiesPage() {
               Your hyperlocal {siteConfig.community} REALTOR®
             </h2>
             <p className="text-gray-100 mb-4">
-              {siteConfig.agent.name}, {siteConfig.agent.title}, licensed since 2008 · 35 years in Las Vegas. Same phone and address as our Google
-              Business Profile: {siteConfig.phoneDisplay}, {siteConfig.address}.
+              {siteConfig.agent.name}, {siteConfig.agent.title}, licensed since
+              2008 · 35 years in Las Vegas. Same phone as our{" "}
+              <a
+                href={siteConfig.google.profileShareUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 font-semibold text-white"
+              >
+                Google Business Profile
+              </a>
+              : {siteConfig.phoneDisplay}.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button

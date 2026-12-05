@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { Home, RefreshCw, ExternalLink } from 'lucide-react';
+import ListingAlertCapture from '@components/ListingAlertCapture';
+import { siteConfig } from '@/lib/site-config';
 
 const REALSCOUT_SCRIPT =
   'https://em.realscout.com/widgets/realscout-web-components.umd.js';
@@ -147,34 +149,13 @@ export default function RealScoutListings({
             />
           </div>
 
-          {/* CTA Below Listings */}
-          <div className="mt-8 bg-[#F7F6F4] rounded-lg p-6 md:p-8 border border-[#B8A078]/20">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-              <div>
-                <h3 className="text-xl font-bold text-[#1C1917] mb-2 font-playfair">
-                  Don&apos;t See What You&apos;re Looking For?
-                </h3>
-                <p className="text-[#141210]">
-                  New listings hit the market daily. Set up alerts to be notified instantly when homes matching your criteria become available.
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <a
-                  href="https://drjanduffy.realscout.com/onboarding"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#1C1917] text-white font-semibold rounded-lg hover:bg-[#1C1917]/90 transition-colors whitespace-nowrap"
-                >
-                  Set Up Alerts
-                </a>
-                <a
-                  href="tel:7027180043"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-[#1C1917] text-[#1C1917] font-semibold rounded-lg hover:bg-[#1C1917]/5 transition-colors whitespace-nowrap"
-                >
-                  Call (702) 718-0043
-                </a>
-              </div>
-            </div>
+          <ListingAlertCapture />
+
+          <div className="mt-4 text-center text-sm text-[#141210]">
+            Prefer to talk now?{' '}
+            <a href={siteConfig.phoneHref} className="font-semibold text-[#1C1917] underline underline-offset-2">
+              Call {siteConfig.phoneDisplay}
+            </a>
           </div>
         </div>
       </div>

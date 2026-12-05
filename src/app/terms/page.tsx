@@ -9,6 +9,7 @@ import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { DEFAULT_PAGE_HERO } from "@/lib/page-heroes";
 import Link from "next/link";
 import { FileText, Calendar } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Sun City Summerlin | Website Usage Terms",
@@ -233,7 +234,7 @@ export default function TermsPage() {
                   <p className="text-[#141210] mb-2">9406 Del Webb Blvd</p>
                   <p className="text-[#141210] mb-2">Las Vegas, NV 89134</p>
                   <p className="text-[#141210] mb-2">
-                    Phone: <a href="tel:7027180043" className="text-[#1C1917] hover:text-[#57534E]">(702) 718-0043</a>
+                    Phone: <a href={siteConfig.phoneHref} className="text-[#1C1917] hover:text-[#57534E]">(702) 718-0043</a>
                   </p>
                   <p className="text-[#141210]">
                     Email:{" "}

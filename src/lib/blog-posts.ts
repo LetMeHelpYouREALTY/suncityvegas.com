@@ -1,40 +1,40 @@
 export type BlogFaq = { question: string; answer: string };
 
 export type BlogPost = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  dateModified: string;
-  image: string;
-  category: string;
-  content: string;
-  faqs: BlogFaq[];
+ slug: string;
+ title: string;
+ excerpt: string;
+ date: string;
+ dateModified: string;
+ image: string;
+ category: string;
+ content: string;
+ faqs: BlogFaq[];
 };
 
 export const BLOG_POST_SLUGS = [
-  "welcome-to-sun-city-summerlin",
-  "golf-courses-at-sun-city-summerlin",
-  "nevada-tax-benefits-for-retirees",
-  "80-clubs-and-activities",
-  "recreation-centers-guide",
-  "why-sun-city-summerlin",
+ "welcome-to-sun-city-summerlin",
+ "golf-courses-at-sun-city-summerlin",
+ "nevada-tax-benefits-for-retirees",
+ "80-clubs-and-activities",
+ "recreation-centers-guide",
+ "why-sun-city-summerlin",
 ] as const;
 
 const DATE_MODIFIED = "2026-12-05";
 
 export const blogPosts: Record<string, BlogPost> = {
-  "welcome-to-sun-city-summerlin": {
-    slug: "welcome-to-sun-city-summerlin",
-    title: "Welcome to Sun City Summerlin: Las Vegas' Premier 55+ Community",
-    excerpt:
-      "A practical introduction to Sun City Summerlin in ZIP 89134—7,781 Del Webb homes, gated entry, four golf courses, three recreation centers, and a lifestyle built for active adults relocating to Las Vegas.",
-    date: "2024-01-15",
-    dateModified: DATE_MODIFIED,
-    image: "/images/blog/welcome.jpg",
-    category: "Community",
-    content: `
-<p>Sun City Summerlin is a master-planned, age-qualified active adult community in the northwest Las Vegas valley (Summerlin), where roughly 7,781 single-family residences sit behind gated entries with views toward Red Rock Canyon. If you are evaluating a 55+ move to Nevada, this guide explains how the community is laid out, what your monthly HOA covers, and how buyer representation from a Sun City specialist—such as Dr. Jan Duffy, REALTOR® with Berkshire Hathaway HomeServices Nevada Properties—helps you compare floor plans, golf-course lots, and interior streets before you write an offer.</p>
+ "welcome-to-sun-city-summerlin": {
+ slug: "welcome-to-sun-city-summerlin",
+ title: "Welcome to Sun City Summerlin: Las Vegas' Premier 55+ Community",
+ excerpt:
+ "A practical introduction to Sun City Summerlin in ZIP 89134—7,781 Del Webb homes, gated entry, four golf courses, three recreation centers, and a lifestyle built for active adults relocating to Las Vegas.",
+ date: "2024-01-15",
+ dateModified: DATE_MODIFIED,
+ image: "/images/blog/welcome.jpg",
+ category: "Community",
+ content: `
+<p>Sun City Summerlin is a master-planned, age-qualified active adult community in the northwest Las Vegas valley (Summerlin), where roughly 7,781 single-family residences sit behind gated entries with views toward Red Rock Canyon. If you are evaluating a 55+ move to Nevada, this guide explains how the community is laid out, what your monthly HOA covers, and how buyer representation from a Sun City specialist—such as Dr. Jan Duffy, REALTOR®—helps you compare floor plans, golf-course lots, and interior streets before you write an offer.</p>
 
 <h2>Where Sun City Summerlin Sits—and Why Location Matters for Buyers</h2>
 <p>The community occupies a large footprint in ZIP code 89134, west of the Las Vegas Strip and adjacent to Summerlin's retail, medical, and dining corridors. Many residents cite the balance between valley amenities and open desert views: Red Rock Canyon National Conservation Area is a short drive for hiking and scenic drives, while major grocery stores, pharmacies, and Summerlin Hospital are within a typical 15–25 minute drive depending on which village you choose.</p>
@@ -60,7 +60,7 @@ export const blogPosts: Record<string, BlogPost> = {
 <li>Walk the nearest golf course path (even if you are not a golfer) to understand traffic and evening noise near fairway lots.</li>
 <li>Attend a newcomer's social or club fair; the <a href="/blog/80-clubs-and-activities">clubs and activities overview</a> lists popular entry points.</li>
 <li>File a change of address with Nevada DMV and discuss tax residency timing with your CPA—especially if you are leaving a high-income-tax state.</li>
-<li>Store Dr. Jan Duffy's contact for future resale questions: (702) 718-0043, office at 9406 Del Webb Blvd, Las Vegas, NV 89134, Nevada license S.0197614.LLC.</li>
+<li>Store Dr. Jan Duffy's contact for future resale questions: (702) 718-0043.</li>
 </ul>
 
 <h2>Work With a Sun City Summerlin Specialist</h2>
@@ -75,46 +75,46 @@ export const blogPosts: Record<string, BlogPost> = {
 <p>Roof remaining life, polybutylene or copper plumbing where present, HVAC tonnage for single-story great rooms, and pool equipment age are common negotiation levers. Termite inspections matter in the desert when irrigation keeps soil moist along foundations. Your buyer agent should attend the inspection and translate findings into realistic repair requests rather than blanket credits.</p>
 <p>Sellers benefit from pre-list inspections for the same reasons; see <a href="/services/sellers-agent-services">seller agent services</a> when you are on the other side of the transaction.</p>
 `,
-    faqs: [
-      {
-        question: "How many homes are in Sun City Summerlin?",
-        answer:
-          "The community includes approximately 7,781 single-family residences built between 1989 and 2002 by Del Webb, spread across multiple villages within ZIP 89134.",
-      },
-      {
-        question: "What is the minimum age to live in Sun City Summerlin?",
-        answer:
-          "Sun City Summerlin is an age-qualified 55+ community. Governing documents require at least one resident in the household to meet the age threshold, with specific rules for younger co-occupants. Your buyer agent should provide the current resale package for exact language.",
-      },
-      {
-        question: "Are golf courses included in the HOA fee?",
-        answer:
-          "Base HOA dues (often cited around $165 per month) fund common areas, recreation centers, and community operations. Golf at Highland Falls, Palm Valley, Eagle Crest, and Stonebridge typically requires separate golf memberships or pay-as-you-play fees.",
-      },
-      {
-        question: "How do I compare golf-course lots vs interior lots?",
-        answer:
-          "Golf lots may offer enhanced views and walking paths but can carry different premium, landscaping rules, and foot traffic patterns. Interior lots often provide quieter evenings and simpler maintenance. Dr. Jan Duffy compares recent sold comps for each lot type before you offer.",
-      },
-      {
-        question: "Can Dr. Jan Duffy help with HOA document review?",
-        answer:
-          "Yes. Buyer representation includes coordinating resale certificates, highlighting assessment history, and flagging items to discuss with your attorney or CPA. For fee breakdowns, see the HOA fees article linked from this site.",
-      },
-    ],
-  },
+ faqs: [
+ {
+ question: "How many homes are in Sun City Summerlin?",
+ answer:
+ "The community includes approximately 7,781 single-family residences built between 1989 and 2002 by Del Webb, spread across multiple villages within ZIP 89134.",
+ },
+ {
+ question: "What is the minimum age to live in Sun City Summerlin?",
+ answer:
+ "Sun City Summerlin is an age-qualified 55+ community. Governing documents require at least one resident in the household to meet the age threshold, with specific rules for younger co-occupants. Your buyer agent should provide the current resale package for exact language.",
+ },
+ {
+ question: "Are golf courses included in the HOA fee?",
+ answer:
+ "Base HOA dues (often cited around $165 per month) fund common areas, recreation centers, and community operations. Golf at Highland Falls, Palm Valley, Eagle Crest, and Stonebridge typically requires separate golf memberships or pay-as-you-play fees.",
+ },
+ {
+ question: "How do I compare golf-course lots vs interior lots?",
+ answer:
+ "Golf lots may offer enhanced views and walking paths but can carry different premium, landscaping rules, and foot traffic patterns. Interior lots often provide quieter evenings and simpler maintenance. Dr. Jan Duffy compares recent sold comps for each lot type before you offer.",
+ },
+ {
+ question: "Can Dr. Jan Duffy help with HOA document review?",
+ answer:
+ "Yes. Buyer representation includes coordinating resale certificates, highlighting assessment history, and flagging items to discuss with your attorney or CPA. For fee breakdowns, see the HOA fees article linked from this site.",
+ },
+ ],
+ },
 
-  "golf-courses-at-sun-city-summerlin": {
-    slug: "golf-courses-at-sun-city-summerlin",
-    title: "4 Championship Golf Courses at Sun City Summerlin",
-    excerpt:
-      "Highland Falls, Palm Valley, Eagle Crest, and Stonebridge—how Sun City Summerlin's four golf courses shape home values, daily routines, and membership choices for 55+ buyers.",
-    date: "2024-01-10",
-    dateModified: DATE_MODIFIED,
-    image: "/images/blog/golf-courses-hero.jpg",
-    category: "Golf",
-    content: `
-<p>Sun City Summerlin is one of the few Las Vegas 55+ communities where four golf courses—Highland Falls, Palm Valley, Eagle Crest, and Stonebridge—sit inside the gates, steps from residential streets. For buyers comparing fairway lots to interior homes, understanding each course's layout, membership options, and walking paths is as important as square footage. Dr. Jan Duffy, REALTOR® with BHHS Nevada Properties, routinely tours golf-adjacent listings with clients so they hear on-course activity and see how sunset light hits Red Rock views before making an offer.</p>
+ "golf-courses-at-sun-city-summerlin": {
+ slug: "golf-courses-at-sun-city-summerlin",
+ title: "4 Championship Golf Courses at Sun City Summerlin",
+ excerpt:
+ "Highland Falls, Palm Valley, Eagle Crest, and Stonebridge—how Sun City Summerlin's four golf courses shape home values, daily routines, and membership choices for 55+ buyers.",
+ date: "2024-01-10",
+ dateModified: DATE_MODIFIED,
+ image: "/images/blog/golf-courses-hero.jpg",
+ category: "Golf",
+ content: `
+<p>Sun City Summerlin is one of the few Las Vegas 55+ communities where four golf courses—Highland Falls, Palm Valley, Eagle Crest, and Stonebridge—sit inside the gates, steps from residential streets. For buyers comparing fairway lots to interior homes, understanding each course's layout, membership options, and walking paths is as important as square footage. Dr. Jan Duffy, REALTOR®, routinely tours golf-adjacent listings with clients so they hear on-course activity and see how sunset light hits Red Rock views before making an offer.</p>
 
 <h2>Why Four Courses Inside One Community Matters</h2>
 <p>Most master-planned neighborhoods offer zero or one course. Here, variety keeps play fresh: full 18-hole championship layouts, a 27-hole facility, and an executive course for shorter rounds. That density also means more homes back to maintained open space—appealing if you want a wide backdrop without owning acreage.</p>
@@ -148,7 +148,7 @@ export const blogPosts: Record<string, BlogPost> = {
 <p>Buyers should cross-check listing remarks with a twilight visit. What reads as a serene fairway view at noon can face cart-path activity on Saturday mornings.</p>
 
 <h2>Next Steps for Golf-Focused Buyers</h2>
-<p>Start with active inventory on <a href="/homes-for-sale">Sun City Summerlin homes for sale</a>, filter for golf-side keywords, then schedule a combined home-and-course tour. <a href="/schedule">Book time with Dr. Jan Duffy</a> at (702) 718-0043, 9406 Del Webb Blvd, Las Vegas, NV 89134, to align showings with a sample tee time or clubhouse walk-through.</p>
+<p>Start with active inventory on <a href="/homes-for-sale">Sun City Summerlin homes for sale</a>, filter for golf-side keywords, then schedule a combined home-and-course tour. <a href="/schedule">Book time with Dr. Jan Duffy</a> at (702) 718-0043, to align showings with a sample tee time or clubhouse walk-through.</p>
 
 <h2>Seasonal Play and Desert Maintenance</h2>
 <p>Winter months bring fuller tee sheets and brisker morning temperatures ideal for walking portions of a round. Summer afternoons push many golfers to sunrise tee times or indoor simulators at area pro shops. Agronomy crews aerify and overseed on schedules that can temporarily affect views from patios; ask clubhouse staff about upcoming maintenance when you tour golf-adjacent listings.</p>
@@ -160,46 +160,46 @@ export const blogPosts: Record<string, BlogPost> = {
 <h2>Golf for Couples With Different Ability Levels</h2>
 <p>Executive rounds at Eagle Crest let one partner play a short course while another tackles Stonebridge's 27 holes the same morning. Club dining rooms host post-round meetups, extending social benefits beyond the scorecard. When only one spouse golfs, interior lots may allocate budget toward travel or grandchildren visits instead of unused fairway premiums.</p>
 `,
-    faqs: [
-      {
-        question: "How many golf courses are in Sun City Summerlin?",
-        answer:
-          "There are four: Highland Falls and Palm Valley (18-hole championship), Eagle Crest (18-hole executive), and Stonebridge (27-hole championship).",
-      },
-      {
-        question: "Is golf included in the Sun City Summerlin HOA fee?",
-        answer:
-          "No. The base HOA (often about $165 per month) covers community amenities such as recreation centers. Golf requires separate membership or pay-to-play arrangements with each course.",
-      },
-      {
-        question: "Do golf-course homes cost more?",
-        answer:
-          "Golf-side lots often show a premium in comparable sales, but the amount varies by course, view corridor, and home condition. Your agent should analyze recent MLS closings on the same street.",
-      },
-      {
-        question: "Can I walk on cart paths if I do not play golf?",
-        answer:
-          "Policies can vary by course and HOA rules. Confirm current pedestrian access with governing documents and on-site signage during your tour.",
-      },
-      {
-        question: "Who helps me tour homes near specific courses?",
-        answer:
-          "Dr. Jan Duffy schedules village-specific tours and can coordinate tee times or clubhouse visits so you experience both the home and on-course environment before you buy.",
-      },
-    ],
-  },
+ faqs: [
+ {
+ question: "How many golf courses are in Sun City Summerlin?",
+ answer:
+ "There are four: Highland Falls and Palm Valley (18-hole championship), Eagle Crest (18-hole executive), and Stonebridge (27-hole championship).",
+ },
+ {
+ question: "Is golf included in the Sun City Summerlin HOA fee?",
+ answer:
+ "No. The base HOA (often about $165 per month) covers community amenities such as recreation centers. Golf requires separate membership or pay-to-play arrangements with each course.",
+ },
+ {
+ question: "Do golf-course homes cost more?",
+ answer:
+ "Golf-side lots often show a premium in comparable sales, but the amount varies by course, view corridor, and home condition. Your agent should analyze recent MLS closings on the same street.",
+ },
+ {
+ question: "Can I walk on cart paths if I do not play golf?",
+ answer:
+ "Policies can vary by course and HOA rules. Confirm current pedestrian access with governing documents and on-site signage during your tour.",
+ },
+ {
+ question: "Who helps me tour homes near specific courses?",
+ answer:
+ "Dr. Jan Duffy schedules village-specific tours and can coordinate tee times or clubhouse visits so you experience both the home and on-course environment before you buy.",
+ },
+ ],
+ },
 
-  "nevada-tax-benefits-for-retirees": {
-    slug: "nevada-tax-benefits-for-retirees",
-    title: "Nevada Tax Benefits for Retirees Moving to Sun City Summerlin",
-    excerpt:
-      "No Nevada state income tax, property tax context, and residency planning for 55+ buyers relocating to Sun City Summerlin in ZIP 89134—plus how housing costs interact with your retirement budget.",
-    date: "2024-01-05",
-    dateModified: DATE_MODIFIED,
-    image: "/images/blog/taxes.jpg",
-    category: "Lifestyle",
-    content: `
-<p>Nevada does not levy a state income tax on wage, pension, or Social Security income, which is a primary financial reason retirees relocate from states such as California, Oregon, and Minnesota to communities like Sun City Summerlin. This article explains how that rule interacts with property taxes, HOA dues near $165 per month, and home prices commonly between the $300,000s and $800,000s—so you can discuss numbers with your CPA while Dr. Jan Duffy, REALTOR® (license S.0197614.LLC), focuses on finding the right Del Webb floor plan in ZIP 89134.</p>
+ "nevada-tax-benefits-for-retirees": {
+ slug: "nevada-tax-benefits-for-retirees",
+ title: "Nevada Tax Benefits for Retirees Moving to Sun City Summerlin",
+ excerpt:
+ "No Nevada state income tax, property tax context, and residency planning for 55+ buyers relocating to Sun City Summerlin in ZIP 89134—plus how housing costs interact with your retirement budget.",
+ date: "2024-01-05",
+ dateModified: DATE_MODIFIED,
+ image: "/images/blog/taxes.jpg",
+ category: "Lifestyle",
+ content: `
+<p>Nevada does not levy a state income tax on wage, pension, or Social Security income, which is a primary financial reason retirees relocate from states such as California, Oregon, and Minnesota to communities like Sun City Summerlin. This article explains how that rule interacts with property taxes, HOA dues near $165 per month, and home prices commonly between the $300,000s and $800,000s—so you can discuss numbers with your CPA while Dr. Jan Duffy, REALTOR®, focuses on finding the right Del Webb floor plan in ZIP 89134.</p>
 
 <h2>Nevada Has No State Income Tax: What Actually Changes</h2>
 <p>When you establish Nevada residency, income that your former high-tax state would have taxed at marginal rates may be subject only to federal tax and Nevada's other fees. That difference can fund travel, healthcare supplements, or a golf membership at Highland Falls, Palm Valley, Eagle Crest, or Stonebridge inside Sun City Summerlin.</p>
@@ -238,7 +238,7 @@ export const blogPosts: Record<string, BlogPost> = {
 </ul>
 
 <h2>Connect Tax Planning With the Right Home</h2>
-<p>Tax efficiency means little if the floor plan does not fit. Browse <a href="/homes-for-sale">current listings</a>, then <a href="/schedule">schedule a buyer consult</a> or call (702) 718-0043. Office: 9406 Del Webb Blvd, Las Vegas, NV 89134. Berkshire Hathaway HomeServices Nevada Properties.</p>
+<p>Tax efficiency means little if the floor plan does not fit. Browse <a href="/homes-for-sale">current listings</a>, then <a href="/schedule">schedule a buyer consult</a> or call (702) 718-0043.</p>
 
 <h2>Vehicle Registration and DMV Timing</h2>
 <p>Clark County DMV offices process vehicle registrations and real ID licenses on appointment schedules that spike after snowbird season. Planning your move during off-peak weeks reduces wait times. Nevada fuel taxes and annual registration fees should appear in your household budget alongside insurance quotes for garaged vehicles behind community gates.</p>
@@ -252,46 +252,46 @@ export const blogPosts: Record<string, BlogPost> = {
 <h2>Healthcare Premiums vs Tax Savings</h2>
 <p>Zero state income tax does not automatically lower Medicare Advantage or supplement premiums. Compare provider networks tied to Summerlin and central Las Vegas hospitals before you assume tax savings cover healthcare deltas. Proximity to clinics on Charleston Boulevard and the 215 belt route is a practical amenity description you can evaluate on a <a href="/contact">buyer consult</a> driving tour.</p>
 `,
-    faqs: [
-      {
-        question: "Does Nevada tax Social Security benefits at the state level?",
-        answer:
-          "Nevada does not have a state income tax, so state taxation of Social Security does not apply in the same way as in many other states. Federal tax rules still apply.",
-      },
-      {
-        question: "What HOA costs should I expect at Sun City Summerlin?",
-        answer:
-          "Published references often cite base dues around $165 per month, but you should verify the current amount in the official resale certificate for the specific address.",
-      },
-      {
-        question: "Are there senior property tax discounts in Clark County?",
-        answer:
-          "Nevada offers programs that may reduce property tax burdens for qualifying seniors. Income and age limits apply—confirm current requirements with Clark County Assessor resources.",
-      },
-      {
-        question: "How soon should I change residency after buying?",
-        answer:
-          "Timing is a legal and tax question. Many retirees align driver's license changes, voter registration, and occupancy with guidance from a CPA to avoid dual-state claims.",
-      },
-      {
-        question: "Can my realtor give tax advice?",
-        answer:
-          "Real estate agents provide housing market guidance, not tax or legal advice. Dr. Jan Duffy coordinates timelines and documents while you rely on licensed tax professionals for residency decisions.",
-      },
-    ],
-  },
+ faqs: [
+ {
+ question: "Does Nevada tax Social Security benefits at the state level?",
+ answer:
+ "Nevada does not have a state income tax, so state taxation of Social Security does not apply in the same way as in many other states. Federal tax rules still apply.",
+ },
+ {
+ question: "What HOA costs should I expect at Sun City Summerlin?",
+ answer:
+ "Published references often cite base dues around $165 per month, but you should verify the current amount in the official resale certificate for the specific address.",
+ },
+ {
+ question: "Are there senior property tax discounts in Clark County?",
+ answer:
+ "Nevada offers programs that may reduce property tax burdens for qualifying seniors. Income and age limits apply—confirm current requirements with Clark County Assessor resources.",
+ },
+ {
+ question: "How soon should I change residency after buying?",
+ answer:
+ "Timing is a legal and tax question. Many retirees align driver's license changes, voter registration, and occupancy with guidance from a CPA to avoid dual-state claims.",
+ },
+ {
+ question: "Can my realtor give tax advice?",
+ answer:
+ "Real estate agents provide housing market guidance, not tax or legal advice. Dr. Jan Duffy coordinates timelines and documents while you rely on licensed tax professionals for residency decisions.",
+ },
+ ],
+ },
 
-  "80-clubs-and-activities": {
-    slug: "80-clubs-and-activities",
-    title: "80+ Clubs and Activities at Sun City Summerlin",
-    excerpt:
-      "From pickleball ladders to photography outings, Sun City Summerlin's 80+ clubs give 55+ residents structured ways to meet neighbors—plus tips for newcomers choosing their first groups.",
-    date: "2023-12-20",
-    dateModified: DATE_MODIFIED,
-    image: "/images/blog/clubs-activities-hero.jpg",
-    category: "Lifestyle",
-    content: `
-<p>Sun City Summerlin hosts more than 80 resident clubs and activities—enough variety that most newcomers find a weekly rhythm within their first season. Clubs meet in recreation centers, on tennis and pickleball courts, at craft tables in Mountain Shadows, and on chartered buses leaving from Desert Vista. If you are moving from a neighborhood where social life required painstaking scheduling, this article explains how to pick your first three clubs and how Dr. Jan Duffy, Sun City Summerlin specialist with BHHS Nevada Properties, introduces buyers to club fair calendars during orientation tours.</p>
+ "80-clubs-and-activities": {
+ slug: "80-clubs-and-activities",
+ title: "80+ Clubs and Activities at Sun City Summerlin",
+ excerpt:
+ "From pickleball ladders to photography outings, Sun City Summerlin's 80+ clubs give 55+ residents structured ways to meet neighbors—plus tips for newcomers choosing their first groups.",
+ date: "2023-12-20",
+ dateModified: DATE_MODIFIED,
+ image: "/images/blog/clubs-activities-hero.jpg",
+ category: "Lifestyle",
+ content: `
+<p>Sun City Summerlin hosts more than 80 resident clubs and activities—enough variety that most newcomers find a weekly rhythm within their first season. Clubs meet in recreation centers, on tennis and pickleball courts, at craft tables in Mountain Shadows, and on chartered buses leaving from Desert Vista. If you are moving from a neighborhood where social life required painstaking scheduling, this article explains how to pick your first three clubs and how Dr. Jan Duffy, Sun City Summerlin specialist, introduces buyers to club fair calendars during orientation tours.</p>
 
 <h2>Why Clubs Matter in a 55+ Relocation</h2>
 <p>Relocations fail when daily life feels thin. Clubs supply recurring touchpoints: Tuesday duplicate bridge, Thursday hiking carpools toward Red Rock Canyon trails, Saturday morning pickleball ladders. Participation is voluntary, but the infrastructure is permanent—rooms reserved, boards listed on community portals, and leadership committees that onboard new members year-round.</p>
@@ -329,7 +329,7 @@ export const blogPosts: Record<string, BlogPost> = {
 <p>Clubs describe activities, meeting times, and skill expectations—not who should live nearby or which households are preferable. Marketing from Dr. Jan Duffy follows the same standard: amenities, square footage, commute times to medical care—not subjective neighborhood character claims.</p>
 
 <h2>Pair Social Life With the Right Floor Plan</h2>
-<p>Hosts may want an open great room for club friends; crafters want natural light and storage. Compare <a href="/amenities">amenity campuses</a> with your club shortlist before you write offers. <a href="/schedule">Schedule a tour</a> with Dr. Jan Duffy at (702) 718-0043, 9406 Del Webb Blvd, Las Vegas, NV 89134, or <a href="/contact">contact online</a> to align showings with a club fair weekend.</p>
+<p>Hosts may want an open great room for club friends; crafters want natural light and storage. Compare <a href="/amenities">amenity campuses</a> with your club shortlist before you write offers. <a href="/schedule">Schedule a tour</a> with Dr. Jan Duffy at (702) 718-0043, or <a href="/contact">contact online</a> to align showings with a club fair weekend.</p>
 
 <h2>Volunteer Leadership Pathways</h2>
 <p>Clubs elect officers, treasurers, and tournament directors annually. Volunteering is a fast track to deeper friendships and visibility on community boards. Start as a scorekeeper or refreshments chair before committing to presidency—roles are rewarding but carry fiduciary duties for club funds.</p>
@@ -346,46 +346,46 @@ export const blogPosts: Record<string, BlogPost> = {
 <h2>Digital Calendars and Staying Informed</h2>
 <p>Club newsletters, HOA portals, and bulletin boards near recreation lobbies overlap—subscribe to the channels you will actually read. Missing a registration window for winter pickleball leagues is a common newcomer frustration easily avoided with a single weekly calendar review.</p>
 `,
-    faqs: [
-      {
-        question: "How many clubs operate in Sun City Summerlin?",
-        answer:
-          "The community supports 80+ resident-led clubs spanning sports, arts, games, travel, and special interests, with new groups forming when residents petition for space.",
-      },
-      {
-        question: "Do clubs cost extra beyond HOA dues?",
-        answer:
-          "Base HOA funds recreation facilities. Many clubs charge modest membership or supply fees separate from HOA billing—ask each club's treasurer at a guest meeting.",
-      },
-      {
-        question: "Which recreation center hosts the most club meetings?",
-        answer:
-          "Desert Vista's ballroom and classroom spaces host large gatherings, while Mountain Shadows and Pinnacle offer specialty rooms. Your ideal home location depends on which clubs you choose.",
-      },
-      {
-        question: "Can I join clubs before I close on a home?",
-        answer:
-          "Policies vary. Some orientations welcome prospective buyers on agent-led tours; full membership generally requires residency. Dr. Jan Duffy can confirm current visitor rules during escrow.",
-      },
-      {
-        question: "What if I am introverted?",
-        answer:
-          "Many residents attend spectator events, fitness classes, or drop-in card games without leadership roles. Start with low-commitment activities and expand at your pace.",
-      },
-    ],
-  },
+ faqs: [
+ {
+ question: "How many clubs operate in Sun City Summerlin?",
+ answer:
+ "The community supports 80+ resident-led clubs spanning sports, arts, games, travel, and special interests, with new groups forming when residents petition for space.",
+ },
+ {
+ question: "Do clubs cost extra beyond HOA dues?",
+ answer:
+ "Base HOA funds recreation facilities. Many clubs charge modest membership or supply fees separate from HOA billing—ask each club's treasurer at a guest meeting.",
+ },
+ {
+ question: "Which recreation center hosts the most club meetings?",
+ answer:
+ "Desert Vista's ballroom and classroom spaces host large gatherings, while Mountain Shadows and Pinnacle offer specialty rooms. Your ideal home location depends on which clubs you choose.",
+ },
+ {
+ question: "Can I join clubs before I close on a home?",
+ answer:
+ "Policies vary. Some orientations welcome prospective buyers on agent-led tours; full membership generally requires residency. Dr. Jan Duffy can confirm current visitor rules during escrow.",
+ },
+ {
+ question: "What if I am introverted?",
+ answer:
+ "Many residents attend spectator events, fitness classes, or drop-in card games without leadership roles. Start with low-commitment activities and expand at your pace.",
+ },
+ ],
+ },
 
-  "recreation-centers-guide": {
-    slug: "recreation-centers-guide",
-    title: "Guide to Sun City Summerlin Recreation Centers",
-    excerpt:
-      "Mountain Shadows (~45,000 sq ft), Desert Vista (~48,000 sq ft), and Pinnacle (~34,000 sq ft)—pools, fitness, courts, and ballrooms included in HOA life for 55+ residents.",
-    date: "2023-12-15",
-    dateModified: DATE_MODIFIED,
-    image: "/images/blog/recreation-centers-hero.jpg",
-    category: "Amenities",
-    content: `
-<p>Sun City Summerlin's three recreation centers—Mountain Shadows, Desert Vista, and Pinnacle—deliver more than 125,000 combined square feet of pools, fitness floors, craft studios, and event ballrooms to the community's 7,781 homes. Access is tied to HOA membership (commonly quoted near $165 per month), not a la carte gym contracts. This guide breaks down what each campus offers so you can match daily routines to the right village when shopping listings with Dr. Jan Duffy, REALTOR® at Berkshire Hathaway HomeServices Nevada Properties.</p>
+ "recreation-centers-guide": {
+ slug: "recreation-centers-guide",
+ title: "Guide to Sun City Summerlin Recreation Centers",
+ excerpt:
+ "Mountain Shadows (~45,000 sq ft), Desert Vista (~48,000 sq ft), and Pinnacle (~34,000 sq ft)—pools, fitness, courts, and ballrooms included in HOA life for 55+ residents.",
+ date: "2023-12-15",
+ dateModified: DATE_MODIFIED,
+ image: "/images/blog/recreation-centers-hero.jpg",
+ category: "Amenities",
+ content: `
+<p>Sun City Summerlin's three recreation centers—Mountain Shadows, Desert Vista, and Pinnacle—deliver more than 125,000 combined square feet of pools, fitness floors, craft studios, and event ballrooms to the community's 7,781 homes. Access is tied to HOA membership (commonly quoted near $165 per month), not a la carte gym contracts. This guide breaks down what each campus offers so you can match daily routines to the right village when shopping listings with Dr. Jan Duffy, REALTOR®.</p>
 
 <h2>How Recreation Access Works</h2>
 <p>Residents receive credentials to use all three centers unless governing documents specify otherwise. Hours may vary on holidays; indoor pools support year-round lap swimming when outdoor temperatures drop. Fitness equipment ranges from cardio decks to resistance machines; group fitness schedules rotate quarterly.</p>
@@ -428,7 +428,7 @@ export const blogPosts: Record<string, BlogPost> = {
 <p>Sellers: highlight closest center and typical class lineup in listing remarks with factual language—square footage to center, paved walking paths, cart-path connections—via <a href="/services/sellers-agent-services">seller services</a>.</p>
 
 <h2>Plan Your Visit</h2>
-<p>Explore the master <a href="/amenities">amenities hub</a>, then <a href="/schedule">book a consultation</a> or call (702) 718-0043. Office: 9406 Del Webb Blvd, Las Vegas, NV 89134, Nevada license S.0197614.LLC.</p>
+<p>Explore the master <a href="/amenities">amenities hub</a>, then <a href="/schedule">book a consultation</a> or call (702) 718-0043.</p>
 
 <h2>Morning vs Evening Routines by Center</h2>
 <p>Early risers cluster at lap pools when doors open, freeing afternoons for craft studios. Evening pickleball under lights at Desert Vista draws working part-time consultants and snowbirds syncing to Pacific time. Visiting each center at your natural workout hour reveals parking patterns and locker availability better than a single mid-day tour.</p>
@@ -448,46 +448,46 @@ export const blogPosts: Record<string, BlogPost> = {
 <h2>Family Visits and Amenity Tours</h2>
 <p>Adult children often tour recreation centers while parents shop floor plans. Scheduling those walk-throughs on weekdays avoids weekend court congestion and gives a realistic picture of locker rooms, parking, and pool decks that matter for long-term satisfaction.</p>
 `,
-    faqs: [
-      {
-        question: "How many recreation centers does Sun City Summerlin have?",
-        answer:
-          "There are three: Mountain Shadows (~45,000 sq ft), Desert Vista (~48,000 sq ft), and Pinnacle (~34,000 sq ft), all accessible to residents per HOA rules.",
-      },
-      {
-        question: "Are pools heated?",
-        answer:
-          "Indoor pools operate year-round; outdoor pools follow seasonal schedules. Verify current temperatures and hours on site during your buyer tour.",
-      },
-      {
-        question: "Do I need a separate gym membership?",
-        answer:
-          "Standard HOA dues include recreation center fitness areas and group classes listed in the community activity guide. Personal training or specialty programs may cost extra.",
-      },
-      {
-        question: "Which center is best for pickleball?",
-        answer:
-          "Desert Vista and Pinnacle both maintain busy pickleball calendars. Court availability depends on season and league play—visit during your preferred play time to decide.",
-      },
-      {
-        question: "Can Dr. Jan Duffy tour centers with out-of-state buyers?",
-        answer:
-          "Yes. Amenity walk-throughs are commonly paired with home showings on the same trip to maximize your travel budget.",
-      },
-    ],
-  },
+ faqs: [
+ {
+ question: "How many recreation centers does Sun City Summerlin have?",
+ answer:
+ "There are three: Mountain Shadows (~45,000 sq ft), Desert Vista (~48,000 sq ft), and Pinnacle (~34,000 sq ft), all accessible to residents per HOA rules.",
+ },
+ {
+ question: "Are pools heated?",
+ answer:
+ "Indoor pools operate year-round; outdoor pools follow seasonal schedules. Verify current temperatures and hours on site during your buyer tour.",
+ },
+ {
+ question: "Do I need a separate gym membership?",
+ answer:
+ "Standard HOA dues include recreation center fitness areas and group classes listed in the community activity guide. Personal training or specialty programs may cost extra.",
+ },
+ {
+ question: "Which center is best for pickleball?",
+ answer:
+ "Desert Vista and Pinnacle both maintain busy pickleball calendars. Court availability depends on season and league play—visit during your preferred play time to decide.",
+ },
+ {
+ question: "Can Dr. Jan Duffy tour centers with out-of-state buyers?",
+ answer:
+ "Yes. Amenity walk-throughs are commonly paired with home showings on the same trip to maximize your travel budget.",
+ },
+ ],
+ },
 
-  "why-sun-city-summerlin": {
-    slug: "why-sun-city-summerlin",
-    title: "Why Choose Sun City Summerlin?",
-    excerpt:
-      "Scale, amenities, and Las Vegas location—honest reasons 55+ buyers and sellers choose Sun City Summerlin over other desert communities, with realtor guidance from Dr. Jan Duffy.",
-    date: "2023-12-10",
-    dateModified: DATE_MODIFIED,
-    image: "/images/blog/why-choose-hero.jpg",
-    category: "Community",
-    content: `
-<p>Buyers ask a simple question: of every 55+ option in the Las Vegas valley, why Sun City Summerlin? The concise answer is scale inside ZIP 89134—7,781 Del Webb homes (1989–2002), four golf courses, three recreation centers, 80+ clubs, gated entries, and Red Rock Canyon views—paired with Nevada's lack of state income tax. The longer answer depends on your budget, lot preference, and tolerance for HOA governance. Dr. Jan Duffy, REALTOR® with Berkshire Hathaway HomeServices Nevada Properties, helps clients compare this community to alternatives without hype or Fair Housing pitfalls.</p>
+ "why-sun-city-summerlin": {
+ slug: "why-sun-city-summerlin",
+ title: "Why Choose Sun City Summerlin?",
+ excerpt:
+ "Scale, amenities, and Las Vegas location—honest reasons 55+ buyers and sellers choose Sun City Summerlin over other desert communities, with realtor guidance from Dr. Jan Duffy.",
+ date: "2023-12-10",
+ dateModified: DATE_MODIFIED,
+ image: "/images/blog/why-choose-hero.jpg",
+ category: "Community",
+ content: `
+<p>Buyers ask a simple question: of every 55+ option in the Las Vegas valley, why Sun City Summerlin? The concise answer is scale inside ZIP 89134—7,781 Del Webb homes (1989–2002), four golf courses, three recreation centers, 80+ clubs, gated entries, and Red Rock Canyon views—paired with Nevada's lack of state income tax. The longer answer depends on your budget, lot preference, and tolerance for HOA governance. Dr. Jan Duffy, REALTOR®, helps clients compare this community to alternatives without hype or Fair Housing pitfalls.</p>
 
 <h2>Amenity Density You Can Walk To</h2>
 <p>Many developments promise resort living; fewer deliver golf, pickleball, ballroom events, and indoor lap pools within the same gated footprint. Here, a cart path or short drive connects homes to Highland Falls, Palm Valley, Eagle Crest, or Stonebridge without freeway merges. Recreation centers at Mountain Shadows, Desert Vista, and Pinnacle stack fitness, crafts, and social space totaling well over 125,000 square feet.</p>
@@ -520,7 +520,7 @@ export const blogPosts: Record<string, BlogPost> = {
 <p>Deep buyer pools of 55+ relocations sustain turnover. Marketing should emphasize measurable facts—square footage, rec center proximity, recent upgrades, golf or mountain sightlines—handled through <a href="/services/sellers-agent-services">seller representation</a> that complies with Fair Housing advertising rules.</p>
 
 <h2>Make the Decision With Data and a Tour</h2>
-<p>Read amenities on the <a href="/amenities">amenities page</a>, study recreation details in the <a href="/blog/recreation-centers-guide">recreation centers guide</a>, and walk at least two homes plus one club event before you commit. <a href="/schedule">Schedule with Dr. Jan Duffy</a>, call (702) 718-0043, or visit 9406 Del Webb Blvd, Las Vegas, NV 89134. License S.0197614.LLC.</p>
+<p>Read amenities on the <a href="/amenities">amenities page</a>, study recreation details in the <a href="/blog/recreation-centers-guide">recreation centers guide</a>, and walk at least two homes plus one club event before you commit. <a href="/schedule">Schedule with Dr. Jan Duffy</a>, call (702) 718-0043.</p>
 
 <h2>Snowbird and Full-Time Lifestyles in the Same Gates</h2>
 <p>Residents split time between Nevada and northern states, returning each fall for golf and club seasons. Full-timers anchor committees and volunteer projects. Both groups coexist when snowbirds communicate calendar gaps and full-timers respect seasonal quiet periods in formerly active blocks. Mail-hold and package services near Del Webb Boulevard simplify transitions.</p>
@@ -544,40 +544,40 @@ export const blogPosts: Record<string, BlogPost> = {
 </ul>
 <p>Bring those answers to a <a href="/services/buying-agent-services">buyer strategy session</a> so your offer reflects facts, not optimism.</p>
 `,
-    faqs: [
-      {
-        question: "What makes Sun City Summerlin different from newer 55+ communities?",
-        answer:
-          "Mature landscaping, fully built amenities, and roughly 7,781 existing homes create immediate scale. Newer communities may offer modern building codes but fewer on-site golf and recreation options on day one.",
-      },
-      {
-        question: "Is Sun City Summerlin only for golfers?",
-        answer:
-          "No. Many residents use recreation centers, clubs, and walking paths without golf memberships. Golf remains optional and billed separately from base HOA.",
-      },
-      {
-        question: "How does Dr. Jan Duffy help compare alternatives?",
-        answer:
-          "She provides side-by-side amenity, HOA, and commute comparisons across Las Vegas 55+ options while you retain decision authority.",
-      },
-      {
-        question: "Are prices rising or falling?",
-        answer:
-          "Markets move monthly. Ask for a current CMA based on MLS closings inside the gates rather than national news headlines.",
-      },
-      {
-        question: "What is the first step if I am six months from moving?",
-        answer:
-          "Schedule a planning call, review tax questions with your CPA, and tour on a week that includes club fairs or HOA newcomer events for the fullest picture.",
-      },
-    ],
-  },
+ faqs: [
+ {
+ question: "What makes Sun City Summerlin different from newer 55+ communities?",
+ answer:
+ "Mature landscaping, fully built amenities, and roughly 7,781 existing homes create immediate scale. Newer communities may offer modern building codes but fewer on-site golf and recreation options on day one.",
+ },
+ {
+ question: "Is Sun City Summerlin only for golfers?",
+ answer:
+ "No. Many residents use recreation centers, clubs, and walking paths without golf memberships. Golf remains optional and billed separately from base HOA.",
+ },
+ {
+ question: "How does Dr. Jan Duffy help compare alternatives?",
+ answer:
+ "She provides side-by-side amenity, HOA, and commute comparisons across Las Vegas 55+ options while you retain decision authority.",
+ },
+ {
+ question: "Are prices rising or falling?",
+ answer:
+ "Markets move monthly. Ask for a current CMA based on MLS closings inside the gates rather than national news headlines.",
+ },
+ {
+ question: "What is the first step if I am six months from moving?",
+ answer:
+ "Schedule a planning call, review tax questions with your CPA, and tour on a week that includes club fairs or HOA newcomer events for the fullest picture.",
+ },
+ ],
+ },
 };
 
 export function getBlogPost(slug: string): BlogPost | undefined {
-  return blogPosts[slug];
+ return blogPosts[slug];
 }
 
 export function getAllBlogSlugs(): string[] {
-  return BLOG_POST_SLUGS.slice();
+ return BLOG_POST_SLUGS.slice();
 }

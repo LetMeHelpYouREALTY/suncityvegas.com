@@ -11,6 +11,7 @@ import { pageHeroImages } from "@/lib/page-heroes";
 import LocalVisitSection from "@components/LocalVisitSection";
 import { getAllQuestions } from '@/lib/faqData';
 import Link from 'next/link';
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: { absolute: 'Sun City Summerlin FAQ: Age Rules, HOA Dues & Rentals' },
@@ -229,7 +230,7 @@ export default function FAQPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="tel:7027180043"
+                href={siteConfig.phoneHref}
                 className="inline-flex items-center justify-center px-8 py-4 bg-white text-[#1C1917] font-semibold rounded-lg hover:bg-gray-100 transition-colors min-h-[48px] touch-manipulation"
               >
                 Call (702) 718-0043

@@ -11,6 +11,7 @@ import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { pageHeroImages } from "@/lib/page-heroes";
 import { getAllFlyers } from "@/lib/flyers";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Community Flyers & Brochures | Sun City Summerlin | Dr. Jan Duffy",
@@ -138,7 +139,7 @@ export default function FlyersPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
-                  href="tel:7027180043"
+                  href={siteConfig.phoneHref}
                   className="inline-flex items-center justify-center px-8 py-4 bg-[#1C1917] text-white font-semibold rounded-lg hover:bg-[#1C1917]/90 transition-colors min-h-[48px] touch-manipulation"
                 >
                   Call (702) 718-0043
@@ -154,7 +155,7 @@ export default function FlyersPage() {
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Pick up community guides at 9406 Del Webb Blvd" />
+      <LocalVisitSection heading="Get Sun City Summerlin community guides" />
       <Footer />
     </>
   );

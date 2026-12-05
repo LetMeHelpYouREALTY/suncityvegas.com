@@ -13,14 +13,15 @@ type GoogleMapEmbedProps = {
  * Uses the public maps output=embed URL pointed at the canonical NAP.
  */
 export default function GoogleMapEmbed({
-  title = "Google Map of Dr. Jan Duffy at Sun City Summerlin, 9406 Del Webb Blvd, Las Vegas, NV 89134",
+  title = "Google Map of Dr. Jan Duffy at Sun City Summerlin, Las Vegas",
   query,
   className,
   heightClassName = "h-[360px] md:h-[420px]",
 }: GoogleMapEmbedProps) {
+  // Embed query uses Place ID / GBP name for accuracy; street NAP is footer-only in UI.
   const q =
     query ||
-    `${siteConfig.agent.name} ${siteConfig.community} ${siteConfig.address}`;
+    `${siteConfig.gbpShortName} | Homes by ${siteConfig.agent.name}`;
   const src = `https://www.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed`;
 
   return (

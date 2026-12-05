@@ -277,7 +277,7 @@ export default function BlogPage() {
               </h2>
               <p className="text-lg text-[#141210] mb-6">
                 Talk through buyer representation, listing strategy, or HOA review with Dr. Jan
-                Duffy—Sun City Summerlin specialist at 9406 Del Webb Blvd.
+                Duffy—Sun City Summerlin specialist at Sun City Summerlin.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link

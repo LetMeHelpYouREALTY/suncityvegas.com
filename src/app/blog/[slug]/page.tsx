@@ -262,8 +262,20 @@ export default async function BlogPostPage({
                 <p className="text-[#141210] leading-relaxed mb-4">
                   Dr. Jan Duffy focuses on 55+ buyer representation, seller pricing,
                   HOA document review, and relocation planning inside Sun City
-                  Summerlin (ZIP 89134). Call {siteConfig.phoneDisplay} or visit{" "}
-                  {siteConfig.address}.
+                  Summerlin (ZIP 89134). Call{" "}
+                  <a href={siteConfig.phoneHref} className="font-semibold underline underline-offset-2">
+                    {siteConfig.phoneDisplay}
+                  </a>{" "}
+                  or open her{" "}
+                  <a
+                    href={siteConfig.google.profileShareUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold underline underline-offset-2"
+                  >
+                    Google Business Profile
+                  </a>
+                  .
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Button } from "../ui/button";
 import ScrollAnimation from "../scroll-animation";
 import { Calendar, Home, MapPin, Phone } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 const blurDataURL =
   "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWEREiMxUf/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q==";
@@ -113,7 +114,7 @@ export default function FeaturedListingSection() {
                     size="lg"
                     className="border-[#1C1917] text-[#1C1917] hover:bg-[#1C1917]/10 min-h-[44px]"
                   >
-                    <a href="tel:7027180043">
+                    <a href={siteConfig.phoneHref}>
                       <Phone className="w-5 h-5 mr-2" />
                       Call Now
                     </a>

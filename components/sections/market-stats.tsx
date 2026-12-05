@@ -1,5 +1,6 @@
 import ScrollAnimation from "../scroll-animation";
 import { TrendingUp, Home, DollarSign, Clock } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 // Market statistics - update these with current data
 const marketStats = {
@@ -75,7 +76,7 @@ export default function MarketStatsSection() {
           <div className="mt-8 text-center">
             <p className="text-sm text-[#141210] opacity-75">
               Market data updated regularly. For the most current information,{" "}
-              <a href="tel:7027180043" className="text-[#1C1917] hover:text-[#57534E] underline">
+              <a href={siteConfig.phoneHref} className="text-[#1C1917] hover:text-[#57534E] underline">
                 contact Dr. Jan Duffy
               </a>
               .

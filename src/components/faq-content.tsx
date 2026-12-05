@@ -1,4 +1,5 @@
 'use client'
+import { siteConfig } from "@/lib/site-config";
 // Client component for interactive FAQ accordion
 
 import { useState } from 'react';
@@ -95,7 +96,7 @@ export default function FAQContent() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="tel:7027180043"
+                href={siteConfig.phoneHref}
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#C9A962] text-[#141210] rounded-md font-semibold hover:bg-[#C9A962]/90 transition-colors"
               >
                 Call (702) 718-0043
