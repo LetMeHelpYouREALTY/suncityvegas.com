@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { Home } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import ScrollToIdButton from '@components/ScrollToIdButton';
 
 /**
  * After the hero, keep a slim path to listings without covering the
@@ -44,13 +44,14 @@ export default function StickyBrowseBar() {
       role="complementary"
       aria-label="Browse homes shortcut"
     >
-      <Link
-        href="#listings"
+      <ScrollToIdButton
+        targetId="listings"
+        aria-label="Browse homes in 89134"
         className="flex min-h-[48px] items-center gap-2 rounded-full bg-[#F7F6F4] px-4 py-3 text-sm font-semibold text-[#1C1917] shadow-lg ring-1 ring-[#1C1917]/15 transition hover:bg-white"
       >
         <Home className="h-4 w-4 shrink-0" aria-hidden />
         <span>Browse homes in 89134</span>
-      </Link>
+      </ScrollToIdButton>
     </div>
   );
 }

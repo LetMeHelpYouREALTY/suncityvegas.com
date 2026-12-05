@@ -4,13 +4,21 @@ export const CALENDLY_EVENTS = {
   seller: 'https://calendly.com/drjanduffy/listing-consultation',
 } as const;
 
-const SELLER_PATHS = ['/selling', '/blog/selling-home-sun-city-summerlin'];
+const SELLER_PATHS = [
+  '/selling',
+  '/home-value',
+  '/blog/selling-home-sun-city-summerlin',
+];
 
-/** Seller pages book the listing consultation; every other page books a tour. */
+/** Seller / valuation pages book the listing consultation; every other page books a tour. */
 export function calendlyEventForPath(pathname: string): string {
   return SELLER_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`))
     ? CALENDLY_EVENTS.seller
     : CALENDLY_EVENTS.tour;
+}
+
+export function isSellerCalendlyPath(pathname: string): boolean {
+  return SELLER_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
 /**

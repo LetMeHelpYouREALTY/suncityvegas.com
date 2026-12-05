@@ -113,6 +113,7 @@ export default function HomeValuePage() {
                 </p>
                 <ScheduleTour
                   size="lg"
+                  label="Schedule a Seller Consult"
                   className="min-h-[48px] shrink-0 bg-[#1C1917] text-white hover:bg-[#1C1917]/90"
                 />
               </div>
