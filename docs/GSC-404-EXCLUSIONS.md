@@ -15,8 +15,20 @@ Domain property: `sc-domain:suncityvegas.com` (covers apex + all subdomains).
 - `https://www.suncityvegas.com/`
 - Money pages in the sitemap (`/homes-for-sale`, `/amenities`, etc.)
 
-## Validation
+## Validation (what you do in GSC)
 
-After deploy, re-run **Validate fix** on the Not found (404) report. Google may keep the old chunk URLs listed until crawl confirms they stay excluded—that is normal.
+1. Open **Page indexing → Not found (404)** for `sc-domain:suncityvegas.com`.
+2. Click **Validate fix** (or start a new validation if the prior one predates 2026-12-05).
+3. Expect:
+   - `mta-sts.suncityvegas.com/` to leave **Not found** and land under **Excluded by ‘noindex’ tag** (or similar) after Google re-fetches the `200` + `X-Robots-Tag` response.
+   - The two `/_next/static/chunks/…?dpl=…` URLs to **stay** as excluded 404s forever (old deploy digests). That is healthy.
+4. URL Inspection target for “is my site indexed?” → `https://www.suncityvegas.com/` only.
+
+Live checks (agent / ops):
+
+```bash
+curl -sI https://mta-sts.suncityvegas.com/ | grep -i 'HTTP\|x-robots'
+curl -sI 'https://www.suncityvegas.com/_next/static/chunks/missing.css' | grep -i 'HTTP\|x-robots'
+```
 
 Do **not** create a Vercel project or marketing page for `mta-sts.*`.
