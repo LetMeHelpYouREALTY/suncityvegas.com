@@ -15,14 +15,21 @@ Domain property: `sc-domain:suncityvegas.com` (covers apex + all subdomains).
 - `https://www.suncityvegas.com/`
 - Money pages in the sitemap (`/homes-for-sale`, `/amenities`, etc.)
 
-## Validation (what you do in GSC)
+## Validation checklist (GSC — do this in the UI)
 
-1. Open **Page indexing → Not found (404)** for `sc-domain:suncityvegas.com`.
-2. Click **Validate fix** (or start a new validation if the prior one predates 2026-12-05).
-3. Expect:
-   - `mta-sts.suncityvegas.com/` to leave **Not found** and land under **Excluded by ‘noindex’ tag** (or similar) after Google re-fetches the `200` + `X-Robots-Tag` response.
-   - The two `/_next/static/chunks/…?dpl=…` URLs to **stay** as excluded 404s forever (old deploy digests). That is healthy.
-4. URL Inspection target for “is my site indexed?” → `https://www.suncityvegas.com/` only.
+Property: `sc-domain:suncityvegas.com`
+
+| # | Where | Click |
+| --- | --- | --- |
+| 1 | **Page indexing → Not found (404)** | **Validate fix** (restart if validation started before 2026-12-05) |
+| 2 | **Enhancements → Review snippets** | **Validate fix** (0 affected since 2026-10-30; confirm stays clean) |
+| 3 | **URL Inspection** | Test only `https://www.suncityvegas.com/` — Request indexing if “URL is on Google” is stale |
+
+Expect after re-crawl:
+
+- `mta-sts.suncityvegas.com/` leaves **Not found** → **Excluded by noindex** (live: `200` + `X-Robots-Tag`)
+- `/_next/static/chunks/…?dpl=…` stay excluded 404s (old digests; healthy)
+- Review snippets stays at **0** affected (do not re-add `ReviewJsonLd`)
 
 Live checks (agent / ops):
 
