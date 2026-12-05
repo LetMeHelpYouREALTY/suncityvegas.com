@@ -24,6 +24,10 @@ Domain property covers **all** hostnames, including email infrastructure:
 
 See `docs/GSC-404-EXCLUSIONS.md`. Do not build a marketing page on `mta-sts.*`.
 
+### Review snippets
+
+GSC issue *“A nested `<parent_node>` object can't contain the `itemReviewed` field”* was caused by `ReviewJsonLd` nesting `Review` + `itemReviewed` under `RealEstateAgent`. That component was removed (Oct 2026). **Do not reintroduce self-serving Review / AggregateRating JSON-LD** on this domain—point clients to Google Reviews instead. Guard: `pnpm run check:schema`.
+
 ## Stack
 
 Next.js 15 App Router + TypeScript + Tailwind. Deploy by pushing **`main`** (Vercel Production). CTA stays `(702) 718-0043`.

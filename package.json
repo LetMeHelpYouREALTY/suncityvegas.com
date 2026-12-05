@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "check:schema": "node scripts/check-schema-guards.mjs",
     "upload:cf-images": "node scripts/upload-cf-images.mjs"
   },
   "dependencies": {
