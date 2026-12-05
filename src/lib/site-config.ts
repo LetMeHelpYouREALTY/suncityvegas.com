@@ -1,7 +1,7 @@
 export const siteConfig = {
   // Domain & SEO — matches Google Business Profile (kgmid /g/11krd1p4cz)
   // Maps title: “Sun City Summerlin 55+ Real Estate”; full GBP/citation name includes Homes by Dr. Jan Duffy
-  domain: "suncityvegas.com",
+  domain: process.env.NEXT_PUBLIC_SITE_DOMAIN?.trim() || "suncityvegas.com",
   siteName: "Sun City Summerlin 55+ Real Estate | Homes by Dr. Jan Duffy",
   /** Shorter Maps / Knowledge Graph display name */
   gbpShortName: "Sun City Summerlin 55+ Real Estate",
@@ -124,43 +124,90 @@ export const siteConfig = {
   },
 
   /**
-   * Domain-native identity for hyperlocal uniqueness (suncityvegas.com).
-   * These proofs should be WRONG on other Duffy domains—do not copy wholesale.
+   * Domain-native identity for hyperlocal uniqueness.
+   * Override via Vercel env: NEXT_PUBLIC_HYPERLOCAL_* / NEXT_PUBLIC_HYPERLOCAL_CONFIG.
+   * Proofs must be WRONG on other Duffy domains—do not copy wholesale.
    */
-  hyperlocal: {
-    primaryEntity: "Sun City Summerlin",
-    primaryZip: "89134",
-    niche: "55+ Del Webb active adult real estate",
-    domainPurpose:
-      "Buyer and seller representation inside Sun City Summerlin (Las Vegas ZIP 89134)—not a generic Las Vegas brokerage site.",
-    uniqueProofs: [
-      {
-        label: "ZIP 89134 Del Webb inventory",
-        detail:
-          "About 7,781 single-family homes built roughly 1989–2002 in the Del Webb Sun City Summerlin footprint—confirm parcel and HOA village details on any offer.",
-      },
-      {
-        label: "Three named rec campuses",
-        detail:
-          "Mountain Shadows, Desert Vista, and Pinnacle recreation campuses anchor clubs, pools, and fitness—access rules come from the association, not the MLS photo.",
-      },
-      {
-        label: "Golf Summerlin adjacency",
-        detail:
-          "Highland Falls, Palm Valley, and Eagle Crest layouts serve residents; tee sheets and memberships are separate from base HOA dues—verify with Golf Summerlin.",
-      },
-      {
-        label: "Red Rock + Downtown Summerlin proximity",
-        detail:
-          "Everyday trips commonly cite ~8 miles to Red Rock Canyon and ~3 miles to Downtown Summerlin—useful for 55+ lifestyle planning, not a school-district pitch.",
-      },
-      {
-        label: "Dr. Jan Duffy on this domain",
-        detail:
-          "Sun City Summerlin Specialist at Homes by Dr. Jan Duffy—call (702) 718-0043 or DrDuffySells@SunCityVegas.com. Brokerage name and license appear in the footer.",
-      },
-    ],
-  },
+  hyperlocal: resolveHyperlocalConfig(),
+}
+
+type HyperlocalProof = { label: string; detail: string };
+
+type HyperlocalConfig = {
+  primaryEntity: string;
+  primaryZip: string;
+  niche: string;
+  domainPurpose: string;
+  uniqueProofs: HyperlocalProof[];
+};
+
+const defaultHyperlocal: HyperlocalConfig = {
+  primaryEntity: "Sun City Summerlin",
+  primaryZip: "89134",
+  niche: "55+ Del Webb active adult real estate",
+  domainPurpose:
+    "Buyer and seller representation inside Sun City Summerlin (Las Vegas ZIP 89134)—not a generic Las Vegas brokerage site.",
+  uniqueProofs: [
+    {
+      label: "ZIP 89134 Del Webb inventory",
+      detail:
+        "About 7,781 single-family homes built roughly 1989–2002 in the Del Webb Sun City Summerlin footprint—confirm parcel and HOA village details on any offer.",
+    },
+    {
+      label: "Three named rec campuses",
+      detail:
+        "Mountain Shadows, Desert Vista, and Pinnacle recreation campuses anchor clubs, pools, and fitness—access rules come from the association, not the MLS photo.",
+    },
+    {
+      label: "Golf Summerlin adjacency",
+      detail:
+        "Highland Falls, Palm Valley, and Eagle Crest layouts serve residents; tee sheets and memberships are separate from base HOA dues—verify with Golf Summerlin.",
+    },
+    {
+      label: "Red Rock + Downtown Summerlin proximity",
+      detail:
+        "Everyday trips commonly cite ~8 miles to Red Rock Canyon and ~3 miles to Downtown Summerlin—useful for 55+ lifestyle planning, not a school-district pitch.",
+    },
+    {
+      label: "Dr. Jan Duffy on this domain",
+      detail:
+        "Sun City Summerlin Specialist at Homes by Dr. Jan Duffy—call (702) 718-0043 or DrDuffySells@SunCityVegas.com. Brokerage name and license appear in the footer.",
+    },
+  ],
+};
+
+function resolveHyperlocalConfig(): HyperlocalConfig {
+  const fromJson = parseHyperlocalEnvJson(process.env.NEXT_PUBLIC_HYPERLOCAL_CONFIG);
+  return {
+    primaryEntity:
+      process.env.NEXT_PUBLIC_HYPERLOCAL_PRIMARY_ENTITY?.trim() ||
+      fromJson?.primaryEntity ||
+      defaultHyperlocal.primaryEntity,
+    primaryZip:
+      process.env.NEXT_PUBLIC_HYPERLOCAL_PRIMARY_ZIP?.trim() ||
+      fromJson?.primaryZip ||
+      defaultHyperlocal.primaryZip,
+    niche:
+      process.env.NEXT_PUBLIC_HYPERLOCAL_NICHE?.trim() ||
+      fromJson?.niche ||
+      defaultHyperlocal.niche,
+    domainPurpose: fromJson?.domainPurpose || defaultHyperlocal.domainPurpose,
+    uniqueProofs:
+      fromJson?.uniqueProofs?.length ? fromJson.uniqueProofs : defaultHyperlocal.uniqueProofs,
+  };
+}
+
+function parseHyperlocalEnvJson(raw: string | undefined): Partial<HyperlocalConfig> | null {
+  if (!raw?.trim()) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<HyperlocalConfig>;
+    if (parsed.uniqueProofs && !Array.isArray(parsed.uniqueProofs)) {
+      return { ...parsed, uniqueProofs: undefined };
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
 }
 
 export type SiteConfig = typeof siteConfig;
