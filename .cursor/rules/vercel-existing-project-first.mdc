@@ -1,0 +1,23 @@
+---
+description: Never create a new Vercel project when the domain already has one; resolve by custom domain ownership.
+alwaysApply: true
+---
+
+# Vercel: existing project first
+
+Before env edits, deploys, or hyperlocal work on any Duffy domain:
+
+1. Find the Vercel project whose `domains[]` already include the public hostname (`get_project` / `list_projects`).
+2. Use that project’s linked GitHub repo for code/PRs (repo slug may **not** match the domain).
+3. Put `NEXT_PUBLIC_*` / playbook envs only on that `projectId`.
+4. **Never** call `create_project` / `create_git_project` / create a “correctly spelled” duplicate if a domain owner already exists.
+
+## Known Centennial binding (2026-12-05)
+
+- Live: `www.centennialhillshomesforsale.com`
+- Vercel: `centennialshillshomes.com` (`prj_TLwp1GexGoCXJHUhc0HdMk4WyOrM`)
+- GitHub: `LetMeHelpYouREALTY/centennialshillshomes.com`
+- CTA: `(702) 903-1952`
+- Orphan to delete (human): `centennialhillshomesforsale.com` (`prj_rgemWiZFv0p0nfJARCN0bWOnVyJF`) — no custom domains
+
+If a duplicate was created: copy envs to the domain owner, close wrong-repo PRs, give user the Vercel delete link.

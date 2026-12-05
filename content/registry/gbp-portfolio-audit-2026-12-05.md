@@ -10,7 +10,7 @@
 | Issue | Why it matters | Action |
 | --- | --- | --- |
 | **Mesquite Estates — Verification required** | Unverified GBP will not perform; don’t build SEO around it yet | Complete Google verification before site push |
-| **Centennial Hills — two candidate domains** | `centennialhillshomesforsale.com` vs `centennialshillshomes.com` (typo-prone) | Pick **one** canonical domain; 301 the other; one GBP pin |
+| **Centennial Hills — repo/project name ≠ public domain** | Public URL is **`centennialhillshomesforsale.com`**; live Vercel+Git are named **`centennialshillshomes.com`** (`prj_TLwp1Gex…`). Creating a second Vercel project from the domain-spelled GitHub sibling was a regression (orphan `prj_rgemWiZ…`). | Always resolve by **custom domain on Vercel**; never `create_project` when domains already map. CTA **(702) 903-1952**. Close wrong-repo PRs; delete orphan project (human). |
 | **Sun City Summerlin GBP URL mismatch risk** | Live site uses `share.google/4rJ2ZUQZBJ9KM45Mh` / kgmid `/g/11krd1p4cz`; portfolio lists business.google.com `n/1631426758181403425` fid `8590508489507020882` | Confirm they are the **same** listing; if not, consolidate citations |
 
 ### High duplicate-content / Knowledge Graph confusion risk
@@ -45,6 +45,10 @@ Fill `domain_placeholder` + `cta_phone_placeholder`, then mirror into each Verce
 - `NEXT_PUBLIC_HYPERLOCAL_CONFIG` (unique JSON proofs per row)
 
 ## B) Next site kickoff
-Centennial Hills environment(s) exist; implementation should start only after canonical domain is chosen:
-- A) `centennialhillshomesforsale.com`
-- B) `centennialshillshomes.com`
+**Centennial resolved (2026-12-05):**
+- Canonical public domain: `https://www.centennialhillshomesforsale.com`
+- Code + deploy: GitHub `LetMeHelpYouREALTY/centennialshillshomes.com` → Vercel `centennialshillshomes.com` (`prj_TLwp1GexGoCXJHUhc0HdMk4WyOrM`)
+- Do **not** use sibling repo `centennialhillshomesforsale.com` for production work
+- Skill: `vercel-existing-project-first` (user store)
+
+Next geos after Centennial PR merges on the **live-linked** repo: Skye Canyon → Providence → Arroyo (89166 trio).
