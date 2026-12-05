@@ -13,6 +13,8 @@ type ScheduleTourProps = {
   className?: string;
   /** Override button label; defaults by page intent (tour vs seller consult). */
   label?: string;
+  /** UTM medium for Calendly → FUB attribution (default: button | inline). */
+  medium?: string;
 };
 
 const CALENDLY_SCRIPT = 'https://assets.calendly.com/assets/external/widget.js';
@@ -59,9 +61,13 @@ export default function ScheduleTour({
   size = 'lg',
   className = '',
   label,
+  medium,
 }: ScheduleTourProps) {
   const pathname = usePathname() || '/';
-  const calendlyUrl = calendlyUrlFor(pathname, inline ? 'inline' : 'button');
+  const calendlyUrl = calendlyUrlFor(
+    pathname,
+    medium ?? (inline ? 'inline' : 'button')
+  );
   const inlineRef = useRef<HTMLDivElement>(null);
   const buttonLabel =
     label ??

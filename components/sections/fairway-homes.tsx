@@ -1,6 +1,8 @@
 import Link from "next/link";
 import CdnImage from "@components/CdnImage";
 import ScrollAnimation from "@components/scroll-animation";
+import ScheduleTour from "@components/ScheduleTour";
+import ScrollToIdButton from "@components/ScrollToIdButton";
 import { siteConfig } from "@/lib/site-config";
 
 const blurDataURL =
@@ -39,7 +41,7 @@ const fairwayPaths = [
     detail:
       "Shorter walks to pools, pickleball, and club calendars—match the village to the campus you will use most weeks.",
     image: "/images/homes/fairway-interior-rec.jpg",
-    href: "/amenities/desert-vista",
+    href: "/#listings",
   },
 ] as const;
 
@@ -105,19 +107,26 @@ export default function FairwayHomesSection() {
           <p className="text-center text-sm text-[#57534E] mb-6">
             {siteConfig.priceRange.asOfNote}
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/#listings"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-[#1C1917] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#1C1917]/90"
+          <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
+            <ScrollToIdButton
+              targetId="listings"
+              className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center rounded-md bg-[#1C1917] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#1C1917]/90"
             >
               Open live MLS search
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-md border border-[#1C1917] px-6 py-3 text-base font-semibold text-[#1C1917] transition-colors hover:bg-[#1C1917]/5"
+            </ScrollToIdButton>
+            <ScheduleTour
+              variant="outline"
+              size="lg"
+              medium="fairway-homes"
+              label="Tour a fairway-matched home"
+              className="w-full sm:w-auto min-h-[48px] border-[#1C1917] text-[#1C1917]"
+            />
+            <a
+              href={siteConfig.phoneHref}
+              className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center rounded-md px-6 py-3 text-base font-semibold text-[#1C1917] underline-offset-4 hover:underline"
             >
-              Ask {siteConfig.agent.name} for fairway comps
-            </Link>
+              Call {siteConfig.phoneDisplay}
+            </a>
           </div>
         </ScrollAnimation>
       </div>
