@@ -48,8 +48,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Amenities | Sun City Summerlin | 4 Golf Courses & 3 Rec Centers",
-    description: "World-class amenities at Las Vegas' premier 55+ community.",
+    title: "Amenities | Sun City Summerlin | Golf & 3 Rec Centers",
+    description: "Golf Summerlin courses, recreation campuses, and clubs at Sun City Summerlin.",
     images: ["https://www.suncityvegas.com/images/amenities/amenities-overview-hero.jpg"],
   },
 };
