@@ -59,7 +59,7 @@ export default function AmenitiesPreviewSection() {
       items: [
         "Resort-style pools and spas minutes from home",
         "Walking trails with mountain backdrops",
-        "Lock-and-leave living with guard-gated security",
+        "Lock-and-leave living with controlled community entry",
       ],
     },
   ];

@@ -85,7 +85,7 @@ export default async function HomesForSalePage() {
       <main className="pt-16 md:pt-20">
         <PageHero
           title="Sun City Summerlin Las Vegas NV 89134 Current Homes for Sale"
-          subtitle="Browse current homes for sale in Sun City Summerlin, the Del Webb 55+ community in Las Vegas, NV 89134. Listings updated daily. Explore resort-style amenities—4 golf courses, 3 recreation centers, 80+ clubs."
+          subtitle="Browse current homes for sale in Sun City Summerlin, the Del Webb 55+ community in Las Vegas, NV 89134. Listings updated daily. Explore Golf Summerlin courses, recreation campuses, and 80+ clubs—confirm current amenities with the association."
           imageSrc={pageHeroImages["homes-for-sale"].src}
           imageAlt={pageHeroImages["homes-for-sale"].alt}
         >
@@ -262,7 +262,7 @@ export default async function HomesForSalePage() {
                   </h3>
                   <p className="text-2xl font-semibold text-[#1C1917] mb-2">{communityInfo.totalHomes.toLocaleString()}</p>
                   <p className="text-[#141210]">
-                    Single-family residences in a guard-gated community
+                    Single-family residences—confirm current entry and visitor procedures with the HOA
                   </p>
                 </div>
                 <div className="bg-white p-6 rounded-lg shadow-two text-center">

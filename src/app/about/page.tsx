@@ -203,11 +203,11 @@ export default function AboutPage() {
                 <p>
                   Sun City Summerlin is Las Vegas&apos; premier 55+ active adult community, 
                   developed by Del Webb between 1989 and 2002. Nestled against the 
-                  stunning Red Rock Canyon, this guard-gated community spans 2,400 acres 
+                  stunning Red Rock Canyon, this 55+ community spans about 2,400 acres
                   and is home to 7,781 residences.
                 </p>
                 <p>
-                  The community features <strong>4 championship golf courses</strong> including 
+                  The community features <strong>multiple Golf Summerlin courses</strong> including
                   Highland Falls, Palm Valley, Eagle Crest, and Stonebridge. Residents enjoy 
                   <strong>3 world-class recreation centers</strong>—Mountain Shadows, Desert Vista, 
                   and Pinnacle—totaling over 125,000 square feet of amenities.

@@ -192,7 +192,7 @@ export default function FirstTimeBuyersPage() {
                     HOA Fees
                   </h3>
                   <p className="text-[#141210] leading-relaxed">
-                    Your monthly HOA fee (approximately $165) covers access to all amenities, maintenance of common areas, and guard-gated security. This is separate from your mortgage payment and is required for all homeowners.
+                    Your monthly HOA fee (commonly cited near $165—verify current dues) typically covers shared amenities and common-area upkeep. Confirm what entry procedures and visitor rules the association uses. HOA dues are separate from your mortgage.
                   </p>
                 </div>
                 <div>
