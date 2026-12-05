@@ -92,13 +92,16 @@ export default function CalendlyButton({
           <span>{text}</span>
         </button>
 
+        {/* Hit target sits above the pill so taps don't miss Schedule My Tour */}
         <button
           type="button"
           onClick={handleDismiss}
-          className="absolute -right-2 -top-2 flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-gray-800 text-white shadow-md transition-colors hover:bg-gray-900"
+          className="absolute bottom-full right-0 mb-1 flex min-h-[44px] min-w-[44px] items-center justify-center text-white"
           aria-label="Dismiss schedule button"
         >
-          <X className="h-4 w-4" aria-hidden />
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-800 shadow-md transition-colors hover:bg-gray-900">
+            <X className="h-3.5 w-3.5" aria-hidden />
+          </span>
         </button>
       </div>
     </div>
