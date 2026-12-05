@@ -7,7 +7,7 @@ import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/lib/site-config";
-import AgentMark from "@components/AgentMark";
+import GbpBrandLogo from "@components/GbpBrandLogo";
 
 // Main navigation links (6-8 links ideal for sitelinks)
 const mainNavLinks = [
@@ -107,15 +107,8 @@ export default function Navbar() {
     >
       <nav className="container mx-auto px-4">
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 sm:gap-3 min-h-[44px] text-lg sm:text-xl md:text-2xl font-bold text-[#1C1917] font-playfair"
-            aria-label="Sun City Summerlin Home"
-          >
-            <AgentMark size="nav" />
-            <span>Sun City Summerlin</span>
-          </Link>
+          {/* GBP-aligned brand mark */}
+          <GbpBrandLogo variant="nav" className="mr-2 max-w-[min(100%,16rem)] sm:max-w-none" />
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-4 xl:gap-6">

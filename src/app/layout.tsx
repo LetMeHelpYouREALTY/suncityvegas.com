@@ -137,7 +137,8 @@ export default function RootLayout({
     name: siteConfig.siteName,
     alternateName: ["Sun City Vegas Real Estate", "Homes by Dr. Jan Duffy"],
     description: siteConfig.siteDescription,
-    image: cfAbsoluteImage(siteConfig.agent.photo, baseUrl),
+    image: cfAbsoluteImage(siteConfig.google.logoPath, baseUrl),
+    logo: cfAbsoluteImage(siteConfig.google.logoPath, baseUrl),
     url: `${baseUrl}/`,
     telephone: siteConfig.phoneE164,
     email: siteConfig.agent.email,
@@ -208,6 +209,8 @@ export default function RootLayout({
     paymentAccepted: "Cash, Check, Credit Card, Financing",
     currenciesAccepted: "USD",
     sameAs: [
+      siteConfig.google.profileShareUrl,
+      siteConfig.google.mapsUrl,
       siteConfig.social.facebook,
       siteConfig.social.instagram,
       siteConfig.social.linkedin,

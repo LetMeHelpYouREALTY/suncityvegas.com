@@ -72,13 +72,20 @@ export const siteConfig = {
     communityId: "sun-city-summerlin"
   },
   
-  // Google Business Profile
+  // Google Business Profile — name/NAP must match listing exactly
+  // Share: https://share.google/4rJ2ZUQZBJ9KM45Mh
   google: {
+    profileShareUrl: "https://share.google/4rJ2ZUQZBJ9KM45Mh",
     reviewUrl: "https://g.page/r/CVIgC-30nTd3EAI/review",
     placeId: "ChIJg9rkzmSVyIARUiAL7fSdN3c",
+    kgmid: "/g/11krd1p4cz",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sun+City+Summerlin+55%2B+Real+Estate+%7C+Homes+by+Dr.+Jan+Duffy&query_place_id=ChIJg9rkzmSVyIARUiAL7fSdN3c",
     directionsUrl:
       "https://www.google.com/maps/dir/?api=1&destination=9406+Del+Webb+Boulevard%2C+Las+Vegas%2C+NV+89134",
+    /** Square mark used as LocalBusiness/Organization logo (GBP profile identity) */
+    logoPath: "/images/agent/dr-jan-duffy-mark.png",
+    /** Brokerage wordmark (parent org only — not the GBP business logo) */
+    brokerageLogoPath: "/images/logo/logo.jpg",
   },
 
   // Social Links (matching GBP)
