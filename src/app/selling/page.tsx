@@ -10,6 +10,7 @@ import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { pageHeroImages } from "@/lib/page-heroes";
 import { siteConfig } from "@/lib/site-config";
+import AeoLeadAnswer from "@components/AeoLeadAnswer";
 import { Phone, DollarSign, TrendingUp, Clock, Shield, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -137,6 +138,17 @@ export default function SellingPage() {
             </Link>
           </p>
         </PageHero>
+
+        <section className="py-10 bg-white">
+          <div className="container mx-auto px-4 max-w-3xl">
+            <AeoLeadAnswer
+              question="How do I sell a home in Sun City Summerlin ZIP 89134?"
+              answer={`${siteConfig.agent.name} prices against recent 55+ comps inside Sun City Summerlin, reviews HOA resale documents early, and markets to age-qualified buyers who already want Del Webb living—not a generic Las Vegas listing blast. Start with a free valuation, then confirm dues, assessments, and village rules before you list.`}
+              nextStepHref="/home-value"
+              nextStepLabel="Get a free Sun City Summerlin valuation"
+            />
+          </div>
+        </section>
 
         {/* Seller conversion strip — before inventory distraction */}
         <section className="border-b border-[#B8A078]/20 bg-[#F7F6F4] py-8">
