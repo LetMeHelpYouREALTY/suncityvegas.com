@@ -79,7 +79,7 @@ export default function MortgageCalculator() {
                 className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#1C1917]"
                 aria-label="Purchase price slider"
               />
-              <div className="flex justify-between text-xs text-gray-500 mt-1">
+              <div className="flex justify-between text-xs text-[#44403C] mt-1">
                 <span>$250K</span>
                 <span>$900K</span>
               </div>
@@ -184,7 +184,7 @@ export default function MortgageCalculator() {
                   className="w-full p-3 border-2 border-[#B8A078]/30 rounded-lg focus:border-[#1C1917] focus:outline-none transition-colors"
                   aria-label="Property tax rate percentage"
                 />
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-[#44403C] mt-1">
                   Nevada average: 0.75% (adjustable)
                 </p>
               </div>
@@ -229,7 +229,7 @@ export default function MortgageCalculator() {
               )}
             </div>
 
-            <p className="text-xs text-gray-500 mt-4 text-center">
+            <p className="text-xs text-[#44403C] mt-4 text-center">
               Estimates are for reference only and may vary. Tax and insurance
               calculations are approximate and can differ depending on location
               and other influencing factors.

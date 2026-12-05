@@ -29,7 +29,7 @@ export default function AgentMark({ size = "nav", className }: AgentMarkProps) {
       alt="Dr. Jan Duffy, Sun City Summerlin REALTOR in Las Vegas"
       width={px}
       height={px}
-      loading={size === "footer" ? "lazy" : "eager"}
+      loading={size === "nav" ? "eager" : "lazy"}
       className={cn(SIZE_CLASS[size], "shrink-0 object-contain", className)}
     />
   );

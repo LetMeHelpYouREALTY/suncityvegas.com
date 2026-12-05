@@ -3,6 +3,9 @@
 import { useEffect, useState } from 'react';
 import { Home, RefreshCw, ExternalLink } from 'lucide-react';
 
+const REALSCOUT_SCRIPT =
+  'https://em.realscout.com/widgets/realscout-web-components.umd.js';
+
 type RealScoutListingsProps = {
   h2Text?: string;
   className?: string;
@@ -17,18 +20,40 @@ export default function RealScoutListings({
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    // Check if RealScout widgets are available
     const checkLoaded = () => {
       if (typeof window !== 'undefined' && customElements.get('realscout-office-listings')) {
         setIsLoaded(true);
+        return true;
       }
+      return false;
     };
-    
-    // Check immediately and after a delay
-    checkLoaded();
+
+    if (checkLoaded()) return;
+
+    // Load widget script only when this section mounts (not site-wide in layout)
+    let script = document.querySelector(
+      `script[src="${REALSCOUT_SCRIPT}"]`
+    ) as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement('script');
+      script.src = REALSCOUT_SCRIPT;
+      script.type = 'module';
+      script.async = true;
+      document.body.appendChild(script);
+    }
+
+    const onLoad = () => {
+      checkLoaded();
+    };
+    script.addEventListener('load', onLoad);
     const timer = setTimeout(checkLoaded, 2000);
-    
-    return () => clearTimeout(timer);
+    const timer2 = setTimeout(checkLoaded, 5000);
+
+    return () => {
+      script?.removeEventListener('load', onLoad);
+      clearTimeout(timer);
+      clearTimeout(timer2);
+    };
   }, []);
 
   // RealScout widget HTML - Agent ID: QWdlbnQtMjI1MDUw (Dr. Jan Duffy)

@@ -11,7 +11,6 @@ import NearbyAmenitiesSection from "@components/sections/nearby-amenities-sectio
 import HomeCollectionsSection from "@components/sections/home-collections";
 import AboutAgentSection from "@components/sections/about-agent";
 import Footer from "@components/footer";
-import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import ExploreCommunitySection from "@components/sections/explore-community";
 import FeaturedListingSection from "@components/sections/featured-listing";
@@ -22,6 +21,19 @@ import FaqJsonLd from "@components/FaqJsonLd";
 import { homepageFaqs } from "@/lib/faqData";
 
 // Below-the-fold sections: lazy-load to improve LCP and reduce initial JS (PageSpeed / Core Web Vitals)
+const RealScoutListings = dynamic(() => import("@components/RealScoutListings"), {
+  ssr: true,
+  loading: () => (
+    <section id="listings" className="py-12 md:py-16 lg:py-20 bg-white" aria-busy="true">
+      <div className="container mx-auto px-4 text-center">
+        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#1C1917] mb-4 font-playfair">
+          Browse Homes for Sale in Sun City Summerlin | Las Vegas 55+ Community
+        </h2>
+        <p className="text-[#141210]">Loading current listings…</p>
+      </div>
+    </section>
+  ),
+});
 const MarketInsights = dynamic(() => import("@/components/MarketInsights"), { ssr: true });
 const VirtualTours = dynamic(() => import("@components/VirtualTours"), { ssr: true });
 const Testimonials = dynamic(() => import("@components/Testimonials"), { ssr: true });
