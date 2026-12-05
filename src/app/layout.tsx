@@ -277,8 +277,8 @@ export default function RootLayout({
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: "36.2108",
-      longitude: "-115.2950",
+      latitude: siteConfig.geo.latitude,
+      longitude: siteConfig.geo.longitude,
     },
     url: "https://www.suncityvegas.com/",
     image: cfAbsoluteImage("/images/hero/hero-bg.jpg"),
