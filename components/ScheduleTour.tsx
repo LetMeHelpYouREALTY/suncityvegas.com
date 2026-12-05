@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useCallback } from 'react';
 import { Calendar } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { calendlyUrlFor } from '@/lib/calendly';
@@ -13,6 +13,39 @@ type ScheduleTourProps = {
   className?: string;
 };
 
+const CALENDLY_SCRIPT = 'https://assets.calendly.com/assets/external/widget.js';
+
+type CalendlyWindow = Window & {
+  Calendly?: { initPopupWidget: (o: { url: string }) => void };
+};
+
+function loadCalendlyScript(): Promise<void> {
+  return new Promise((resolve) => {
+    if (typeof window === 'undefined') {
+      resolve();
+      return;
+    }
+    const win = window as CalendlyWindow;
+    if (win.Calendly) {
+      resolve();
+      return;
+    }
+    const existing = document.querySelector(
+      `script[src="${CALENDLY_SCRIPT}"]`
+    ) as HTMLScriptElement | null;
+    if (existing) {
+      if (win.Calendly) resolve();
+      else existing.addEventListener('load', () => resolve(), { once: true });
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = CALENDLY_SCRIPT;
+    script.async = true;
+    script.onload = () => resolve();
+    document.body.appendChild(script);
+  });
+}
+
 export default function ScheduleTour({
   inline = false,
   variant = 'accent',
@@ -22,33 +55,21 @@ export default function ScheduleTour({
   const pathname = usePathname() || '/';
   const calendlyUrl = calendlyUrlFor(pathname, inline ? 'inline' : 'button');
 
+  // Inline embed needs the script on mount; popup buttons load on click only (TBT).
   useEffect(() => {
-    // Load Calendly widget script
-    const script = document.createElement('script');
-    script.src = 'https://assets.calendly.com/assets/external/widget.js';
-    script.async = true;
-    script.type = 'text/javascript';
+    if (!inline) return;
+    void loadCalendlyScript();
+  }, [inline]);
 
-    // Check if script already exists
-    const existingScript = document.querySelector(
-      'script[src="https://assets.calendly.com/assets/external/widget.js"]'
-    );
-    if (existingScript) {
-      return; // Script already loaded
+  const handleScheduleClick = useCallback(async () => {
+    await loadCalendlyScript();
+    const win = window as CalendlyWindow;
+    if (win.Calendly) {
+      win.Calendly.initPopupWidget({ url: calendlyUrl });
+      return;
     }
-
-    document.body.appendChild(script);
-
-    return () => {
-      // Only remove if we added it
-      const scriptToRemove = document.querySelector(
-        'script[src="https://assets.calendly.com/assets/external/widget.js"]'
-      );
-      if (scriptToRemove && scriptToRemove === script) {
-        document.body.removeChild(scriptToRemove);
-      }
-    };
-  }, []);
+    window.open(calendlyUrl, '_blank', 'noopener,noreferrer');
+  }, [calendlyUrl]);
 
   if (inline) {
     return (
@@ -63,15 +84,6 @@ export default function ScheduleTour({
       </div>
     );
   }
-
-  const handleScheduleClick = () => {
-    if (window.Calendly) {
-      window.Calendly.initPopupWidget({ url: calendlyUrl });
-    } else {
-      // Fallback: open in new tab if Calendly script hasn't loaded yet
-      window.open(calendlyUrl, '_blank', 'noopener,noreferrer');
-    }
-  };
 
   return (
     <Button

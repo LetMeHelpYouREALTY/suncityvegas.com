@@ -366,6 +366,7 @@ export default function AmenityMap({
         ) : (
           <div
             ref={mapRef}
+            role="region"
             className="w-full h-full"
             aria-label={`Interactive map of ${activeCategory} near ${siteConfig.community}`}
           />

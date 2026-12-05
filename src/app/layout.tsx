@@ -17,10 +17,10 @@ const inter = Outfit({
   display: "swap",
 });
 
-/** Classic display serif for headlines */
+/** Classic display serif for headlines — fewer weights = less font bytes on mobile LCP */
 const playfair = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   variable: "--font-playfair",
   display: "swap",
 });
@@ -326,21 +326,15 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.className} antialiased`}>
-        {/* RealScout Web Components - lazyOnload to improve LCP/TBT (listings hydrate after first paint) */}
-        <Script
-          src="https://em.realscout.com/widgets/realscout-web-components.umd.js"
-          strategy="lazyOnload"
-          type="module"
-        />
-                {/* Google Tag */}
+        {/* Google Tag — lazyOnload so it does not compete with LCP/TBT */}
         {process.env.NEXT_PUBLIC_GOOGLE_TAG_ID && (
           <>
             <Script
               id="google-tag"
               src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_TAG_ID}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
-            <Script id="google-tag-config" strategy="afterInteractive">
+            <Script id="google-tag-config" strategy="lazyOnload">
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
@@ -350,9 +344,9 @@ export default function RootLayout({
             </Script>
           </>
         )}
-{/* Facebook Pixel */}
+        {/* Facebook Pixel — deferred until after load */}
         {process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID && (
-          <Script id="facebook-pixel" strategy="afterInteractive">
+          <Script id="facebook-pixel" strategy="lazyOnload">
             {`
               !function(f,b,e,v,n,t,s)
               {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -394,10 +388,9 @@ export default function RootLayout({
         {children}
         <Analytics />
         <SpeedInsights />
-        <Script src="/ads-conversions.js" strategy="afterInteractive" />
-      
-        {/* Follow Up Boss pixel (Widget Tracker) */}
-        <Script id="fub-widget-tracker" strategy="afterInteractive">{`
+        {/* Ads + FUB after window load to cut mobile TBT (PSI: ~340ms third-party block) */}
+        <Script src="/ads-conversions.js" strategy="lazyOnload" />
+        <Script id="fub-widget-tracker" strategy="lazyOnload">{`
 if(location.hostname.slice(-11)!==".vercel.app"&&location.hostname!=="localhost"){(function(w,i,d,g,e,t){w["WidgetTrackerObject"]=g;(w[g]=w[g]||function()
 {(w[g].q=w[g].q||[]).push(arguments);}),(w[g].ds=1*new Date());(e="script"),
 (t=d.createElement(e)),(e=d.getElementsByTagName(e)[0]);t.async=1;t.src=i;
