@@ -81,8 +81,8 @@ export default function ResourcesPage() {
       />
       <main className="pt-16 md:pt-20">
                 <PageHero
-          title="Sun City Summerlin Resources"
-          subtitle="Guides, market insights, and tips to help you buy, sell, or move to Sun City Summerlin."
+          title="Sun City Summerlin Buyer & Seller Resources"
+          subtitle="Market insights, moving checklists, and first-time 55+ buyer guidance for Las Vegas ZIP 89134—paired with specialized realtor services inside the gates."
           imageSrc={pageHeroImages["resources"].src}
           imageAlt={pageHeroImages["resources"].alt}
         />
@@ -90,14 +90,38 @@ export default function ResourcesPage() {
         <RealScoutListings h2Text="Homes for Sale in Sun City Summerlin | Resources" />
         <CalendlyAfterListings />
 
+        <section className="py-10 bg-white">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#1C1917] mb-4 font-playfair">
+              Why These Guides Matter for 55+ Moves
+            </h2>
+            <p className="text-[#141210] text-lg leading-relaxed mb-4">
+              Buying or selling in Sun City Summerlin is not a generic Las Vegas transaction.
+              Age qualification, HOA resale packets, golf-course lot premiums, and recreation-center
+              access all change pricing and timelines. Use these resources before you write an offer
+              or list—then work with Dr. Jan Duffy for village-by-village comps and document review.
+            </p>
+            <p className="text-[#141210] leading-relaxed">
+              Start with market context, then map your move logistics, then walk the first-time buyer
+              path if you have not purchased in a decade. Pair any guide with{" "}
+              <Link href="/services/buying-agent-services" className="text-[#1C1917] font-semibold underline">
+                buyer representation
+              </Link>{" "}
+              or{" "}
+              <Link href="/services/sellers-agent-services" className="text-[#1C1917] font-semibold underline">
+                seller representation
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
 
-        {/* Resource cards */}
         <section className="py-12 md:py-16 bg-[#F7F6F4]">
           <div className="container mx-auto px-4">
             <div className="max-w-5xl mx-auto">
               <ScrollAnimation>
                 <h2 className="text-2xl md:text-3xl font-bold text-[#1C1917] mb-8 text-center font-playfair">
-                  Browse by Topic
+                  Browse Sun City Summerlin Guides by Topic
                 </h2>
               </ScrollAnimation>
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -126,23 +150,41 @@ export default function ResourcesPage() {
           </div>
         </section>
 
-        {/* Cross-links */}
         <section className="py-12 md:py-16 bg-white">
           <div className="container mx-auto px-4">
-            <div className="max-w-3xl mx-auto text-center">
+            <div className="max-w-3xl mx-auto">
               <ScrollAnimation>
-                <p className="text-lg text-[#141210] mb-6">
-                  Explore <Link href="/amenities" className="text-[#1C1917] font-semibold hover:underline">amenities</Link>,{" "}
-                  <Link href="/lifestyle" className="text-[#1C1917] font-semibold hover:underline">lifestyle</Link>, and{" "}
-                  <Link href="/blog" className="text-[#1C1917] font-semibold hover:underline">blog</Link> for more on Sun City Summerlin.
+                <h2 className="text-2xl md:text-3xl font-bold text-[#1C1917] mb-4 font-playfair text-center">
+                  Related Sun City Summerlin Research
+                </h2>
+                <p className="text-lg text-[#141210] mb-6 text-center">
+                  Continue with{" "}
+                  <Link href="/amenities" className="text-[#1C1917] font-semibold hover:underline">
+                    amenities
+                  </Link>
+                  ,{" "}
+                  <Link href="/lifestyle" className="text-[#1C1917] font-semibold hover:underline">
+                    lifestyle
+                  </Link>
+                  ,{" "}
+                  <Link href="/blog/sun-city-summerlin-hoa-fees" className="text-[#1C1917] font-semibold hover:underline">
+                    HOA fees
+                  </Link>
+                  , and the{" "}
+                  <Link href="/blog" className="text-[#1C1917] font-semibold hover:underline">
+                    full blog library
+                  </Link>
+                  .
                 </p>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#1C1917] text-white rounded-md font-semibold hover:bg-[#1C1917]/90 transition-colors"
-                >
-                  Contact Dr. Jan Duffy
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                <div className="text-center">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#1C1917] text-white rounded-md font-semibold hover:bg-[#1C1917]/90 transition-colors min-h-[44px]"
+                  >
+                    Contact Dr. Jan Duffy
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </ScrollAnimation>
             </div>
           </div>

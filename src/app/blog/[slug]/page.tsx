@@ -6,169 +6,21 @@ import Footer from "@components/footer";
 import LocalVisitSection from "@components/LocalVisitSection";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
+import FaqJsonLd from "@components/FaqJsonLd";
 import { Button } from "@components/ui/button";
 import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { Calendar, ArrowLeft, ArrowRight } from "lucide-react";
 import { DEFAULT_PAGE_HERO } from "@/lib/page-heroes";
-
-const blogPosts: Record<
-  string,
-  {
-    title: string;
-    excerpt: string;
-    date: string;
-    image: string;
-    category: string;
-    content: string;
-  }
-> = {
-  "welcome-to-sun-city-summerlin": {
-    title: "Welcome to Sun City Summerlin",
-    excerpt:
-      "Discover what makes Sun City Summerlin Las Vegas' premier 55+ community.",
-    date: "2024-01-15",
-    image: "/images/blog/welcome.jpg",
-    category: "Community",
-    content: `
-      <p>Sun City Summerlin represents the gold standard in active adult living. Located in the Summerlin area of Las Vegas with stunning Red Rock Canyon views, this gated 55+ community offers everything you've been looking for in your retirement years.</p>
-      
-      <h2>What Makes It Special</h2>
-      <p>With 7,781 single-family residences, 4 championship golf courses, and 3 recreation centers totaling over 125,000 square feet, Sun City Summerlin is designed specifically for active adults. Every detail, from the homes to the amenities, is crafted with your lifestyle in mind.</p>
-      
-      <p>The 1989–2002 Del Webb build-out now has mature landscaping and all amenities operational. The pools are open year-round. The fitness centers are ready. The golf courses await your next round.</p>
-      
-      <h2>A Community That Gets It</h2>
-      <p>What sets Sun City Summerlin apart isn't just the homes or amenities—it's the people. Everyone here chose this life on purpose. They're active, social, and ready to make the most of their retirement years.</p>
-      
-      <p>Whether you're joining a morning golf game, attending one of 80+ club meetings, or simply chatting with neighbors on a walk, you'll find that making connections comes naturally here.</p>
-    `,
-  },
-  "golf-courses-at-sun-city-summerlin": {
-    title: "4 Championship Golf Courses at Sun City Summerlin",
-    excerpt:
-      "Explore the four championship golf courses at Sun City Summerlin.",
-    date: "2024-01-10",
-    image: "/images/blog/golf-courses-hero.jpg",
-    category: "Golf",
-    content: `
-      <p>Sun City Summerlin is a golfer's paradise with four championship courses right in the community.</p>
-      
-      <h2>Highland Falls Golf Course</h2>
-      <p>An 18-hole championship course designed by Billy Casper & Greg Nash. Known for its challenging layout and beautiful mountain views.</p>
-      
-      <h2>Palm Valley Golf Course</h2>
-      <p>Another 18-hole championship course with stunning views of the Las Vegas valley and Red Rock Canyon. A favorite among residents.</p>
-      
-      <h2>Eagle Crest Golf Course</h2>
-      <p>An 18-hole executive course perfect for a quick round. Great for improving your short game or enjoying a relaxed afternoon.</p>
-      
-      <h2>Stonebridge Golf Course</h2>
-      <p>A 27-hole championship course that offers variety and challenge for golfers of all skill levels.</p>
-      
-      <p>With four courses at your doorstep, you'll never run out of options for your next round. Golf memberships are separate from HOA fees.</p>
-    `,
-  },
-  "nevada-tax-benefits-for-retirees": {
-    title: "Nevada Tax Benefits for Retirees",
-    excerpt:
-      "Nevada's lack of state income tax is a major draw for retirees.",
-    date: "2024-01-05",
-    image: "/images/blog/taxes.jpg",
-    category: "Lifestyle",
-    content: `
-      <p>One of the biggest advantages of moving to Nevada? No state income tax. For retirees, this can mean significant savings.</p>
-      
-      <h2>The Financial Impact</h2>
-      <p>If you're coming from a state like California, which has one of the highest state income tax rates in the country, moving to Nevada can put thousands of dollars back in your pocket each year.</p>
-      
-      <p>That's money you can use for travel, hobbies, or simply enjoying your retirement more. It's not just about the savings—it's about having more freedom to do what you want.</p>
-      
-      <h2>Other Tax Benefits</h2>
-      <p>Nevada also has relatively low property taxes, and there's no inheritance tax or estate tax. For retirees planning to pass wealth to their heirs, this is another significant advantage.</p>
-      
-      <h2>More of Your Money Stays Yours</h2>
-      <p>At Sun City Summerlin, with HOA fees of approximately $165 per month and access to world-class amenities, your housing costs are predictable and reasonable. Combined with Nevada's tax benefits, your retirement dollars go further here.</p>
-    `,
-  },
-  "80-clubs-and-activities": {
-    title: "80+ Clubs and Activities at Sun City Summerlin",
-    excerpt:
-      "Discover the wide variety of clubs and activities available at Sun City Summerlin.",
-    date: "2023-12-20",
-    image: "/images/blog/clubs-activities-hero.jpg",
-    category: "Lifestyle",
-    content: `
-      <p>One of the best parts of living in a 55+ community is the built-in social network. At Sun City Summerlin, there are over 80 clubs and activities to choose from.</p>
-      
-      <h2>Something for Everyone</h2>
-      <p>Whether you're interested in golf, fitness, arts, games, or learning, there's likely a club for you. Popular options include golf leagues, tennis clubs, book clubs, photography groups, dance classes, cooking classes, and much more.</p>
-      
-      <h2>Starting Your Own</h2>
-      <p>Don't see what you're looking for? Many residents start their own clubs. The community is supportive of new groups and activities, making it easy to find others who share your interests.</p>
-      
-      <h2>Regular Events</h2>
-      <p>Beyond clubs, the community hosts regular events like socials, holiday celebrations, golf tournaments, and educational seminars. These events are great opportunities to meet neighbors and get involved.</p>
-      
-      <p>The key is that you're never forced to participate—but the opportunities are always there when you want them.</p>
-    `,
-  },
-  "recreation-centers-guide": {
-    title: "Guide to Sun City Summerlin Recreation Centers",
-    excerpt:
-      "Explore the three world-class recreation centers at Sun City Summerlin.",
-    date: "2023-12-15",
-    image: "/images/blog/recreation-centers-hero.jpg",
-    category: "Amenities",
-    content: `
-      <p>Sun City Summerlin offers three recreation centers totaling over 125,000 square feet of amenities. Here's what each one offers.</p>
-      
-      <h2>Mountain Shadows (45,000 sq ft)</h2>
-      <p>Features a fitness center, indoor pool, racquetball courts, and arts & crafts rooms. A great all-around facility for fitness and creative pursuits.</p>
-      
-      <h2>Desert Vista (48,000 sq ft)</h2>
-      <p>The largest recreation center with a fitness center, pool & spa, tennis courts, pickleball courts, and a beautiful ballroom for community events.</p>
-      
-      <h2>Pinnacle (34,000 sq ft)</h2>
-      <p>Offers a fitness center, pool, tennis courts, bocce ball courts, and card rooms. Perfect for active recreation and social gatherings.</p>
-      
-      <h2>Access to All</h2>
-      <p>Your HOA fees give you access to all three recreation centers and their amenities. No additional memberships required for pools, fitness centers, or courts.</p>
-      
-      <p>Dr. Jan Duffy can give you a tour of all three facilities to help you understand everything Sun City Summerlin has to offer.</p>
-    `,
-  },
-  "why-sun-city-summerlin": {
-    title: "Why Choose Sun City Summerlin?",
-    excerpt:
-      "Hear from residents about why they chose Sun City Summerlin.",
-    date: "2023-12-10",
-    image: "/images/blog/why-choose-hero.jpg",
-    category: "Community",
-    content: `
-      <p>We spoke with several residents about why they chose Sun City Summerlin. Here's what they had to say.</p>
-      
-      <h2>The Location</h2>
-      <p>"The location is perfect," one resident shared. "We have Red Rock Canyon views from our backyard, but we're still close to everything Vegas has to offer."</p>
-      
-      <h2>The Amenities</h2>
-      <p>"Four golf courses and three rec centers? It's like living at a resort," another resident noted. "And the pools are heated year-round."</p>
-      
-      <h2>The Community</h2>
-      <p>"I made more friends in my first month here than I did in years at my old neighborhood," said a third resident. "Everyone is so welcoming and active."</p>
-      
-      <h2>The Value</h2>
-      <p>"For everything you get—the amenities, the location, the lifestyle—the HOA fees are incredibly reasonable. It's the best value in Las Vegas for 55+ living."</p>
-      
-      <p>When asked if they'd make the same choice again, every resident we spoke with said yes—and many wished they'd made the move sooner.</p>
-    `,
-  },
-};
+import {
+  blogPosts,
+  getAllBlogSlugs,
+  getBlogPost,
+} from "@/lib/blog-posts";
+import { siteConfig } from "@/lib/site-config";
 
 export async function generateStaticParams() {
-  return Object.keys(blogPosts).map((slug) => ({
-    slug,
-  }));
+  return getAllBlogSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -177,7 +29,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = blogPosts[slug];
+  const post = getBlogPost(slug);
 
   if (!post) {
     return {
@@ -190,18 +42,19 @@ export async function generateMetadata({
 
   return {
     title: `${post.title} | Sun City Summerlin | Dr. Jan Duffy`,
-    description: `${post.excerpt} Read more about Sun City Summerlin, Las Vegas' premier 55+ community.`,
+    description: `${post.excerpt} Sun City Summerlin 55+ community guidance from Dr. Jan Duffy in Las Vegas.`,
     alternates: {
       canonical: url,
     },
     openGraph: {
       title: `${post.title} | Sun City Summerlin | Dr. Jan Duffy`,
       description: post.excerpt,
-      url: url,
-      siteName: "Sun City Summerlin Homes for Sale | Dr. Jan Duffy",
+      url,
+      siteName: siteConfig.siteName,
       locale: "en_US",
       type: "article",
-      publishedTime: post.date,
+      publishedTime: `${post.date}T00:00:00Z`,
+      modifiedTime: `${post.dateModified}T00:00:00Z`,
       authors: ["Dr. Jan Duffy"],
       images: [
         {
@@ -227,7 +80,7 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = blogPosts[slug];
+  const post = getBlogPost(slug);
 
   if (!post) {
     notFound();
@@ -235,14 +88,95 @@ export default async function BlogPostPage({
 
   const postKeys = Object.keys(blogPosts);
   const currentIndex = postKeys.indexOf(slug);
-  const prevPost = currentIndex > 0 ? blogPosts[postKeys[currentIndex - 1]] : null;
-  const nextPost =
-    currentIndex < postKeys.length - 1
-      ? blogPosts[postKeys[currentIndex + 1]]
-      : null;
+  const prevSlug = currentIndex > 0 ? postKeys[currentIndex - 1] : null;
+  const nextSlug =
+    currentIndex < postKeys.length - 1 ? postKeys[currentIndex + 1] : null;
+  const prevPost = prevSlug ? blogPosts[prevSlug] : null;
+  const nextPost = nextSlug ? blogPosts[nextSlug] : null;
+
+  const baseUrl = "https://www.suncityvegas.com";
+  const url = `${baseUrl}/blog/${slug}`;
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    image: `${baseUrl}${post.image}`,
+    datePublished: `${post.date}T00:00:00Z`,
+    dateModified: `${post.dateModified}T00:00:00Z`,
+    author: {
+      "@type": "Person",
+      name: "Dr. Jan Duffy",
+      url: `${baseUrl}/about`,
+      jobTitle: "REALTOR®",
+      telephone: siteConfig.phoneDisplay,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.siteName,
+      logo: {
+        "@type": "ImageObject",
+        url: `${baseUrl}/images/logo/logo.jpg`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    about: {
+      "@type": "Place",
+      name: "Sun City Summerlin",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Las Vegas",
+        addressRegion: "NV",
+        postalCode: "89134",
+        addressCountry: "US",
+      },
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Sun City Summerlin",
+        item: `${baseUrl}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: `${baseUrl}/blog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: url,
+      },
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <FaqJsonLd faqs={post.faqs} />
       <Navbar />
       <Breadcrumbs
         items={[
@@ -271,12 +205,20 @@ export default async function BlogPostPage({
           <div className="flex items-center gap-4 text-gray-100 mt-4">
             <Calendar className="w-5 h-5" />
             <time dateTime={post.date}>
-              {new Date(post.date).toLocaleDateString("en-US", {
+              {new Date(`${post.date}T12:00:00`).toLocaleDateString("en-US", {
                 year: "numeric",
                 month: "long",
                 day: "numeric",
               })}
             </time>
+            <span aria-hidden>·</span>
+            <span>
+              Updated{" "}
+              {new Date(`${post.dateModified}T12:00:00`).toLocaleDateString(
+                "en-US",
+                { year: "numeric", month: "long", day: "numeric" }
+              )}
+            </span>
           </div>
         </PageHero>
 
@@ -285,27 +227,74 @@ export default async function BlogPostPage({
         />
         <CalendlyAfterListings />
 
-        {/* Article Content */}
         <article className="py-12 md:py-16 bg-white">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               <div
-                className="prose prose-lg max-w-none text-[#141210]"
+                className="prose prose-lg max-w-none text-[#141210] prose-headings:text-[#1C1917] prose-headings:font-playfair prose-a:text-[#1C1917] prose-a:font-semibold"
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
+
+              {post.faqs.length > 0 ? (
+                <section className="mt-14 border-t border-[#B8A078]/30 pt-10">
+                  <h2 className="text-2xl md:text-3xl font-bold text-[#1C1917] mb-6 font-playfair">
+                    Frequently Asked Questions
+                  </h2>
+                  <div className="space-y-6">
+                    {post.faqs.map((faq) => (
+                      <div key={faq.question}>
+                        <h3 className="text-lg md:text-xl font-bold text-[#1C1917] mb-2 font-playfair">
+                          {faq.question}
+                        </h3>
+                        <p className="text-[#141210] leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+
+              <aside className="mt-12 rounded-lg bg-[#F7F6F4] border border-[#B8A078]/30 p-6 md:p-8">
+                <h2 className="text-xl md:text-2xl font-bold text-[#1C1917] mb-3 font-playfair">
+                  Specialized Sun City Summerlin Real Estate Help
+                </h2>
+                <p className="text-[#141210] leading-relaxed mb-4">
+                  Dr. Jan Duffy focuses on 55+ buyer representation, seller pricing,
+                  HOA document review, and relocation planning inside Sun City
+                  Summerlin (ZIP 89134). Call {siteConfig.phoneDisplay} or visit{" "}
+                  {siteConfig.address}.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/services/buying-agent-services"
+                    className="inline-flex min-h-[44px] items-center rounded-md bg-[#1C1917] px-4 py-2 font-semibold text-white hover:bg-[#1C1917]/90"
+                  >
+                    Buyer services
+                  </Link>
+                  <Link
+                    href="/services/sellers-agent-services"
+                    className="inline-flex min-h-[44px] items-center rounded-md border-2 border-[#1C1917] px-4 py-2 font-semibold text-[#1C1917] hover:bg-[#1C1917]/5"
+                  >
+                    Seller services
+                  </Link>
+                </div>
+              </aside>
             </div>
           </div>
         </article>
 
-        {/* Navigation */}
         {(prevPost || nextPost) && (
           <section className="py-12 bg-[#F7F6F4]">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
+                <h2 className="text-xl font-bold text-[#1C1917] mb-6 font-playfair">
+                  Keep Reading
+                </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {prevPost && (
+                  {prevPost && prevSlug ? (
                     <Link
-                      href={`/blog/${postKeys[currentIndex - 1]}`}
+                      href={`/blog/${prevSlug}`}
                       className="bg-white p-6 rounded-lg shadow-two hover:shadow-three transition-shadow"
                     >
                       <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
@@ -316,10 +305,10 @@ export default async function BlogPostPage({
                         {prevPost.title}
                       </h3>
                     </Link>
-                  )}
-                  {nextPost && (
+                  ) : null}
+                  {nextPost && nextSlug ? (
                     <Link
-                      href={`/blog/${postKeys[currentIndex + 1]}`}
+                      href={`/blog/${nextSlug}`}
                       className="bg-white p-6 rounded-lg shadow-two hover:shadow-three transition-shadow md:text-right"
                     >
                       <div className="flex items-center gap-2 text-sm text-gray-500 mb-2 md:justify-end">
@@ -330,14 +319,13 @@ export default async function BlogPostPage({
                         {nextPost.title}
                       </h3>
                     </Link>
-                  )}
+                  ) : null}
                 </div>
               </div>
             </div>
           </section>
         )}
 
-        {/* CTA Section */}
         <section className="py-12 md:py-16 bg-[#1C1917] text-white">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
@@ -345,8 +333,8 @@ export default async function BlogPostPage({
                 Ready to Experience Sun City Summerlin?
               </h2>
               <p className="text-lg text-gray-100 mb-6">
-                Schedule a tour with Dr. Jan Duffy to see the community for
-                yourself.
+                Schedule a tour with Dr. Jan Duffy to see homes, recreation centers,
+                and golf-course villages in person.
               </p>
               <Button
                 asChild

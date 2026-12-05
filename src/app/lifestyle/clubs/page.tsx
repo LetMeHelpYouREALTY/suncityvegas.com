@@ -39,6 +39,27 @@ export const metadata: Metadata = {
 };
 
 
+const clubsPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.suncityvegas.com/lifestyle/clubs",
+  name: "Sun City Summerlin Clubs & Organizations | 80+ Active Groups",
+  description:
+    "Join 80+ clubs at Sun City Summerlin in Las Vegas. Arts, sports, hobbies, and social groups in this 55+ active adult community.",
+  url: "https://www.suncityvegas.com/lifestyle/clubs",
+  about: {
+    "@type": "Place",
+    name: "Sun City Summerlin",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Las Vegas",
+      addressRegion: "NV",
+      postalCode: "89134",
+      addressCountry: "US",
+    },
+  },
+};
+
 export default function ClubsPage() {
   const clubCategories = [
     {
@@ -117,6 +138,12 @@ export default function ClubsPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(clubsPageSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
       <Breadcrumbs
         items={[

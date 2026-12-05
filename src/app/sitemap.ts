@@ -1,11 +1,12 @@
 import { MetadataRoute } from "next";
 import { getAllServiceSlugs } from "@/lib/services";
+import { BLOG_POST_SLUGS } from "@/lib/blog-posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.suncityvegas.com";
   // No lastmod: a build-time date would tell Google every URL changed on each deploy.
 
-  // Blog post slugs - keep in sync with blog routes
+  // Dedicated blog routes + dynamic posts from src/lib/blog-posts.ts
   const blogPosts = [
     "pros-and-cons-sun-city-summerlin",
     "best-sun-city-summerlin-neighborhoods",
@@ -17,13 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "sun-city-summerlin-vs-other-55-communities",
     "what-55-buyers-spend-sun-city-summerlin",
     "selling-home-sun-city-summerlin",
-    // Posts served by src/app/blog/[slug]/page.tsx
-    "welcome-to-sun-city-summerlin",
-    "golf-courses-at-sun-city-summerlin",
-    "nevada-tax-benefits-for-retirees",
-    "80-clubs-and-activities",
-    "recreation-centers-guide",
-    "why-sun-city-summerlin",
+    ...BLOG_POST_SLUGS,
   ];
 
   const amenitySlugs = ["mountain-shadows", "sun-shadows", "desert-vista", "pinnacle", "golf"];

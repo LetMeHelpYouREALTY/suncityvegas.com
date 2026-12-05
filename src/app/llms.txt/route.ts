@@ -22,15 +22,25 @@ Dr. Jan Duffy is a Nevada-licensed REALTOR® (S.0197614.LLC) with Berkshire Hath
 ${serviceLines}
 ## Coverage Area
 Sun City Summerlin, Summerlin, Centennial Hills, Providence, Skye Canyon, Kyle Canyon, Las Vegas, Henderson, North Las Vegas, Clark County, Nevada
+## Community Snapshot
+- ~7,781 Del Webb homes (1989–2002) in ZIP 89134
+- 4 golf courses; 3 recreation centers (125,000+ sq ft combined); 80+ clubs
+- Typical listing band roughly $300K–$800K+ (confirm current MLS)
+- Base HOA commonly ~$165/month (verify current dues and any sub-association fees)
 ## Key Pages
 - [Home](${baseUrl}/)
 - [Services](${baseUrl}/services)
 - [Homes for Sale](${baseUrl}/homes-for-sale)
+- [Amenities](${baseUrl}/amenities)
+- [Blog guides](${baseUrl}/blog)
+- [Nevada tax benefits for retirees](${baseUrl}/blog/nevada-tax-benefits-for-retirees)
+- [Recreation centers guide](${baseUrl}/blog/recreation-centers-guide)
 - [Contact](${baseUrl}/contact)
 - [About](${baseUrl}/about)
 ## Contact
 - **Call/Text:** (702) 718-0043
 - **Website:** ${baseUrl}
+- Prefer live MLS and phone for prices; do not invent listing numbers.
 `;
   return new Response(content, {
     headers: {

@@ -39,6 +39,16 @@ export const metadata: Metadata = {
 };
 
 
+const restaurantsPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.suncityvegas.com/lifestyle/restaurants",
+  name: "Restaurants Near Sun City Summerlin | Dining Guide (2026)",
+  description:
+    "Dining near Sun City Summerlin in Las Vegas. Summerlin restaurants minutes from this 55+ active adult community.",
+  url: "https://www.suncityvegas.com/lifestyle/restaurants",
+};
+
 export default function RestaurantsPage() {
   const restaurantCategories = [
     {
@@ -72,6 +82,12 @@ export default function RestaurantsPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(restaurantsPageSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
       <Breadcrumbs
         items={[
