@@ -10,13 +10,12 @@ export async function GET() {
   const content = `# Sun City Summerlin 55+ Real Estate | Homes by Dr. Jan Duffy
 > 55+ active adult real estate in Sun City Summerlin, Las Vegas, NV 89134
 ## About
-Dr. Jan Duffy is a Nevada-licensed REALTOR® (S.0197614.LLC) with Berkshire Hathaway HomeServices Nevada Properties. Primary Google Business category: Real estate agent. Additional categories: Real estate agency, Retirement community, Real estate consultant.
+Dr. Jan Duffy is a Nevada-licensed REALTOR® specializing in Sun City Summerlin. Primary Google Business category: Real estate agent. Additional categories: Real estate agency, Retirement community, Real estate consultant. Brokerage name, license number, and street address are disclosed in the site footer only.
 - **Business:** Sun City Summerlin 55+ Real Estate | Homes by Dr. Jan Duffy
-- **License:** Nevada S.0197614.LLC
 - **Phone:** (702) 718-0043
 - **SMS:** sms:+17027180043
-- **Address:** 9406 Del Webb Blvd, Las Vegas, NV 89134
 - **Hours:** Daily 8:00 AM–8:00 PM
+- **Google Business Profile:** https://share.google/4rJ2ZUQZBJ9KM45Mh
 - **Website:** ${baseUrl}
 ## Services
 ${serviceLines}

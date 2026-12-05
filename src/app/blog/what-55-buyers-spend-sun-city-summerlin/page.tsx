@@ -12,6 +12,7 @@ import ScrollAnimation from "@components/scroll-animation";
 import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import Script from "next/script";
+import { siteConfig } from "@/lib/site-config";
 
 /** Replace with your YouTube video ID (from youtube.com/watch?v=VIDEO_ID) */
 const YOUTUBE_VIDEO_ID = "";
@@ -206,7 +207,7 @@ export default function What55BuyersSpendPage() {
                     The mortgage payment is only part of the story. Sun City Summerlin buyers—many on fixed retirement income—need a clear picture of HOA dues, desert utilities, insurance, and the upkeep that 1989–2002 homes sometimes need.
                   </p>
                   <p className="text-lg leading-relaxed">
-                    Figures below are planning estimates, not quotes. Your totals depend on square footage, pool/spa, golf membership, and how you cool the house in July. Meet me at 9406 Del Webb Blvd or call (702) 718-0043 to model your numbers on a specific listing.
+                    Figures below are planning estimates, not quotes. Your totals depend on square footage, pool/spa, golf membership, and how you cool the house in July. Meet me at Sun City Summerlinor call (702) 718-0043 to model your numbers on a specific listing.
                   </p>
                 </div>
               </ScrollAnimation>
@@ -437,7 +438,7 @@ export default function What55BuyersSpendPage() {
                     <Link href="/schedule" className="text-[#1C1917] font-semibold underline hover:text-[#57534E]">
                       /schedule
                     </Link>
-                    . Dr. Jan Duffy: (702) 718-0043 · 9406 Del Webb Blvd, Las Vegas, NV 89134.
+                    . Dr. Jan Duffy: (702) 718-0043 · Sun City Summerlin.
                   </p>
                 </section>
               </ScrollAnimation>
@@ -478,7 +479,7 @@ export default function What55BuyersSpendPage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                   <a
-                    href="tel:7027180043"
+                    href={siteConfig.phoneHref}
                     className="flex items-center justify-center gap-2 px-8 py-4 bg-[#C9A962] text-[#141210] rounded-md font-semibold hover:bg-[#C9A962]/90 transition-colors min-h-[48px] touch-manipulation"
                   >
                     <Phone className="w-5 h-5" />

@@ -26,6 +26,7 @@ import {
 import { Button } from "@components/ui/button";
 import { getAllFlyers, getFlyerBySlug } from "@/lib/flyers";
 import CalendlyInline from "@components/CalendlyInline";
+import { siteConfig } from "@/lib/site-config";
 
 import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
@@ -397,7 +398,7 @@ export default async function FlyerPage({
               Download Free Guide
             </a>
             <a
-              href="tel:7027180043"
+              href={siteConfig.phoneHref}
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/20 text-white font-semibold rounded-lg hover:bg-white/30 transition-colors min-h-[44px]"
             >
               <Phone className="w-5 h-5" />
@@ -494,7 +495,7 @@ export default async function FlyerPage({
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Map Embed */}
                 <GoogleMapEmbed
-                  title="Google Map of Sun City Summerlin at 9406 Del Webb Blvd, Las Vegas, NV 89134"
+                  title="Google Map of Sun City Summerlin at Sun City Summerlin"
                   heightClassName="h-[400px]"
                 />
 
@@ -520,7 +521,7 @@ export default async function FlyerPage({
                     <p className="text-sm text-[#141210] flex items-start gap-2">
                       <MapPin className="w-4 h-4 mt-0.5 text-[#1C1917] flex-shrink-0" />
                       <span>
-                        <strong>Address:</strong> 9406 Del Webb Blvd, Las Vegas, NV 89134
+                        <strong>Community:</strong> Sun City Summerlin, Las Vegas, NV 89134
                       </span>
                     </p>
                   </div>
@@ -604,7 +605,7 @@ export default async function FlyerPage({
                       </div>
                       <div>
                         <p className="text-sm text-[#141210]/70">Call or Text</p>
-                        <a href="tel:7027180043" className="font-semibold text-[#1C1917] hover:underline">
+                        <a href={siteConfig.phoneHref} className="font-semibold text-[#1C1917] hover:underline">
                           (702) 718-0043
                         </a>
                       </div>
@@ -615,7 +616,17 @@ export default async function FlyerPage({
                       </div>
                       <div>
                         <p className="text-sm text-[#141210]/70">Meeting Location</p>
-                        <p className="font-semibold text-[#1C1917]">9406 Del Webb Blvd, Las Vegas, NV 89134</p>
+                        <p className="font-semibold text-[#1C1917]">
+                          Sun City Summerlin, Las Vegas, NV 89134
+                        </p>
+                        <a
+                          href={siteConfig.google.profileShareUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm font-semibold text-[#1C1917] underline underline-offset-2"
+                        >
+                          Google Business Profile
+                        </a>
                       </div>
                     </div>
                   </div>

@@ -98,9 +98,9 @@ export default function ServicesIndexPage() {
           imageAlt={pageHeroImages.services.alt}
         >
           <p className="text-base text-gray-100">
-            {siteConfig.address} · Daily 8:00 AM–8:00 PM ·{" "}
-            <a href="tel:+17027180043" className="underline hover:text-[#C9A962]">
-              (702) 718-0043
+            Daily 8:00 AM–8:00 PM ·{" "}
+            <a href={siteConfig.phoneHref} className="underline hover:text-[#C9A962]">
+              {siteConfig.phoneDisplay}
             </a>
           </p>
         </PageHero>
@@ -174,16 +174,16 @@ export default function ServicesIndexPage() {
               during posted hours.
             </p>
             <a
-              href="tel:+17027180043"
+              href={siteConfig.phoneHref}
               className="inline-flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] px-6 py-3 bg-white text-[#1C1917] font-semibold rounded-lg hover:bg-[#F7F6F4]"
             >
               <Phone className="w-5 h-5" aria-hidden />
-              (702) 718-0043
+              {siteConfig.phoneDisplay}
             </a>
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Real estate services at 9406 Del Webb Blvd" />
+      <LocalVisitSection heading="Real estate services in Sun City Summerlin" />
       <Footer />
     </>
   );

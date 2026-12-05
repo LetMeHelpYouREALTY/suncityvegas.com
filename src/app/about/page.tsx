@@ -14,6 +14,7 @@ import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { pageHeroImages } from "@/lib/page-heroes";
 import LocalVisitSection from "@components/LocalVisitSection";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "About Dr. Jan Duffy REALTOR® | Sun City Summerlin Specialist",
@@ -235,7 +236,7 @@ export default function AboutPage() {
                   <Phone className="w-8 h-8 text-[#1C1917] mx-auto mb-4" />
                   <h3 className="font-semibold text-[#1C1917] mb-2">Phone</h3>
                   <a
-                    href="tel:7027180043"
+                    href={siteConfig.phoneHref}
                     className="text-[#141210] hover:text-[#1C1917] transition-colors"
                   >
                     (702) 718-0043
@@ -255,7 +256,7 @@ export default function AboutPage() {
                   <MapPin className="w-8 h-8 text-[#1C1917] mx-auto mb-4" />
                   <h3 className="font-semibold text-[#1C1917] mb-2">Location</h3>
                   <p className="text-[#141210] text-sm">
-                    9406 Del Webb Blvd
+                    Sun City Summerlin
                     <br />
                     Las Vegas, NV 89134
                   </p>

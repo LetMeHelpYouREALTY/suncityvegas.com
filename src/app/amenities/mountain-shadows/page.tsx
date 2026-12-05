@@ -10,6 +10,7 @@ import PageHero from "@components/PageHero";
 import { Button } from "@components/ui/button";
 import { Phone, MapPin, Clock, Users, ArrowRight } from "lucide-react";
 import ScrollAnimation from "@components/scroll-animation";
+import { siteConfig } from "@/lib/site-config";
 
 import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
@@ -567,7 +568,7 @@ export default function MountainShadowsPage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                   <a
-                    href="tel:7027180043"
+                    href={siteConfig.phoneHref}
                     className="flex items-center justify-center gap-2 px-8 py-4 bg-[#C9A962] text-[#141210] rounded-md font-semibold hover:bg-[#C9A962]/90 transition-colors min-h-[48px] touch-manipulation"
                   >
                     <Phone className="w-5 h-5" />
@@ -587,7 +588,7 @@ export default function MountainShadowsPage() {
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Tour Mountain Shadows from 9406 Del Webb Blvd" />
+      <LocalVisitSection heading="Tour Mountain Shadows with Dr. Jan Duffy" />
       <Footer />
     </>
   );

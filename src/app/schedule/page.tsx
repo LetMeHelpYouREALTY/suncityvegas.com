@@ -9,6 +9,7 @@ import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { pageHeroImages } from "@/lib/page-heroes";
 import LocalVisitSection from "@components/LocalVisitSection";
 import { Phone, Calendar, Clock, MapPin } from 'lucide-react';
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: 'Schedule a Tour | Sun City Summerlin | Dr. Jan Duffy',
@@ -85,15 +86,13 @@ export default function SchedulePage() {
                   <MapPin className="w-10 h-10 text-[#1C1917] mx-auto mb-3" />
                   <h3 className="font-semibold text-[#1C1917] mb-2">Location</h3>
                   <p className="text-[#141210]">Sun City Summerlin</p>
-                  <p className="text-sm text-gray-600 mt-1">
-                    9406 Del Webb Blvd, Las Vegas, NV 89134
-                  </p>
+                  <p className="text-sm text-gray-600 mt-1">Las Vegas, NV 89134</p>
                 </div>
                 <div className="text-center p-6 bg-[#F7F6F4] rounded-lg">
                   <Phone className="w-10 h-10 text-[#1C1917] mx-auto mb-3" />
                   <h3 className="font-semibold text-[#1C1917] mb-2">Questions?</h3>
                   <a
-                    href="tel:7027180043"
+                    href={siteConfig.phoneHref}
                     className="text-[#C9A962] hover:text-[#1C1917] transition-colors"
                   >
                     (702) 718-0043
@@ -135,7 +134,7 @@ export default function SchedulePage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
-                  href="tel:7027180043"
+                  href={siteConfig.phoneHref}
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#1C1917] text-white rounded-md font-semibold hover:bg-[#1C1917]/90 transition-colors"
                 >
                   <Phone className="w-5 h-5" />
@@ -152,7 +151,7 @@ export default function SchedulePage() {
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Start your tour at 9406 Del Webb Blvd" />
+      <LocalVisitSection heading="Start your Sun City Summerlin tour" />
       <Footer />
     </>
   );

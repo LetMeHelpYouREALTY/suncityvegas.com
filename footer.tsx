@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 export default function Footer() {
   return (
@@ -81,7 +82,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="tel:7027180043"
+                  href={siteConfig.phoneHref}
                   className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors"
                 >
                   <Phone className="w-4 h-4" />

@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/lib/site-config";
 
 import { useState, useEffect, useRef } from "react";
 import { Phone, Calendar } from "lucide-react";
@@ -50,7 +51,7 @@ export default function FinalCTASection() {
                 </p>
                 <div className="mb-6">
                   <a
-                    href="tel:7027180043"
+                    href={siteConfig.phoneHref}
                     className="inline-flex items-center gap-2 text-lg md:text-xl font-semibold text-[#1C1917] hover:text-[#1C1917]/80 transition-colors"
                   >
                     <Phone className="w-5 h-5 md:w-6 md:h-6" />

@@ -10,6 +10,7 @@ import ScrollAnimation from "@components/scroll-animation";
 import { Phone, Mail, MapPin, Youtube, ExternalLink, Car, Train, Footprints } from "lucide-react";
 import ScheduleTour from "@components/ScheduleTour";
 import CalendlyInline from "@components/CalendlyInline";
+import { siteConfig } from "@/lib/site-config";
 
 import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
@@ -139,7 +140,7 @@ function DirectionsSection() {
           </div>
 
           <GoogleMapEmbed
-            title="Google Map pin for Dr. Jan Duffy at 9406 Del Webb Blvd, Las Vegas, NV 89134"
+            title="Google Map pin for Dr. Jan Duffy at Sun City Summerlin"
             heightClassName="h-[400px] md:h-[450px]"
           />
 
@@ -244,7 +245,7 @@ export default function ContactPage() {
                             Phone
                           </h3>
                           <a
-                            href="tel:7027180043"
+                            href={siteConfig.phoneHref}
                             className="text-[#141210] hover:text-[#1C1917] transition-colors text-lg"
                           >
                             (702) 718-0043
@@ -276,7 +277,7 @@ export default function ContactPage() {
                         </div>
                       </div>
 
-                      {/* Community Address */}
+                      {/* Community (street address lives in site footer only) */}
                       <div className="flex items-start gap-4">
                         <div className="flex items-center justify-center w-12 h-12 bg-[#1C1917]/10 rounded-full flex-shrink-0">
                           <MapPin className="w-6 h-6 text-[#1C1917]" />
@@ -285,11 +286,15 @@ export default function ContactPage() {
                           <h3 className="font-semibold text-[#1C1917] mb-1">
                             Sun City Summerlin
                           </h3>
-                          <p className="text-[#141210]">
-                            9406 Del Webb Blvd
-                            <br />
-                            Las Vegas, NV 89134
-                          </p>
+                          <p className="text-[#141210]">Las Vegas, NV 89134</p>
+                          <a
+                            href={siteConfig.google.profileShareUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#1C1917] underline underline-offset-2 mt-1"
+                          >
+                            Google Business Profile
+                          </a>
                         </div>
                       </div>
                     </div>
@@ -317,7 +322,7 @@ export default function ContactPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
-                  href="tel:7027180043"
+                  href={siteConfig.phoneHref}
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#1C1917] text-white rounded-md font-semibold hover:bg-[#1C1917]/90 transition-colors"
                 >
                   <Phone className="w-5 h-5" />
@@ -353,7 +358,7 @@ export default function ContactPage() {
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Call, map, and tour from 9406 Del Webb Blvd" />
+      <LocalVisitSection heading="Call, map, and tour Sun City Summerlin" />
       <Footer />
     </>
   );

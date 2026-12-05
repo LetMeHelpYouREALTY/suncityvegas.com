@@ -13,6 +13,7 @@ import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import Script from "next/script";
 import { getCommunityInfo } from "@/lib/communityData";
+import { siteConfig } from "@/lib/site-config";
 
 /** Replace with your YouTube video ID (from youtube.com/watch?v=VIDEO_ID) */
 const YOUTUBE_VIDEO_ID = "";
@@ -209,7 +210,7 @@ export default function SunCityVsOther55CommunitiesPage() {
                     Las Vegas has several 55+ choices, but they are not interchangeable. Commute patterns to doctors, airports, and family—and whether you want Del Webb scale or a smaller guard-gated enclave—usually decide the winner before price.
                   </p>
                   <p className="text-lg leading-relaxed">
-                    I help buyers compare communities from 9406 Del Webb Blvd in Sun City Summerlin. Call (702) 718-0043 for side-by-side tours, or start with{" "}
+                    I help buyers compare communities from Sun City Summerlinin Sun City Summerlin. Call (702) 718-0043 for side-by-side tours, or start with{" "}
                     <Link href="/services/buying-agent-services" className="text-[#1C1917] font-semibold underline hover:text-[#57534E]">
                       buyer agent services
                     </Link>
@@ -467,7 +468,7 @@ export default function SunCityVsOther55CommunitiesPage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                   <a
-                    href="tel:7027180043"
+                    href={siteConfig.phoneHref}
                     className="flex items-center justify-center gap-2 px-8 py-4 bg-[#C9A962] text-[#141210] rounded-md font-semibold hover:bg-[#C9A962]/90 transition-colors min-h-[48px] touch-manipulation"
                   >
                     <Phone className="w-5 h-5" />

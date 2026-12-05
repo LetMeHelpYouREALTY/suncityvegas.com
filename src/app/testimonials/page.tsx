@@ -10,6 +10,7 @@ import { pageHeroImages } from "@/lib/page-heroes";
 import LocalVisitSection from "@components/LocalVisitSection";
 import { getAllTestimonials } from '@/lib/old-site-data';
 import { Quote } from 'lucide-react';
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: 'Client Testimonials | Sun City Summerlin | Dr. Jan Duffy',
@@ -141,7 +142,7 @@ export default function TestimonialsPage() {
                   Schedule a Tour
                 </a>
                 <a
-                  href="tel:7027180043"
+                  href={siteConfig.phoneHref}
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-white text-white rounded-md font-semibold hover:bg-white hover:text-[#1C1917] transition-colors min-h-[48px] touch-manipulation"
                 >
                   Call (702) 718-0043

@@ -465,7 +465,9 @@ export default function Footer() {
             © 2026 Sun City Summerlin 55+ Real Estate | Homes by Dr. Jan Duffy. All rights reserved.
           </p>
           <p className="mt-2">
-            Berkshire Hathaway HomeServices Nevada Properties since September 2008 · License S.0197614.LLC
+            {siteConfig.brokerage.name} · License {siteConfig.agent.license}
+            <br />
+            {siteConfig.address}
           </p>
           <p className="mt-2">
             <a href={siteConfig.phoneHref} className="text-[#C9A962] hover:underline" aria-label={`Call ${siteConfig.phoneDisplay}`}>{siteConfig.phoneDisplay}</a>

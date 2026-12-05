@@ -78,8 +78,6 @@ export default function Hero() {
               Call {siteConfig.agent.name}: {siteConfig.phoneDisplay}
             </a>
             <span className="mx-2">·</span>
-            <span>{siteConfig.address}</span>
-            <span className="mx-2">·</span>
             <span>{siteConfig.hoursDisplay}</span>
           </div>
           <GbpActions variant="dark" className="mt-6 justify-center" />

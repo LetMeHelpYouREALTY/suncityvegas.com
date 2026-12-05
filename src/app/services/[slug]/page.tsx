@@ -287,27 +287,27 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <Phone className="w-6 h-6 text-[#1C1917] mb-3" aria-hidden />
                 <h3 className="font-semibold text-[#1C1917] mb-2">Call or text</h3>
                 <a
-                  href="tel:+17027180043"
+                  href={siteConfig.phoneHref}
                   className="text-[#141210] hover:text-[#1C1917] min-h-[44px] inline-flex items-center"
                 >
-                  (702) 718-0043
+                  {siteConfig.phoneDisplay}
                 </a>
                 <p className="text-sm text-[#141210] mt-1">
-                  <a href="sms:+17027180043" className="hover:underline">
-                    SMS +1 702-718-0043
+                  <a href={siteConfig.phoneSmsHref} className="hover:underline">
+                    Text / Chat
                   </a>
                 </p>
               </div>
               <div className="bg-[#F7F6F4] rounded-lg p-6">
                 <MapPin className="w-6 h-6 text-[#1C1917] mb-3" aria-hidden />
-                <h3 className="font-semibold text-[#1C1917] mb-2">Office</h3>
+                <h3 className="font-semibold text-[#1C1917] mb-2">Google Profile</h3>
                 <p className="text-[#141210]">
-                  9406 Del Webb Blvd
+                  Sun City Summerlin
                   <br />
                   Las Vegas, NV 89134
                 </p>
                 <a
-                  href="https://www.google.com/maps/dir/?api=1&destination=9406+Del+Webb+Boulevard,+Las+Vegas,+NV+89134"
+                  href={siteConfig.google.directionsUrl}
                   className="inline-flex items-center min-h-[44px] text-[#1C1917] font-semibold hover:underline mt-2"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -335,7 +335,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Discuss this service at 9406 Del Webb Blvd" />
+      <LocalVisitSection heading="Discuss this service with Dr. Jan Duffy" />
       <Footer />
     </>
   );

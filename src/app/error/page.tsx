@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Page Not Found | Sun City Summerlin | Dr. Jan Duffy",
@@ -34,10 +35,10 @@ export default function ErrorPage() {
               Browse Homes
             </Link>
             <a
-              href="tel:+17027180043"
+              href={siteConfig.phoneHref}
               className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#1C1917] px-6 py-3 text-[#1C1917] hover:bg-[#F7F6F4]"
             >
-              Call (702) 718-0043
+              Call {siteConfig.phoneDisplay}
             </a>
           </div>
         </div>

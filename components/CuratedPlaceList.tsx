@@ -19,7 +19,9 @@ export default function CuratedPlaceList({ categoryId }: CuratedPlaceListProps) 
     <ul className="mt-4 space-y-3" aria-label="Nearby places list">
       <li className="rounded-lg border border-[#E8E4E0] bg-white p-4">
         <p className="font-semibold text-[#1C1917]">{siteConfig.community}</p>
-        <p className="text-sm text-[#141210] mt-1">{siteConfig.address}</p>
+        <p className="text-sm text-[#141210] mt-1">
+          Start from Dr. Jan Duffy&apos;s Google Business Profile map pin.
+        </p>
         <a
           href={siteConfig.google.directionsUrl}
           className="inline-flex items-center gap-1 text-sm font-medium text-[#1C1917] mt-2 min-h-[44px]"

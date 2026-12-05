@@ -18,6 +18,7 @@ import {
   HeartPulse,
   ShoppingBag,
 } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Explore Sun City Summerlin Neighborhood | Local Highlights & Map",
@@ -132,7 +133,7 @@ export default function NeighborhoodPage() {
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white/10 min-h-[44px]">
-              <a href="tel:7027180043">Call (702) 718-0043</a>
+              <a href={siteConfig.phoneHref}>Call (702) 718-0043</a>
             </Button>
           </div>
         </PageHero>
@@ -150,7 +151,7 @@ export default function NeighborhoodPage() {
                   Sun City Summerlin &amp; Surrounding Area
                 </h2>
                 <p className="text-[#141210] text-center mb-8 max-w-2xl mx-auto">
-                  Use the map to explore the community and nearby highlights. Centered on Sun City Summerlin—9406 Del Webb Blvd, Las Vegas, NV 89134.
+                  Use the map to explore the community and nearby highlights. Centered on Sun City Summerlin—Sun City Summerlin.
                 </p>
               </ScrollAnimation>
               <ScrollAnimation delay={100}>
@@ -238,7 +239,7 @@ export default function NeighborhoodPage() {
                     <Link href="/contact">Schedule a tour</Link>
                   </Button>
                   <Button asChild variant="outline" size="lg" className="border-[#1C1917] text-[#1C1917] hover:bg-[#1C1917]/10 min-h-[44px]">
-                    <a href="tel:7027180043">(702) 718-0043</a>
+                    <a href={siteConfig.phoneHref}>(702) 718-0043</a>
                   </Button>
                 </div>
               </ScrollAnimation>
