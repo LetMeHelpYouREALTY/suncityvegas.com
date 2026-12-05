@@ -12,6 +12,7 @@ import HomeCollectionsSection from "@components/sections/home-collections";
 import AboutAgentSection from "@components/sections/about-agent";
 import Footer from "@components/footer";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
+import StickyBrowseBar from "@components/StickyBrowseBar";
 import ExploreCommunitySection from "@components/sections/explore-community";
 import FeaturedListingSection from "@components/sections/featured-listing";
 import MarketStatsSection from "@components/sections/market-stats";
@@ -86,6 +87,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
+      <StickyBrowseBar />
       <main id="main-content" className="pt-16 md:pt-20">
         <Hero />
 
