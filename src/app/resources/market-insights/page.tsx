@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@components/navbar";
-import Footer from "@components/footer";
-import LocalVisitSection from "@components/LocalVisitSection";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
 import MarketInsights from "@/components/MarketInsights";
@@ -161,8 +159,6 @@ export default async function MarketInsightsPage() {
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Talk 89134 pricing with Dr. Jan Duffy" />
-      <Footer />
-    </>
+</>
   );
 }

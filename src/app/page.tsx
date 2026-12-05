@@ -10,7 +10,6 @@ import AmenitiesPreviewSection from "@components/sections/amenities-preview";
 import NearbyAmenitiesSection from "@components/sections/nearby-amenities-section";
 import HomeCollectionsSection from "@components/sections/home-collections";
 import AboutAgentSection from "@components/sections/about-agent";
-import Footer from "@components/footer";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import StickyBrowseBar from "@components/StickyBrowseBar";
 import ExploreCommunitySection from "@components/sections/explore-community";
@@ -18,7 +17,6 @@ import FeaturedListingSection from "@components/sections/featured-listing";
 import MarketStatsSection from "@components/sections/market-stats";
 import ServicesAeoSection from "@components/sections/services-aeo";
 import AeoBuyerAnswersSection from "@components/sections/aeo-buyer-answers";
-import LocalVisitSection from "@components/LocalVisitSection";
 import FaqJsonLd from "@components/FaqJsonLd";
 import { homepageFaqs } from "@/lib/faqData";
 
@@ -118,11 +116,9 @@ export default function Home() {
         <MortgageCalculator />
         <QuickFAQ />
         <AboutAgentSection />
-        <LocalVisitSection heading="Find Dr. Jan Duffy on Google Maps" />
         <FinalCTASection />
       </main>
       <FaqJsonLd faqs={homepageFaqs} />
-      <Footer />
     </>
   );
 }

@@ -18,10 +18,11 @@ export default function GoogleMapEmbed({
   className,
   heightClassName = "h-[360px] md:h-[420px]",
 }: GoogleMapEmbedProps) {
-  // Embed query uses Place ID / GBP name for accuracy; street NAP is footer-only in UI.
+  // Keyless maps?q=…&output=embed treats q as plain text (not place_id:).
+  // Pin the GBP coordinates, or fall back to a name search when query is passed.
   const q =
     query ||
-    `${siteConfig.gbpShortName} | Homes by ${siteConfig.agent.name}`;
+    `${siteConfig.geo.latitude},${siteConfig.geo.longitude}`;
   const src = `https://www.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed`;
 
   return (

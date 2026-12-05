@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import CalendlyButton from "@components/CalendlyButton";
 import SchemaMarkup from "@components/SchemaMarkup";
+import GbpSiteChrome from "@components/GbpSiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { services } from "@/lib/services";
 import { cfAbsoluteImage } from "@/lib/cf-image";
@@ -396,6 +397,8 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
+        {/* GBP visit + footer on every route (share.google profile) */}
+        <GbpSiteChrome />
         <Analytics />
         <SpeedInsights />
         {/* Ads + FUB after window load to cut mobile TBT (PSI: ~340ms third-party block) */}

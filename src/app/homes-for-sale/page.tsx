@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Navbar from "@components/navbar";
-import Footer from "@components/footer";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
 import { Phone } from "lucide-react";
@@ -11,7 +10,6 @@ import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { getCommunityInfo } from "@/lib/communityData";
 import { pageHeroImages } from "@/lib/page-heroes";
-import LocalVisitSection from "@components/LocalVisitSection";
 import NearbyAmenitiesSection from "@components/sections/nearby-amenities-section";
 import { siteConfig } from "@/lib/site-config";
 
@@ -283,8 +281,6 @@ export default async function HomesForSalePage() {
           subheading="Compare villages with nearby healthcare, grocery, golf, and Summerlin shopping before you write an offer."
         />
       </main>
-      <LocalVisitSection heading="Tour Sun City Summerlin homes from this Google Maps pin" />
-      <Footer />
-    </>
+</>
   );
 }

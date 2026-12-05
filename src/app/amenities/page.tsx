@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import CdnImage from "@components/CdnImage";
 import Navbar from "@components/navbar";
-import Footer from "@components/footer";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
 import { Button } from "@components/ui/button";
@@ -12,7 +11,6 @@ import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { pageHeroImages } from "@/lib/page-heroes";
 import AmenityMapClient from "@components/AmenityMapClient";
-import LocalVisitSection from "@components/LocalVisitSection";
 import {
   Activity,
   Users,
@@ -371,9 +369,7 @@ export default function AmenitiesPage() {
             </div>
           </div>
         </section>
-        <LocalVisitSection heading="Map and hours for Sun City Summerlin amenities" />
-      </main>
-      <Footer />
-    </>
+</main>
+</>
   );
 }

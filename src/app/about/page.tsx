@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import CdnImage from "@components/CdnImage";
 import Navbar from "@components/navbar";
-import Footer from "@components/footer";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
 import Link from "next/link";
@@ -13,7 +12,6 @@ import ScheduleTour from "@components/ScheduleTour";
 import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { pageHeroImages } from "@/lib/page-heroes";
-import LocalVisitSection from "@components/LocalVisitSection";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -318,8 +316,6 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Meet Dr. Jan Duffy in Sun City Summerlin" />
-      <Footer />
-    </>
+</>
   );
 }

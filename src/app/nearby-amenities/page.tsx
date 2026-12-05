@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import AmenityMapClient from "@components/AmenityMapClient";
 import Navbar from "@components/navbar";
-import Footer from "@components/footer";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
 import FaqJsonLd from "@components/FaqJsonLd";
 import { Button } from "@components/ui/button";
 import Link from "next/link";
-import LocalVisitSection from "@components/LocalVisitSection";
 import { siteConfig } from "@/lib/site-config";
 import {
   nearbyAmenitiesFaqs,
@@ -185,10 +183,7 @@ export default function NearbyAmenitiesPage() {
             </p>
           </div>
         </section>
-
-        <LocalVisitSection heading="Visit Dr. Jan Duffy near Sun City Summerlin" />
-      </main>
-      <Footer />
-    </>
+</main>
+</>
   );
 }
