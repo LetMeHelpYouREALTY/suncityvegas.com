@@ -20,7 +20,7 @@ export const flyers: Flyer[] = [
     content: "This comprehensive 2026 guide covers everything about Sun City Summerlin—from Golf Summerlin’s courses and three recreation campuses to the 80+ social clubs and Nevada's tax advantages. Whether you're relocating from California, Arizona, or elsewhere, this guide provides all the information you need to make an informed decision about retiring in Las Vegas' most sought-after 55+ community.",
     features: [
       "Complete community overview and history (Del Webb's masterpiece since 1989)",
-      "All 4 golf courses: Highland Falls, Palm Valley, Eagle Crest, and Starbright Par 3",
+      "Golf Summerlin layouts including Highland Falls, Palm Valley, Eagle Crest, and short-course options (confirm current inventory)",
       "3 Recreation centers: Mountain Shadows, Desert Vista, Pinnacle",
       "80+ clubs and activities from pickleball to woodworking",
       "2026 HOA fees and what's included",

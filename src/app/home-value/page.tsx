@@ -204,7 +204,7 @@ export default function HomeValuePage() {
                   className="rounded-lg bg-white p-6 text-center shadow-two transition-shadow hover:shadow-three"
                 >
                   <h3 className="mb-2 font-playfair text-lg font-bold text-[#1C1917]">Amenities</h3>
-                  <p className="text-sm text-[#141210]">4 golf courses, 3 rec centers, 80+ clubs</p>
+                  <p className="text-sm text-[#141210]">Golf Summerlin courses, 3 rec centers, 80+ clubs</p>
                 </Link>
                 <Link
                   href="/lifestyle"

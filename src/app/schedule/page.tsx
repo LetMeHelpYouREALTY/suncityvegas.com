@@ -12,7 +12,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: 'Schedule a Tour | Sun City Summerlin | Dr. Jan Duffy',
   description:
-    'Schedule a private tour of Sun City Summerlin with Dr. Jan Duffy. Walk the community, explore the 4 golf courses and 3 rec centers, and see available homes.',
+    'Schedule a private tour of Sun City Summerlin with Dr. Jan Duffy. Walk the community, explore Golf Summerlin courses and 3 rec centers, and see available homes.',
   alternates: {
     canonical: 'https://www.suncityvegas.com/schedule',
   },
@@ -38,7 +38,7 @@ const scheduleWebPageSchema = {
   '@id': 'https://www.suncityvegas.com/schedule',
   name: 'Schedule a Tour | Sun City Summerlin | Dr. Jan Duffy',
   description:
-    'Schedule a private tour of Sun City Summerlin with Dr. Jan Duffy. Walk the community, explore the 4 golf courses and 3 rec centers, and see available homes.',
+    'Schedule a private tour of Sun City Summerlin with Dr. Jan Duffy. Walk the community, explore Golf Summerlin courses and 3 rec centers, and see available homes.',
   url: 'https://www.suncityvegas.com/schedule',
 };
 
@@ -61,7 +61,7 @@ export default function SchedulePage() {
       <main className="pt-16 md:pt-20">
                 <PageHero
           title="Schedule Your Private Tour | Sun City Summerlin"
-          subtitle="Experience Sun City Summerlin in person. Walk the community, explore the 4 golf courses and 3 recreation centers, and step inside the homes. No pressure, no obligation—just the information you need."
+          subtitle="Experience Sun City Summerlin in person. Walk the community, explore Golf Summerlin courses and 3 recreation centers, and step inside the homes. No pressure, no obligation—just the information you need."
           imageSrc={pageHeroImages["schedule"].src}
           imageAlt={pageHeroImages["schedule"].alt}
         />

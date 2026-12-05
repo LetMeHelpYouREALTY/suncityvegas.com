@@ -43,7 +43,7 @@ const sitePages = [
       { href: "/", label: "Home", description: "Discover Sun City Summerlin 55+ community" },
       { href: "/homes-for-sale", label: "Homes for Sale", description: "Browse current listings in Sun City Summerlin" },
       { href: "/services", label: "Services", description: "Buyer, seller, HOA, VA, relocation, and 55+ consulting" },
-      { href: "/amenities", label: "Amenities", description: "4 golf courses, 3 rec centers, and more" },
+      { href: "/amenities", label: "Amenities", description: "Golf Summerlin courses, 3 rec centers, and more" },
       { href: "/lifestyle", label: "Lifestyle", description: "Active adult living with 80+ clubs" },
     ],
   },

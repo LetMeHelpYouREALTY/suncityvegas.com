@@ -13,7 +13,7 @@ export default function Footer() {
               Sun City Summerlin
             </h3>
             <p className="text-gray-300 mb-4">
-              Las Vegas&apos; premier 55+ active adult community with 4 golf courses and 3 recreation centers.
+              Las Vegas 55+ active adult community with Golf Summerlin courses and 3 recreation centers.
             </p>
             {/* TODO: Add Equal Housing Opportunity logo */}
             <div className="mt-4 text-sm text-gray-400">
