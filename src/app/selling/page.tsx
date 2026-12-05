@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Navbar from "@components/navbar";
-import Footer from "@components/footer";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
 import Link from "next/link";
@@ -10,7 +9,6 @@ import { Button } from "@components/ui/button";
 import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { pageHeroImages } from "@/lib/page-heroes";
-import LocalVisitSection from "@components/LocalVisitSection";
 import { siteConfig } from "@/lib/site-config";
 import { Phone, DollarSign, TrendingUp, Clock, Shield, CheckCircle2 } from "lucide-react";
 
@@ -320,9 +318,7 @@ export default function SellingPage() {
 
         <RealScoutListings h2Text="Homes for Sale in Sun City Summerlin | Selling" />
         <CalendlyAfterListings />
-        <LocalVisitSection heading="List your Sun City Summerlin home from this Maps pin" />
-      </main>
-      <Footer />
-    </>
+</main>
+</>
   );
 }

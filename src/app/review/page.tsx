@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink, Star, MessageSquareHeart, Smartphone } from "lucide-react";
 import Navbar from "@components/navbar";
-import Footer from "@components/footer";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
 import RealScoutListings from "@components/RealScoutListings";
@@ -10,8 +9,6 @@ import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { pageHeroImages } from "@/lib/page-heroes";
 import CopyReviewLink from "@/components/CopyReviewLink";
 import { siteConfig } from "@/lib/site-config";
-import LocalVisitSection from "@components/LocalVisitSection";
-
 export const metadata: Metadata = {
   title: "Leave a Google Review | Dr. Jan Duffy | Sun City Summerlin",
   description:
@@ -198,8 +195,6 @@ export default function ReviewPage() {
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Leave a Google review from this Maps location" />
-      <Footer />
-    </>
+</>
   );
 }

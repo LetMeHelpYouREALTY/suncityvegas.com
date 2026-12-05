@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@components/navbar";
-import Footer from "@components/footer";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
 import RealScoutListings from "@components/RealScoutListings";
@@ -14,8 +13,6 @@ import {
 } from "@/lib/services";
 import { siteConfig } from "@/lib/site-config";
 import { pageHeroImages } from "@/lib/page-heroes";
-import LocalVisitSection from "@components/LocalVisitSection";
-
 const PAGE_URL = "https://www.suncityvegas.com/services";
 
 export const metadata: Metadata = {
@@ -183,8 +180,6 @@ export default function ServicesIndexPage() {
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Real estate services in Sun City Summerlin" />
-      <Footer />
-    </>
+</>
   );
 }

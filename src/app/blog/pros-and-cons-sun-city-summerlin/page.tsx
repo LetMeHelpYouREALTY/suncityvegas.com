@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
 import Navbar from "@components/navbar";
-import Footer from "@components/footer";
-import LocalVisitSection from "@components/LocalVisitSection";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
 import YouTubeEmbed from "@components/YouTubeEmbed";
@@ -854,8 +852,6 @@ export default function ProsConsPage() {
           }}
         />
       </main>
-      <LocalVisitSection heading="See Sun City Summerlin in person before you decide" />
-      <Footer />
-    </>
+</>
   );
 }

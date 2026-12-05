@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
 import Navbar from '@components/navbar';
-import Footer from '@components/footer';
 import Breadcrumbs from '@components/Breadcrumbs';
 import PageHero from "@components/PageHero";
 import ScrollAnimation from '@components/scroll-animation';
 import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { pageHeroImages } from "@/lib/page-heroes";
-import LocalVisitSection from "@components/LocalVisitSection";
 import { getAllTestimonials } from '@/lib/old-site-data';
 import { Quote } from 'lucide-react';
 import { siteConfig } from "@/lib/site-config";
@@ -152,8 +150,6 @@ export default function TestimonialsPage() {
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Clients find Dr. Jan Duffy on Google Maps" />
-      <Footer />
-    </>
+</>
   );
 }

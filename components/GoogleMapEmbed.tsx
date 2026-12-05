@@ -18,10 +18,10 @@ export default function GoogleMapEmbed({
   className,
   heightClassName = "h-[360px] md:h-[420px]",
 }: GoogleMapEmbedProps) {
-  // Embed query uses Place ID / GBP name for accuracy; street NAP is footer-only in UI.
+  // Prefer Place ID so the embed matches the GBP share profile pin.
   const q =
     query ||
-    `${siteConfig.gbpShortName} | Homes by ${siteConfig.agent.name}`;
+    `place_id:${siteConfig.google.placeId}`;
   const src = `https://www.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed`;
 
   return (

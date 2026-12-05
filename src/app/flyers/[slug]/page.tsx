@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Navbar from "@components/navbar";
-import Footer from "@components/footer";
-import LocalVisitSection from "@components/LocalVisitSection";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
 import Link from "next/link";
@@ -759,8 +757,6 @@ export default async function FlyerPage({
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Visit Dr. Jan Duffy after you download this guide" />
-      <Footer />
-    </>
+</>
   );
 }

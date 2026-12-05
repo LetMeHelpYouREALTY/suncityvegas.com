@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import CdnImage from "@components/CdnImage";
 import Link from "next/link";
 import Navbar from "@components/navbar";
-import Footer from "@components/footer";
-import LocalVisitSection from "@components/LocalVisitSection";
 import Breadcrumbs from "@components/Breadcrumbs";
 import PageHero from "@components/PageHero";
 import ScrollAnimation from "@components/scroll-animation";
@@ -297,8 +295,6 @@ export default function BlogPage() {
           </div>
         </section>
       </main>
-      <LocalVisitSection heading="Read, then tour Sun City Summerlin with Dr. Jan Duffy" />
-      <Footer />
-    </>
+</>
   );
 }
