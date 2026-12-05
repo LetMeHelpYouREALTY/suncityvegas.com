@@ -1,6 +1,8 @@
 import Link from "next/link";
 import CdnImage from "@components/CdnImage";
 import ScrollAnimation from "@components/scroll-animation";
+import ScheduleTour from "@components/ScheduleTour";
+import ScrollToIdButton from "@components/ScrollToIdButton";
 import { getRecreationCenters } from "@/lib/communityData";
 import { siteConfig } from "@/lib/site-config";
 
@@ -131,19 +133,26 @@ export default function RecCentersLifestyleSection() {
             </Link>
           </div>
 
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="mt-10 flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
+            <ScheduleTour
+              variant="default"
+              size="lg"
+              medium="rec-centers"
+              label="Tour homes near a rec campus"
+              className="w-full sm:w-auto min-h-[48px] bg-[#1C1917] text-white hover:bg-[#1C1917]/90"
+            />
+            <ScrollToIdButton
+              targetId="listings"
+              className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center rounded-md border border-[#1C1917] px-6 py-3 text-base font-semibold text-[#1C1917] hover:bg-[#1C1917]/5"
+            >
+              Browse MLS near amenities
+            </ScrollToIdButton>
             <Link
               href="/amenities"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-[#1C1917] px-6 py-3 text-base font-semibold text-white hover:bg-[#1C1917]/90"
+              className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center rounded-md px-6 py-3 text-base font-semibold text-[#1C1917] underline-offset-4 hover:underline"
             >
               All amenities
             </Link>
-            <a
-              href={siteConfig.phoneHref}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-md border border-[#1C1917] px-6 py-3 text-base font-semibold text-[#1C1917] hover:bg-[#1C1917]/5"
-            >
-              Call {siteConfig.phoneDisplay}
-            </a>
           </div>
         </ScrollAnimation>
       </div>

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import CdnImage from "@components/CdnImage";
 import ScrollAnimation from "@components/scroll-animation";
+import ScheduleTour from "@components/ScheduleTour";
+import ScrollToIdButton from "@components/ScrollToIdButton";
 import { siteConfig } from "@/lib/site-config";
 
 const blurDataURL =
@@ -107,19 +109,26 @@ export default function CourseBrowseSection() {
         </ol>
 
         <ScrollAnimation delay={240}>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-stretch sm:items-center">
+            <ScheduleTour
+              variant="accent"
+              size="lg"
+              medium="course-browse"
+              label="Tour homes near a course"
+              className="w-full sm:w-auto min-h-[48px] bg-[#C9A962] text-[#141210] hover:bg-[#C9A962]/90"
+            />
+            <ScrollToIdButton
+              targetId="listings"
+              className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center rounded-md border border-[#C9A962]/60 px-6 py-3 text-base font-semibold text-[#C9A962] transition-colors hover:bg-[#C9A962]/10"
+            >
+              Browse MLS by fairway
+            </ScrollToIdButton>
             <Link
               href="/amenities/golf"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-[#C9A962] px-6 py-3 text-base font-semibold text-[#141210] transition-colors hover:bg-[#C9A962]/90"
+              className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center rounded-md px-6 py-3 text-base font-semibold text-gray-300 underline-offset-4 hover:text-[#C9A962] hover:underline"
             >
               Full golf guide
             </Link>
-            <a
-              href={siteConfig.phoneHref}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-md border border-[#C9A962]/60 px-6 py-3 text-base font-semibold text-[#C9A962] transition-colors hover:bg-[#C9A962]/10"
-            >
-              Call {siteConfig.phoneDisplay}
-            </a>
           </div>
         </ScrollAnimation>
       </div>
