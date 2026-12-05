@@ -10,6 +10,7 @@ import { getAmenities, getRecreationCenters, getGolfCourses } from "@/lib/commun
 import RealScoutListings from "@components/RealScoutListings";
 import CalendlyAfterListings from "@components/CalendlyAfterListings";
 import { pageHeroImages } from "@/lib/page-heroes";
+import { siteConfig } from "@/lib/site-config";
 import AmenityMapClient from "@components/AmenityMapClient";
 import {
   Activity,
@@ -242,8 +243,10 @@ export default function AmenitiesPage() {
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div className="p-4">
-                <p className="text-3xl md:text-4xl font-bold text-[#1C1917]">4</p>
-                <p className="text-[#141210]">Golf Courses</p>
+                <p className="text-3xl md:text-4xl font-bold text-[#1C1917]">
+                  {siteConfig.communityStats.golfCourses}+
+                </p>
+                <p className="text-[#141210]">Golf Layouts</p>
               </div>
               <div className="p-4">
                 <p className="text-3xl md:text-4xl font-bold text-[#1C1917]">3</p>
